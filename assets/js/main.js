@@ -154,45 +154,57 @@ async function ensureFeaturePhotos(feature){
  if(saved.length>=2){feature._photos=saved;return saved}
  if(feature._photosPromise)return feature._photosPromise;
  feature._photosPromise=(async()=>{
-  const terms=feature.type==="State"&&feature.culture?.photoSearchTerms?.length
-   ?feature.culture.photoSearchTerms
+  const terms=feature.type==="State"
+   ?[...(feature.culture?.photoSearchTerms||[]),feature.name+" traditional clothing India",feature.name+" festival traditional attire"]
    :[feature.name+" "+feature.state+" India",feature.name+" India"];
   const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").trim();
-  const collected=[...saved];
-  const seen=new Set(collected.map(photo=>photo.url));
-  for(const term of terms){
-   const params=new URLSearchParams({
-    action:"query",generator:"search",gsrsearch:term,gsrnamespace:"6",gsrlimit:"30",
-    prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1200",format:"json",origin:"*"
-   });
-   const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString(),{
-    headers:{"Accept":"application/json"}
-   });
-   if(!response.ok)throw new Error("Wikimedia Commons image search returned HTTP "+response.status);
-   const result=await response.json();
-   const pages=Object.values(result.query?.pages||{});
-   for(const page of pages){
-    const info=page.imageinfo?.[0];if(!info)continue;
-    const mime=String(info.mime||"");
-    const url=info.thumburl||info.url;
-    if(!url||(!/^image\//i.test(mime)&&! /\.(jpe?g|png|webp)(\?|$)/i.test(url)))continue;
-    if(seen.has(url))continue;
-    const meta=info.extmetadata||{};
-    const license=clean(meta.LicenseShortName?.value||"License details on source page");
-    const photo={
-     url,thumb:url,title:page.title||feature.name,displayName:page.title||feature.name,
-     sourceUrl:info.descriptionurl||info.url||"https://commons.wikimedia.org/",
-     author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),
-     license,licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
-     credit:clean(meta.Credit?.value||"Wikimedia Commons contributor"),
-     description:clean(meta.ImageDescription?.value||page.title||feature.name),
-     scope:"location-search"
-    };
-    seen.add(url);collected.push(photo);
-   }
-   if(collected.length>=8)break;
+  const collected=[...saved],seen=new Set(collected.map(photo=>photo.url));
+  let lastError=null;
+  for(const term of [...new Set(terms)]){
+   try{
+    const searchParams=new URLSearchParams({
+     action:"query",list:"search",srsearch:term,srnamespace:"6",srlimit:"30",
+     format:"json",origin:"*",utf8:"1"
+    });
+    const searchResponse=await fetch("https://commons.wikimedia.org/w/api.php?"+searchParams.toString(),{
+     headers:{"Accept":"application/json"}
+    });
+    if(!searchResponse.ok)throw new Error("Commons search HTTP "+searchResponse.status);
+    const searchResult=await searchResponse.json();
+    const titles=(searchResult.query?.search||[]).map(item=>item.title).filter(Boolean);
+    if(!titles.length)continue;
+    const imageParams=new URLSearchParams({
+     action:"query",titles:titles.join("|"),prop:"imageinfo",
+     iiprop:"url|extmetadata",iiurlwidth:"1200",format:"json",origin:"*"
+    });
+    const imageResponse=await fetch("https://commons.wikimedia.org/w/api.php?"+imageParams.toString(),{
+     headers:{"Accept":"application/json"}
+    });
+    if(!imageResponse.ok)throw new Error("Commons image details HTTP "+imageResponse.status);
+    const imageResult=await imageResponse.json();
+    for(const page of Object.values(imageResult.query?.pages||{})){
+     const info=page.imageinfo?.[0];if(!info)continue;
+     const url=info.thumburl||info.url;if(!url||seen.has(url))continue;
+     const mime=String(info.mime||"");
+     if(mime&&!/^image\//i.test(mime))continue;
+     const meta=info.extmetadata||{};
+     const license=clean(meta.LicenseShortName?.value||"License details on source page");
+     const photo={
+      url,thumb:url,title:page.title||feature.name,displayName:page.title||feature.name,
+      sourceUrl:info.descriptionurl||info.url||"https://commons.wikimedia.org/",
+      author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),
+      license,licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      credit:clean(meta.Credit?.value||"Wikimedia Commons contributor"),
+      description:clean(meta.ImageDescription?.value||page.title||feature.name),
+      scope:"location-search"
+     };
+     seen.add(url);collected.push(photo);
+    }
+    if(collected.length>=2)break;
+   }catch(error){lastError=error}
   }
   feature._photos=collected.slice(0,8);
+  if(!feature._photos.length&&lastError)throw lastError;
   return feature._photos;
  })().finally(()=>{delete feature._photosPromise});
  return feature._photosPromise;
