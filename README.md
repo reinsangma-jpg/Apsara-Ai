@@ -47,3 +47,8 @@ The main Cesium map supports wheel zoom, trackpad/touch pinch zoom and the visib
 ## Detailed map rendering
 
 The detailed explorer uses Leaflet 1.9.4 with standard browser image tiles rather than Cesium/WebGL. This avoids a blank black map on browsers that have Cesium render-loop or graphics-driver issues. The homepage still uses the separate Globe.gl 3D Earth. The detailed map supports wheel/pinch zoom, drag-to-pan, map markers, local state/UT GeoJSON outlines and a local India national outline. Satellite imagery uses Esri World Imagery, with OpenStreetMap tiles as an automatic fallback if the satellite tile server fails.
+
+
+## Photographs
+
+The visible Assam cards contain preselected, directly hosted Wikimedia Commons photographs, not runtime Google Maps/Places results. No Google API key is required. Each image keeps its Commons source page, photographer and licence; image click opens the larger original and credits. Some locations without two confirmed Commons images may still use the Commons search link.
