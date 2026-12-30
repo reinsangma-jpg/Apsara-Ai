@@ -48,7 +48,8 @@
         elements();
         var retry=document.getElementById("loaderRetry"),enter=document.getElementById("loaderContinue");
         if(retry)retry.hidden=false;
-        if(enter){enter.hidden=false;enter.onclick=function(){document.getElementById("siteLoader")?.classList.add("loaded");};}
+        // If the application module itself failed, do not offer a broken low-bandwidth entry.
+        if(enter)enter.hidden=true;
       }
       window.RahaBoot={setProgress:setProgress,recover:recover};
       document.addEventListener("DOMContentLoaded",function(){setProgress(2,"Starting the interactive Earth…");});
