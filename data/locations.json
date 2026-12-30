@@ -339,7 +339,35 @@
         "Chakrashila Wildlife Sanctuary golden langur",
         "Chakrashila Assam forest wildlife",
         "Kokrajhar Assam forest golden langur"
-      ]
+      ],
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chakrashila%20NB.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chakrashila%20NB.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Chakrashila_NB.jpg",
+          "author": "Greentech17",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Nature camp conducted in Chakrashila Wildlife Sanctuary.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20langur%20(Chakrashila%20Wildlife%20Sanctuary).jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20langur%20(Chakrashila%20Wildlife%20Sanctuary).jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Golden_langur_(Chakrashila_Wildlife_Sanctuary).jpg",
+          "author": "Bikswiki123",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Golden langur at Chakrashila Wildlife Sanctuary.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chakrashila%20NB.jpg?width=1200",
+      "imageAuthor": "Greentech17",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Chakrashila_NB.jpg",
+      "imageCaption": "Nature camp conducted in Chakrashila Wildlife Sanctuary."
     },
     {
       "id": "bornadi",
@@ -356,7 +384,35 @@
         "Bornadi Wildlife Sanctuary Assam",
         "Bornadi forest Udalguri Assam",
         "Bhutan foothills Assam forest"
-      ]
+      ],
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/When%20green%20glows%2C%20you%20know%20it's%20her.%20Emerald%20Dove.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/When%20green%20glows%2C%20you%20know%20it's%20her.%20Emerald%20Dove.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:When_green_glows,_you_know_it's_her._Emerald_Dove.jpg",
+          "author": "Lakhinandan herper",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Emerald dove photographed at Bornadi Wildlife Sanctuary.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20moment%20in%20the%20heart%20of%20Bornodi%2C%20where%20the%20forest%20holds%20its%20breath%20and%20the%20Great%20Hornbill%20becomes%20a%20part%20of%20the%20wilderness%20itself.%20Some%20encounters%20are%20more%20than%20photographs-they%20are%20memories%20of%20the%20wild%20that%20stay%20with%20you%20long.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20moment%20in%20the%20heart%20of%20Bornodi%2C%20where%20the%20forest%20holds%20its%20breath%20and%20the%20Great%20Hornbill%20becomes%20a%20part%20of%20the%20wilderness%20itself.%20Some%20encounters%20are%20more%20than%20photographs-they%20are%20memories%20of%20the%20wild%20that%20stay%20with%20you%20long.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Beautiful_moment_in_the_heart_of_Bornodi,_where_the_forest_holds_its_breath_and_the_Great_Hornbill_becomes_a_part_of_the_wilderness_itself._Some_encounters_are_more_than_photographs-they_are_memories_of_the_wild_that_stay_with_you_long.jpg",
+          "author": "Lakhinandan herper",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Great hornbill photographed at Bornadi Wildlife Sanctuary.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/When%20green%20glows%2C%20you%20know%20it's%20her.%20Emerald%20Dove.jpg?width=1200",
+      "imageAuthor": "Lakhinandan herper",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:When_green_glows,_you_know_it's_her._Emerald_Dove.jpg",
+      "imageCaption": "Emerald dove photographed at Bornadi Wildlife Sanctuary."
     },
     {
       "id": "sonai-rupai",
@@ -390,7 +446,35 @@
         "Garampani Wildlife Sanctuary Karbi Anglong",
         "Karbi Anglong forest wildlife",
         "Karbi Anglong Assam evergreen forest"
-      ]
+      ],
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani%20hanging%20bridge.JPG?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani%20hanging%20bridge.JPG?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Garampani_hanging_bridge.JPG",
+          "author": "Babulbaishya",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "description": "Hanging bridge at Garampani Wildlife Sanctuary, Karbi Anglong, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20water%20spring.JPG?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20water%20spring.JPG?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Hot_water_spring.JPG",
+          "author": "Babulbaishya",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "description": "Hot water spring at Garampani Wildlife Sanctuary, Karbi Anglong, Assam.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani%20hanging%20bridge.JPG?width=1200",
+      "imageAuthor": "Babulbaishya",
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Garampani_hanging_bridge.JPG",
+      "imageCaption": "Hanging bridge at Garampani Wildlife Sanctuary, Karbi Anglong, Assam."
     },
     {
       "id": "amchang",
@@ -1229,5 +1313,6 @@
     }
   ],
   "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
-  "imagePolicy": "Wikimedia Commons photos are displayed with per-file author, source and licence. Other locations are looked up dynamically through the Commons API. If only regional habitat photographs are available, the UI marks them as context photographs rather than claiming they depict the exact protected area."
+  "imagePolicy": "Wikimedia Commons photos are displayed with per-file author, source and licence. Other locations are looked up dynamically through the Commons API. If only regional habitat photographs are available, the UI marks them as context photographs rather than claiming they depict the exact protected area.",
+  "photoPolicy": "Exact-location images are preloaded for selected Assam sanctuaries and parks. Other locations search Wikimedia Commons when cards enter view. Regional images are clearly identified as context and are not presented as a photograph taken inside the protected area."
 }
