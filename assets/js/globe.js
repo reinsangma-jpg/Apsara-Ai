@@ -37,8 +37,12 @@ export async function createGlobe(containerId, features, onSelect){
   viewer.scene.globe.baseColor=C.Color.fromCssColorString("#071b2e");
   viewer.scene.globe.enableLighting=true;
   viewer.scene.backgroundColor=C.Color.fromCssColorString("#04101d");
-  viewer.scene.screenSpaceCameraController.minimumZoomDistance=250;
-  viewer.scene.screenSpaceCameraController.maximumZoomDistance=50000000;
+  const cameraControls=viewer.scene.screenSpaceCameraController;
+  cameraControls.enableRotate=true;
+  cameraControls.enableZoom=false;
+  cameraControls.enableTranslate=false;
+  cameraControls.enableTilt=false;
+  cameraControls.enableLook=false;
   await setImagery("satellite");
   markerEntities.clear();
   features.forEach(feature=>{
@@ -80,7 +84,7 @@ export async function createGlobe(containerId, features, onSelect){
   // points the camera towards the horizon, which leaves the Earth cropped at the bottom.
   viewer.camera.changed.addEventListener(updateStateLabelVisibility);
   loadAdministrativeBoundaries();
-  flyTo(22.5,79,4000000,-90);
+  flyTo(22.5,79);
   updateStateLabelVisibility();
   return viewer;
 }
@@ -180,13 +184,14 @@ export async function setImagery(kind){
   return option.label;
 }
 
-export function flyTo(lat,lon,height=500000,pitch=-88){
+const LOCKED_GLOBE_HEIGHT=4000000;
+export function flyTo(lat,lon){
   if(!viewer) return;
   const C=window.Cesium;
   viewer.camera.flyTo({
-    destination:C.Cartesian3.fromDegrees(lon,lat,height),
-    orientation:{heading:0,pitch:C.Math.toRadians(pitch),roll:0},
-    duration:1.8
+    destination:C.Cartesian3.fromDegrees(lon,lat,LOCKED_GLOBE_HEIGHT),
+    orientation:{heading:0,pitch:C.Math.toRadians(-90),roll:0},
+    duration:1.25
   });
 }
 
@@ -201,8 +206,7 @@ export function selectFeature(id,onSelect){
   viewer.selectedEntity=entity;
   onSelect(entity.featureData);
   const p=entity.featureData;
-  const altitude=p.type==="Country"?4300000:p.type==="State"?1100000:Math.max(85000,p.state==="Assam"?125000:180000);
-  flyTo(p.lat,p.lon,altitude,-88);
+  flyTo(p.lat,p.lon);
 }
 
 export function setVisibleFeatures(ids){
@@ -222,9 +226,7 @@ export function resetGlobe(){
   viewer.selectedEntity=undefined;
   flyTo(22.5,79,4000000,-90);
 }
-export function zoomIn(){if(viewer)viewer.camera.zoomIn(180000)}
-export function zoomOut(){if(viewer)viewer.camera.zoomOut(180000)}
-export function flyToIndia(){flyTo(22.5,79,4000000,-90)}
-export function flyToAssam(){flyTo(26.2,92.8,700000,-88)}
-export function flyToNortheast(){flyTo(26.4,93.2,1750000,-90)}
+export function flyToIndia(){flyTo(22.5,79)}
+export function flyToAssam(){flyTo(26.2,92.8)}
+export function flyToNortheast(){flyTo(26.4,93.2)}
 export function getViewer(){return viewer}
