@@ -68,7 +68,20 @@ function updatePanel(feature){
   }).catch(()=>{});
  }
  $("panelName").textContent=feature.name;
+
  $("panelSummary").textContent=feature.summary;
+ let cultureSection=$("panelCulture");
+ if(feature.type==="State"&&feature.culture){
+  if(!cultureSection){cultureSection=document.createElement("section");cultureSection.id="panelCulture";cultureSection.className="panel-culture";$("panelFacts").insertAdjacentElement("beforebegin",cultureSection)}
+  cultureSection.replaceChildren();
+  const heading=document.createElement("h4");heading.textContent="CULTURE & TRADITION";
+  const festivalTitle=document.createElement("strong");festivalTitle.textContent="Festival & celebrations";
+  const festivalText=document.createElement("p");festivalText.textContent=feature.culture.festival;
+  const dressTitle=document.createElement("strong");dressTitle.textContent="Traditional dress";
+  const dressText=document.createElement("p");dressText.textContent=feature.culture.dress;
+  cultureSection.append(heading,festivalTitle,festivalText,dressTitle,dressText);cultureSection.hidden=false;
+ }else if(cultureSection){cultureSection.hidden=true;cultureSection.replaceChildren()}
+
  $("panelFacts").replaceChildren();
  const facts=[["REGION",feature.region||"India"],["DISTRICT / AREA",feature.district||"Not supplied"],["LATITUDE",feature.lat.toFixed(3)+"° N"],["LONGITUDE",feature.lon.toFixed(3)+"° E"]];
  facts.forEach(([label,value])=>{
@@ -141,7 +154,7 @@ async function ensureFeaturePhotos(feature){
  if(saved.length>=2){feature._photos=saved;return saved}
  if(feature._photosPromise)return feature._photosPromise;
  feature._photosPromise=(async()=>{
-  const terms=[feature.name+" "+feature.state+" India",feature.name+" India"];
+  const terms=feature.type==="State"&&feature.culture?.photoSearchTerms?.length?feature.culture.photoSearchTerms:[feature.name+" "+feature.state+" India",feature.name+" India"];
   let pages=[];
   for(const term of terms){
    const params=new URLSearchParams({
