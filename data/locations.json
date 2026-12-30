@@ -427,8 +427,8 @@
       "officialUrl": "https://forest.assam.gov.in/",
       "photoSearchTerms": [
         "Sonai Rupai Wildlife Sanctuary Assam",
-        "Sonai Rupai forest Sonitpur",
-        "Sonitpur Assam foothill forest"
+        "Sonai Rupai Wildlife Sanctuary hornbill elephant",
+        "Sonitpur Assam foothill forest wildlife"
       ]
     },
     {
@@ -488,9 +488,9 @@
       "summary": "A forested hill landscape on the eastern edge of the Guwahati urban region.",
       "officialUrl": "https://forest.assam.gov.in/",
       "photoSearchTerms": [
-        "Amchang Wildlife Sanctuary Assam",
-        "Amchang forest Guwahati",
-        "Guwahati Assam hill forest wildlife"
+        "Amchang Wildlife Sanctuary Guwahati Assam",
+        "Amchang Wildlife Sanctuary Greater Adjutant",
+        "Amchang Wildlife Sanctuary Assam bird forest"
       ]
     },
     {
@@ -505,9 +505,9 @@
       "summary": "A wetland and floodplain sanctuary in the Brahmaputra valley.",
       "officialUrl": "https://forest.assam.gov.in/",
       "photoSearchTerms": [
-        "Panidihing Bird Sanctuary Assam",
-        "Pani Dihing Sivasagar wetland",
-        "Sivasagar Assam migratory birds wetland"
+        "Pani Dihing Wildlife Sanctuary Sivasagar Assam",
+        "Pani Dihing Wildlife Sanctuary Grey Plover",
+        "Rusty-bellied Shortwing Pani Dihing bird Assam"
       ]
     },
     {
@@ -1397,7 +1397,35 @@
       "lon": 93,
       "district": "Northeast India and eastern subcontinent",
       "summary": "One of the world's recognised biodiversity hotspots, covering much of Northeast India and neighbouring parts of Southeast Asia.",
-      "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots"
+      "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest-Arunachal%20pradesh.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest-Arunachal%20pradesh.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Forest-Arunachal_pradesh.jpg",
+          "author": "Rashid Jorvee",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Forest landscape in Arunachal Pradesh, shown as regional habitat context for the Indo-Burma hotspot.",
+          "scope": "regional-context"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape%20Namdapha%20Forest%20IMG%202591%2022.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape%20Namdapha%20Forest%20IMG%202591%2022.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Landscape_Namdapha_Forest_IMG_2591_22.jpg",
+          "author": "Rohit Naniwadekar",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Forest landscape at Namdapha Tiger Reserve, Arunachal Pradesh, shown as regional habitat context for the Indo-Burma hotspot.",
+          "scope": "regional-context"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest-Arunachal%20pradesh.jpg?width=1200",
+      "imageAuthor": "Rashid Jorvee",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Forest-Arunachal_pradesh.jpg",
+      "imageCaption": "Forest landscape in Arunachal Pradesh, shown as regional habitat context for the Indo-Burma hotspot."
     },
     {
       "id": "himalaya-hotspot",
@@ -1409,7 +1437,35 @@
       "lon": 88,
       "district": "Himalayan arc",
       "summary": "A globally important mountain hotspot with exceptional altitudinal variation, endemic species and fragile alpine ecosystems.",
-      "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots"
+      "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kangchenjunga%20India.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kangchenjunga%20India.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_India.jpg",
+          "author": "Jakub Michankow",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "description": "Kangchenjunga seen from Pelling, Sikkim, representing the Himalayan hotspot region.",
+          "scope": "regional-context"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchenjunga%20view%2001.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchenjunga%20view%2001.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Kanchenjunga_view_01.jpg",
+          "author": "Tarunsamanta",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Kangchenjunga seen from Gangtok, Sikkim, representing the Himalayan hotspot region.",
+          "scope": "regional-context"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kangchenjunga%20India.jpg?width=1200",
+      "imageAuthor": "Jakub Michankow",
+      "imageLicense": "CC BY 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_India.jpg",
+      "imageCaption": "Kangchenjunga seen from Pelling, Sikkim, representing the Himalayan hotspot region."
     },
     {
       "id": "western-ghats-hotspot",
@@ -1421,7 +1477,35 @@
       "lon": 76,
       "district": "Western Ghats",
       "summary": "A globally significant hotspot of tropical forests, high endemism and exceptional freshwater and montane biodiversity.",
-      "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots"
+      "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest%20of%20the%20Western%20Ghats.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest%20of%20the%20Western%20Ghats.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Forest_of_the_Western_Ghats.jpg",
+          "author": "Naik2408",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Forest in the Western Ghats near Karnataka, representing the Western Ghats biodiversity hotspot.",
+          "scope": "regional-context"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Western%20Ghats%20from%20Wayanad%2C%20Kerala.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Western%20Ghats%20from%20Wayanad%2C%20Kerala.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Western_Ghats_from_Wayanad,_Kerala.jpg",
+          "author": "Akhil Mohanan",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "View of the Western Ghats from Wayanad, Kerala, representing the Western Ghats biodiversity hotspot.",
+          "scope": "regional-context"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest%20of%20the%20Western%20Ghats.jpg?width=1200",
+      "imageAuthor": "Naik2408",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Forest_of_the_Western_Ghats.jpg",
+      "imageCaption": "Forest in the Western Ghats near Karnataka, representing the Western Ghats biodiversity hotspot."
     },
     {
       "id": "gujarat-state",
@@ -1452,5 +1536,5 @@
   ],
   "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
   "imagePolicy": "Wikimedia Commons photos are displayed with per-file author, source and licence. Other locations are looked up dynamically through the Commons API. If only regional habitat photographs are available, the UI marks them as context photographs rather than claiming they depict the exact protected area.",
-  "photoPolicy": "Exact-location images are preloaded for selected Assam sanctuaries and parks. Other locations search Wikimedia Commons when cards enter view. Regional images are clearly identified as context and are not presented as a photograph taken inside the protected area."
+  "photoPolicy": "All preloaded images include author, source and license metadata. Regional-context images are explicitly labelled in the image gallery and are not claimed to have been photographed inside the named hotspot. Dynamic Wikimedia Commons search is used for other parks and sanctuaries."
 }
