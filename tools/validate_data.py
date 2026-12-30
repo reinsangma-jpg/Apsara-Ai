@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Validate the static protected-area/location index before publishing.
+"""Validate the static location index before publishing.
 
 Run from the repository root:
     python tools/validate_data.py
-This helper does not run on GitHub Pages. It checks the static JSON dataset locally.
+
+GitHub Pages serves static files; Python is only used for local/CI validation.
 """
 import json
 import sys
 from pathlib import Path
 
-DATA_FILE = Path(__file__).resolve().parents[1] / "data" / "locations.json"
+ROOT = Path(__file__).resolve().parents[1]
+DATA_FILE = ROOT / "data" / "locations.json"
+
 
 def main() -> int:
     try:
@@ -18,7 +21,7 @@ def main() -> int:
         print(f"ERROR: cannot read {DATA_FILE}: {exc}")
         return 1
 
-    features = payload.get("features")
+    features = payload.get("features") if isinstance(payload, dict) else None
     if not isinstance(features, list) or not features:
         print("ERROR: 'features' must be a non-empty list.")
         return 1
@@ -26,21 +29,36 @@ def main() -> int:
     seen_ids = set()
     errors = []
     for index, feature in enumerate(features, start=1):
-        label = feature.get("name", f"row {index}")
+        if not isinstance(feature, dict):
+            errors.append(f"row {index}: expected an object")
+            continue
+
+        label = feature.get("name") or f"row {index}"
         for required in ("id", "name", "state", "type", "lat", "lon", "summary"):
             if required not in feature:
                 errors.append(f"{label}: missing '{required}'")
+
         feature_id = feature.get("id")
-        if feature_id in seen_ids:
+        if not isinstance(feature_id, str) or not feature_id.strip():
+            errors.append(f"{label}: id must be non-empty text")
+        elif feature_id in seen_ids:
             errors.append(f"{label}: duplicate id '{feature_id}'")
-        seen_ids.add(feature_id)
+        else:
+            seen_ids.add(feature_id)
+
         lat, lon = feature.get("lat"), feature.get("lon")
-        if not isinstance(lat, (int, float)) or not -90 <= lat <= 90:
-            errors.append(f"{label}: latitude is outside -90..90")
-        if not isinstance(lon, (int, float)) or not -180 <= lon <= 180:
-            errors.append(f"{label}: longitude is outside -180..180")
+        if isinstance(lat, bool) or not isinstance(lat, (int, float)) or not -90 <= lat <= 90:
+            errors.append(f"{label}: latitude must be between -90 and 90")
+        if isinstance(lon, bool) or not isinstance(lon, (int, float)) or not -180 <= lon <= 180:
+            errors.append(f"{label}: longitude must be between -180 and 180")
+
         if not isinstance(feature.get("summary"), str) or not feature.get("summary", "").strip():
             errors.append(f"{label}: summary must be non-empty text")
+
+        if feature.get("image"):
+            for key in ("imageAuthor", "imageLicense", "imageLicenseUrl", "imageSource"):
+                if not feature.get(key):
+                    errors.append(f"{label}: image is missing '{key}' attribution metadata")
 
     if errors:
         print("DATA VALIDATION FAILED")
@@ -49,8 +67,10 @@ def main() -> int:
         return 1
 
     print(f"OK: validated {len(features)} location records.")
-    print("Reminder: point coordinates are indicative; no official boundary polygons are included.")
+    print(f"OK: {len(seen_ids)} unique location IDs.")
+    print("Reminder: coordinates are indicative points; official boundary polygons are not included.")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
