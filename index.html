@@ -17,10 +17,16 @@
   <div class="site-loader" id="siteLoader" role="status" aria-live="polite">
     <div class="loader-card">
       <img src="./assets/images/raha-college-logo.svg" alt="Raha College logo" class="loader-logo">
-      <div class="loader-progress"><span></span></div>
+      <div class="loader-progress-ring" aria-label="Website loading progress">
+        <svg viewBox="0 0 112 112" aria-hidden="true">
+          <circle class="loader-ring-track" cx="56" cy="56" r="49"></circle>
+          <circle class="loader-ring-value" id="loaderProgressRing" cx="56" cy="56" r="49"></circle>
+        </svg>
+        <span id="loaderPercent">0%</span>
+      </div>
       <strong>RAHA COLLEGE</strong>
       <span>GEOGRAPHY DEPARTMENT · WALL MAGAZINE</span>
-      <small>Exploring places, people and the planet</small>
+      <small id="loaderStage">Preparing the geography explorer…</small>
     </div>
   </div>
   <header class="site-header" id="top">
@@ -29,7 +35,7 @@
       <span>RAHA COLLEGE <b>GEOGRAPHY DEPARTMENT</b></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#about-magazine">About</a><a href="#explorer">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast</a><a href="#india">India</a><a href="#biodiversity">Biodiversity</a>
+      <a href="#home">Home</a><a href="#about-magazine">About</a><a href="#explorer">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast</a><a href="#india">India</a><a href="#biodiversity">Biodiversity</a><a href="./terms.html">Terms</a><a href="./about.html">About Developer</a>
     </nav>
     <div class="header-actions">
       <label class="language-wrap" for="languageSelect"><span aria-hidden="true">文</span><select id="languageSelect" aria-label="Translate website"><option value="en">English</option><option value="hi">हिन्दी</option><option value="as">অসমীয়া</option></select></label><div id="google_translate_element" aria-hidden="true"></div>
@@ -42,7 +48,7 @@
   </header>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-nav-top"><span>RAHA COLLEGE GEOGRAPHY</span><button id="closeMenu" aria-label="Close navigation">×</button></div>
-    <a href="#home">Home <span>01</span></a><a href="#about-magazine">About the Magazine <span>02</span></a><a href="#explorer">Explore Earth <span>03</span></a><a href="#assam">Assam <span>04</span></a><a href="#northeast">Northeast India <span>05</span></a><a href="#india">India <span>06</span></a><a href="#biodiversity">Biodiversity <span>07</span></a>
+    <a href="#home">Home <span>01</span></a><a href="#about-magazine">About the Magazine <span>02</span></a><a href="#explorer">Explore Earth <span>03</span></a><a href="#assam">Assam <span>04</span></a><a href="#northeast">Northeast India <span>05</span></a><a href="#india">India <span>06</span></a><a href="#biodiversity">Biodiversity <span>07</span></a><a href="./terms.html">Terms & Conditions <span>08</span></a><a href="./about.html">About Developer <span>09</span></a>
     <p>GEOGRAPHY · REMOTE SENSING · CONSERVATION</p>
   </nav>
   <main>
@@ -59,7 +65,6 @@
       <a class="scroll-cue" href="#explorer"><span></span> SCROLL TO EXPLORE</a>
     </section>
     <section class="about-magazine" id="about-magazine">
-      <div class="about-magazine-mark"><img src="./assets/images/raha-college-logo.svg" alt="Raha College emblem"></div>
       <div class="about-magazine-copy">
         <div class="section-kicker section-kicker-green">A shared learning space</div>
         <h2>Geography beyond the classroom.</h2>
@@ -90,16 +95,16 @@
             <div id="cesiumContainer" class="cesium-container" aria-label="Interactive 3D Earth globe"></div>
             <div class="globe-loading" id="globeLoading"><div class="loader-ring"></div><strong>Preparing the Earth</strong><span>Loading map imagery and location data…</span></div>
             <div class="globe-error" id="globeError" hidden><strong>3D globe unavailable</strong><p>The Cesium library or map imagery could not be loaded. Check your connection and reload the page.</p><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Open OpenStreetMap ↗</a></div>
-            <div class="globe-controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="goIndia" aria-label="Fly to India">IN</button></div>
+            <div class="globe-controls"><button id="goIndia" aria-label="Return the globe to India">IN</button></div>
             <div class="imagery-switcher" role="group" aria-label="Map imagery"><button data-imagery="satellite" class="active">Satellite</button><button data-imagery="standard">Standard</button><button data-imagery="topographic">Topo</button></div>
             <div class="map-attribution" id="mapAttribution">Imagery: Esri World Imagery</div><div class="map-legend" aria-label="Map boundary legend"><span><i class="national"></i> National boundary</span><span><i class="state"></i> State boundaries</span><span>● State labels</span></div>
             <aside class="place-panel" id="placePanel" aria-live="polite" aria-hidden="true"><button class="panel-close" id="closePanel" aria-label="Close location details">×</button><div class="panel-kicker" id="panelType">PROTECTED AREA</div><button class="panel-image" id="panelImageButton" type="button" aria-label="Open place image"><img id="panelImage" src="./assets/images/forest-mosaic.svg" alt=""><span id="panelImageLabel">VIEW IMAGE ↗</span></button><h3 id="panelName">Select a location</h3><p id="panelSummary">Choose a marker or a location from the directory.</p><div class="panel-facts" id="panelFacts"></div><div class="panel-accuracy">LOCATION POINT · APPROXIMATE COORDINATES</div><a class="panel-source" id="panelSource" href="https://forest.assam.gov.in/" target="_blank" rel="noopener">Open official reference ↗</a></aside>
             <div class="map-compass" aria-hidden="true"><span>N</span><b>↑</b></div>
           </div>
         </div>
-        <div class="map-footer"><span><i></i> 3D globe controls: drag to rotate · scroll to zoom · right-drag to tilt</span><span>Boundaries: Natural Earth country + GADM-derived 36 state/UT layer · illustrative, not legal</span></div>
+        <div class="map-footer"><span><i></i> Drag to rotate the Earth · zoom and pan are locked</span><span>Boundaries: Natural Earth country + GADM-derived 36 state/UT layer · illustrative, not legal</span></div>
       </div>
-      <p class="map-disclaimer">The globe uses public web map imagery. Satellite imagery is not live or real-time. Terrain is currently displayed on the reference ellipsoid; elevation terrain requires a dedicated terrain dataset and service.</p>
+      <p class="map-disclaimer">The globe uses public web map imagery. Satellite imagery is not live or real-time. The globe remains at a fixed viewing scale; drag to rotate it. Terrain is currently displayed on the reference ellipsoid; elevation terrain requires a dedicated terrain dataset and service.</p>
     </section>
     <section class="region-section" id="assam"><div class="section-heading section-heading-light"><div><div class="section-kicker section-kicker-green">02 / Assam explorer</div><h2>Where the Brahmaputra breathes.</h2></div><p>Explore Assam's national parks, wildlife sanctuaries and wetlands. Select a place to fly to its approximate map point.</p></div><div class="feature-grid" id="assamGrid"></div></section>
     <section class="northeast-section" id="northeast"><div class="section-heading section-heading-dark"><div><div class="section-kicker">03 / Northeast India</div><h2>Eight states. Many worlds.</h2></div><p>From Eastern Himalayan landscapes to the floodplains and forests of the Indo-Burma region, explore selected protected areas across the Northeast.</p></div><div class="state-grid" id="stateGrid"></div><div class="feature-grid feature-grid-northeast" id="northeastGrid"></div></section>
@@ -135,13 +140,14 @@
     </section>
   </div>
   <footer class="site-footer">
-    <div class="footer-brand"><img src="./assets/images/raha-college-logo.svg" alt="Raha College" class="footer-college-logo"><div><strong>RAHA COLLEGE · GEOGRAPHY DEPARTMENT</strong><p>Digital Geography Department Wall Magazine.</p></div></div>
-    <div class="footer-links"><a href="#explorer">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast India</a><a href="#india">India</a><a href="#biodiversity">Geospatial knowledge</a></div>
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><span></span><i></i></span><div><strong>RAHA COLLEGE · GEOGRAPHY DEPARTMENT</strong><p>Digital Geography Department Wall Magazine.</p></div></div>
+    <div class="footer-links"><a href="#explorer">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast India</a><a href="#india">India</a><a href="#biodiversity">Geospatial knowledge</a><a href="./terms.html">Terms & Conditions</a><a href="./about.html">About Developer</a></div>
     <div class="footer-note">This educational wall magazine is a student-facing geography resource. Location points are indicative, not legal boundaries. Boundary overlays are reference data, not official survey records. Photographs retain their individual source and licence credits. Morning ambience and machine translation are optional third-party services.</div>
     <div class="footer-bottom"><span>© 2026 Raha College · Geography Department</span><a href="#top">Back to top ↑</a><span>Built for geographical learning</span></div>
   </footer>
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script>
+  <script src="./assets/js/config.js"></script>
   <script type="module" src="./assets/js/main.js"></script>
   <script>
     function googleTranslateElementInit() {
