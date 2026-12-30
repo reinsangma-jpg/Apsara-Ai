@@ -321,6 +321,18 @@ export function resetGlobe(){
   viewer.selectedEntity=undefined;
   flyTo(22.5,79);
 }
+
+export function zoomIn(){
+  if(!viewer)return;
+  const height=viewer.camera.positionCartographic.height;
+  viewer.camera.zoomIn(Math.max(20000,height*0.32));
+}
+export function zoomOut(){
+  if(!viewer)return;
+  const height=viewer.camera.positionCartographic.height;
+  viewer.camera.zoomOut(Math.max(20000,height*0.32));
+}
+
 export function flyToIndia(){flyTo(22.5,79)}
 export function flyToAssam(){flyTo(26.2,92.8)}
 export function flyToNortheast(){flyTo(26.4,93.2)}
