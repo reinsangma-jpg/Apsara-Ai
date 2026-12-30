@@ -166,7 +166,7 @@ function applyTileLayer(kind){
  layer.on("tileerror",()=>{
   if(activeTileLayer!==layer||activeImageryKind!==kind)return;
   tileFailureCount++;
-  if(tileFailureCount>=5&&kind!=="standard"&&!mapFallbackActive){
+  if(activeTileLayer===layer&&activeImageryKind===kind&&tileFailureCount>=5&&kind!=="standard"&&!mapFallbackActive){
    mapFallbackActive=true;
    mapStatus("SATELLITE TILES UNAVAILABLE · SWITCHING TO OPENSTREETMAP");
    setMapAttribution("Fallback imagery · © OpenStreetMap contributors");
@@ -275,7 +275,7 @@ export async function createGlobe(containerId,features,onSelect){
   attributionControl:true
  });
  viewer.setView([22.5,79],5);
- L.control.zoom({position:"bottomright"}).addTo(viewer);
+ // Zoom is provided by the custom +/− controls and mouse-wheel / touch gestures.
  viewer.on("zoomend",updateStateLabelVisibility);
  await applyTileLayer("satellite");
  addFeatureMarkers(features,onSelect);
