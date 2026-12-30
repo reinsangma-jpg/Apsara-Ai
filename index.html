@@ -11,18 +11,71 @@
 @media(max-width:760px){.nav{display:none}.menu{display:block}.hero:after{right:-22%;width:70vw;opacity:.6}.cards{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){header{top:7px;width:calc(100% - 14px);height:55px}.brand{font-size:9px}.hero-inner{width:calc(100% - 38px)}.hero h1{font-size:clamp(48px,13vw,68px)}.hero p{font-size:12px}.stats{gap:17px;margin-top:38px}.stats strong{font-size:16px}.section{padding:58px 18px}.map-wrap{height:75svh;min-height:540px}.map-tools{top:65px;left:9px}.map-tools button{padding:8px;font-size:9px}.legend{left:9px;bottom:9px;font-size:8px}.layers{right:9px;bottom:9px;max-width:65%;gap:4px}.layers button{padding:7px;font-size:8px}.cards{grid-template-columns:1fr}.card img{height:180px}.tiles{grid-template-columns:1fr 1fr}.tile{padding:13px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.explore-strip{display:grid;grid-template-columns:1.2fr .9fr 1.1fr;gap:12px;padding:22px max(22px,calc((100vw - 1150px)/2));background:#e9efec;color:#10293a}
+.strip-panel{min-height:260px;padding:25px;border-radius:13px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.strip-panel h3{font-size:clamp(21px,2.5vw,31px);line-height:1.08;letter-spacing:-.05em;max-width:330px;margin:10px 0}
+.strip-panel p{font-size:11px;line-height:1.7;max-width:330px}
+.strip-panel a,.strip-panel button{align-self:flex-start;margin-top:10px;border:1px solid currentColor;border-radius:999px;padding:10px 14px;background:transparent;color:inherit;font-size:10px;cursor:pointer}
+.strip-photo{background:linear-gradient(0deg,#061321f2,#06132112 90%),url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85') center/cover;color:white}
+.strip-carousel{background:#f9f8f2;color:#10293a;justify-content:space-between}
+.strip-carousel .slide-kicker{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#347c79}
+.strip-carousel h3{font-size:26px}
+.strip-dots{display:flex;gap:6px;margin-top:20px}
+.strip-dots button{width:25px;height:3px;border:0;padding:0;background:#cbd4d0;border-radius:5px;margin:0}
+.strip-dots button.active{background:#1c7776;width:42px}
+.strip-discover{background:linear-gradient(0deg,#04101df5,#04101d45),url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85') center/cover;color:white}
+.strip-discover button{border-color:#8be7f5;color:#dffaff}
+#mobileNav{display:none;position:fixed;inset:0;z-index:20;background:#04101df7;backdrop-filter:blur(18px);padding:90px 25px 30px;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#mobileNav.open{display:flex}
+#mobileNav a{font-size:clamp(25px,7vw,42px);font-weight:600;letter-spacing:-1.5px}
+#mobileNav .close-nav{position:absolute;right:22px;top:22px;border:1px solid #ffffff44;background:transparent;color:white;border-radius:50%;width:42px;height:42px;font-size:20px}
+.hero h1 span{background:linear-gradient(100deg,#b7f3ff,#54c9e9 60%,#78d6b0);background-clip:text;color:transparent}
+header{border-radius:999px;box-shadow:0 14px 48px #0005}
+.btn{transition:transform .25s,border-color .25s,background .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.card img{transition:filter .3s,transform .5s}
+.card:hover img{filter:saturate(1.1);transform:scale(1.025)}
+.tiles .tile{transition:transform .25s,border-color .25s}
+.tiles .tile:hover{transform:translateY(-4px);border-color:#65d9f277}
+@media(max-width:760px){.explore-strip{grid-template-columns:1fr}.strip-panel{min-height:220px}}
+@media(prefers-reduced-motion:reduce){.strip-dots button{transition:none}}
+
 </style>
 </head>
 <body>
 <header><a class="brand" href="#home"><b>◎</b> BHARAT GEOINTELLIGENCE</a><nav class="nav"><a href="#home">Home</a><a href="#explore">3D Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast</a><a href="#biodiversity">Biodiversity</a></nav><button class="menu" id="menu">☰</button></header>
 <main>
+
+<div id="mobileNav" aria-hidden="true"><button class="close-nav" id="closeNav" aria-label="Close menu">×</button><a href="#home">Home</a><a href="#explore">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast India</a><a href="#biodiversity">Biodiversity</a></div>
+<section class="explore-strip" id="discover">
+ <article class="strip-panel strip-photo"><div class="kicker">Field guide / 01</div><h3>Discover the extraordinary biodiversity of India.</h3><p>Explore protected landscapes, habitats and the species they sustain.</p><a href="#biodiversity">Explore protected areas ↗</a></article>
+ <article class="strip-panel strip-carousel"><div><div class="slide-kicker" id="slideKicker">Geographical intelligence · 01</div><h3 id="slideTitle">Explore India's diverse mountain ecosystems.</h3><p id="slideBody">From Himalayan ranges to the hills of Northeast India.</p></div><div class="strip-dots" id="slideDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button></div></article>
+ <article class="strip-panel strip-discover"><div class="kicker">Protected landscapes / 03</div><h3>Explore India's natural heritage.</h3><p>National Parks, Wildlife Sanctuaries, wetlands and biosphere reserves.</p><button onclick="document.querySelector('#assam').scrollIntoView({behavior:'smooth'})">Begin discovery ↗</button></article>
+</section>
 <section class="hero" id="home"><div class="hero-inner"><div class="eyebrow">A new perspective on our planet</div><h1>Explore the <span>Living Earth.</span></h1><p>Discover India's extraordinary biodiversity through immersive geographical exploration. Journey from Himalayan highlands to riverine forests, wetlands and the living landscapes of Northeast India.</p><div class="actions"><button class="btn primary" onclick="document.querySelector('#explore').scrollIntoView({behavior:'smooth'})">Explore 3D Earth ↗</button><a class="btn" href="#biodiversity">Discover biodiversity</a></div><div class="stats"><div><strong>28 + 8</strong>States & territories</div><div><strong>3D Earth</strong>Interactive globe</div><div><strong>GIS</strong>Geospatial insight</div></div></div></section>
 <section class="map-section" id="explore"><div class="map-heading"><div class="kicker">01 / Interactive geography</div><h2>Earth, at your fingertips.</h2><p>Rotate, tilt, pan and zoom the globe. Search protected areas or select a featured location to fly to its mapped coordinates. The base map uses OpenStreetMap tiles, not a live satellite feed.</p></div><div class="map-wrap" id="mapWrap"><div id="globe" class="globe"></div><div class="search"><input id="query" placeholder="Search parks, sanctuaries, states…"><button id="searchBtn">SEARCH</button><div class="results" id="results"></div></div><div class="map-tools"><button onclick="fly(22.5,79,4200000)">⌖ India</button><button onclick="fly(26.2,92.8,850000)">⌖ Assam</button><button onclick="fly(0,0,22000000)">◎ Earth view</button></div><div class="legend"><div><i></i> Assam protected areas</div><div><i class="gold"></i> Northeast locations</div></div><div class="layers"><button class="active" data-layer="standard">Standard map</button><button data-layer="satellite">Satellite*</button><button data-layer="night">Night Earth*</button></div><aside class="info" id="info"><button id="close">✕</button><small id="kind">Protected area</small><h3 id="title">Explore a location</h3><p id="desc">Select a marker or search for a protected area.</p><div class="facts" id="facts"></div><a id="source" target="_blank" rel="noopener">Official information ↗</a></aside></div><div class="map-note">* Satellite and night imagery are not connected in this version. Map data © OpenStreetMap contributors. Protected-area coordinates are indicative.</div></section>
 <section class="section" id="assam"><div class="kicker">02 / Assam first</div><h2>Where the Brahmaputra breathes.</h2><p class="section-intro">From Kaziranga's floodplain grasslands to the evergreen forests of Dehing Patkai, explore Assam's protected landscapes. Select a card to locate it on the globe.</p><div class="cards" id="assamCards"></div></section>
 <section class="section dark" id="northeast"><div class="kicker">03 / Northeast India</div><h2>A region of living diversity.</h2><p class="section-intro">Eastern Himalayan ecosystems, Indo-Burma forests, river valleys, wetlands and high-altitude landscapes form one of India's most ecologically distinctive regions.</p><div class="cards" id="neCards"></div></section>
 <section class="section dark" id="biodiversity"><div class="kicker">04 / Ecological intelligence</div><h2>Read the landscape.</h2><p class="section-intro">Geospatial technology helps researchers observe patterns, understand change and support conservation decisions. These are educational explainers, not live analytical services.</p><div class="tiles"><article class="tile"><b>🛰</b><h3>Remote sensing</h3><p>Observing Earth's surface using satellite and airborne sensors.</p></article><article class="tile"><b>⌖</b><h3>Geographic information systems</h3><p>Organising and analysing location-linked datasets and spatial relationships.</p></article><article class="tile"><b>▧</b><h3>Land-cover mapping</h3><p>Classifying forest, water, cropland and built-up areas.</p></article><article class="tile"><b>⌁</b><h3>Terrain models</h3><p>Elevation data supports slope, watershed and landscape analysis.</p></article></div><div class="resources"><a href="https://www.isro.gov.in/" target="_blank">ISRO ↗</a><a href="https://www.moef.gov.in/" target="_blank">MoEFCC ↗</a><a href="https://wiienvis.nic.in/" target="_blank">Wildlife Institute of India ↗</a><a href="https://www.protectedplanet.net/" target="_blank">Protected Planet ↗</a><a href="https://www.ramsar.org/" target="_blank">Ramsar ↗</a><a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap ↗</a></div></section>
 </main><footer><div><strong>BHARAT GEOINTELLIGENCE</strong><br>Explore the living landscapes of India.</div><div>Educational geographical exploration platform.<br>Not an official government mapping authority.</div><div>© 2026 Bharat Geointelligence</div></footer>
-<script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script>
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js">
+const mobileNav=document.getElementById('mobileNav');
+document.getElementById('menu').onclick=()=>{mobileNav.classList.add('open');mobileNav.setAttribute('aria-hidden','false')};
+document.getElementById('closeNav').onclick=()=>{mobileNav.classList.remove('open');mobileNav.setAttribute('aria-hidden','true')};
+mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileNav.classList.remove('open');mobileNav.setAttribute('aria-hidden','true')}));
+const intelligenceSlides=[
+ ['Geographical intelligence · 01',"Explore India's diverse mountain ecosystems.",'From Himalayan ranges to the highlands of Northeast India.'],
+ ['Geographical intelligence · 02','Discover extraordinary forest biodiversity.','Explore tropical rainforests, subtropical forests and riverine habitats.'],
+ ['Geographical intelligence · 03','Understand rivers, wetlands and floodplains.','Follow the Brahmaputra basin and the wetlands that sustain life.'],
+ ['Geographical intelligence · 04','Read the Earth through satellite imagery.','Remote sensing helps reveal patterns of land and environmental change.']
+];
+let slideIndex=0,slideTimer;
+function setSlide(i){slideIndex=i;const s=intelligenceSlides[i];document.getElementById('slideKicker').textContent=s[0];document.getElementById('slideTitle').textContent=s[1];document.getElementById('slideBody').textContent=s[2];document.querySelectorAll('#slideDots button').forEach((b,n)=>b.classList.toggle('active',n===i))}
+function startSlides(){clearInterval(slideTimer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)slideTimer=setInterval(()=>setSlide((slideIndex+1)%4),3500)}
+document.querySelectorAll('#slideDots button').forEach((b,i)=>b.onclick=()=>{setSlide(i);startSlides()});startSlides();
+
+</script>
 <script>
 const places=[
 ['Kaziranga National Park','Assam','National Park',26.5775,93.1711,'Floodplain grasslands and wetlands, internationally recognised for conservation of the greater one-horned rhinoceros.','Golaghat, Nagaon, Sonitpur & Biswanath','https://whc.unesco.org/en/list/337/'],
