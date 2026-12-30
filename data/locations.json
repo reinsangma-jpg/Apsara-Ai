@@ -119,12 +119,7 @@
       "district": "Golaghat, Nagaon, Sonitpur and Biswanath",
       "summary": "A protected floodplain landscape in the Brahmaputra valley, internationally recognised for its conservation importance.",
       "officialUrl": "https://whc.unesco.org/en/list/337/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Kaziranga_Rhinoceros.jpg/960px-Kaziranga_Rhinoceros.jpg",
-      "imageCaption": "Greater one-horned rhinoceros in Kaziranga National Park.",
-      "imageAuthor": "Satish Krishnamurthy",
-      "imageLicense": "CC BY 2.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Kaziranga_Rhinoceros.jpg"
+      "googleMapsQuery": "Kaziranga National Park, Assam, India"
     },
     {
       "id": "manas",
@@ -137,12 +132,7 @@
       "district": "Western Assam, along the Bhutan border",
       "summary": "A Himalayan foothill landscape of forests, grasslands and river systems. Manas is also a UNESCO World Heritage property.",
       "officialUrl": "https://whc.unesco.org/en/list/338/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Manas_National_Park_Landscape.jpg/960px-Manas_National_Park_Landscape.jpg",
-      "imageCaption": "Grassland and forest landscape in Manas National Park.",
-      "imageAuthor": "chandrashekharbasumatary via Flickr",
-      "imageLicense": "CC BY 2.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Manas_National_Park_Landscape.jpg"
+      "googleMapsQuery": "Manas National Park, Assam, India"
     },
     {
       "id": "nameri",
@@ -155,12 +145,7 @@
       "district": "Sonitpur",
       "summary": "A protected forest and river landscape in the Eastern Himalayan foothills.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White-winged%20Duck%20(Asarcornis%20scutulata)%2C%20Nameri%20NP%2C%20Assam.jpg?width=1200",
-      "imageCaption": "White-winged duck photographed in Nameri National Park.",
-      "imageAuthor": "Pallav Pranjal",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:White-winged_Duck_(Asarcornis_scutulata),_Nameri_NP,_Assam.jpg"
+      "googleMapsQuery": "Nameri National Park, Assam, India"
     },
     {
       "id": "orang",
@@ -173,39 +158,7 @@
       "district": "Darrang and Sonitpur",
       "summary": "A protected floodplain landscape on the north bank of the Brahmaputra.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:The_Orang_National_Park.jpg",
-          "author": "Dhiraj Nath",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "description": "Photograph of Orang National Park, Assam.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bengal%20Florican%20(Houbaropsis%20bengalensis%20bengalensis).jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Bengal%20Florican%20(Houbaropsis%20bengalensis%20bengalensis).jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Bengal_Florican_(Houbaropsis_bengalensis_bengalensis).jpg",
-          "author": "Nejib Ahmed",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Bengal florican photographed at Orang Tiger Reserve, Assam.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=1200",
-      "imageAuthor": "Dhiraj Nath",
-      "imageLicense": "CC0 1.0",
-      "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:The_Orang_National_Park.jpg",
-      "imageCaption": "Photograph of Orang National Park, Assam.",
-      "photoSearchTerms": [
-        "Orang National Park Assam",
-        "Orang Tiger Reserve rhinoceros",
-        "Orang National Park birds grassland"
-      ]
+      "googleMapsQuery": "Orang National Park, Assam, India"
     },
     {
       "id": "dibru-saikhowa",
@@ -218,12 +171,7 @@
       "district": "Dibrugarh and Tinsukia",
       "summary": "A riverine and wetland landscape associated with the Brahmaputra and its tributary systems.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/97/DIBRU_SAIKHOWA.jpg",
-      "imageCaption": "A landscape view from Dibru-Saikhowa National Park.",
-      "imageAuthor": "Hiranmoy Boruah",
-      "imageLicense": "CC BY-SA 3.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:DIBRU_SAIKHOWA.jpg"
+      "googleMapsQuery": "Dibru-Saikhowa National Park, Assam, India"
     },
     {
       "id": "raimona",
@@ -236,39 +184,7 @@
       "district": "Kokrajhar",
       "summary": "A forested protected landscape in western Assam adjoining the transboundary forest region of Bhutan.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Singi%20stream%20in%20Raimona%20NP.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Singi%20stream%20in%20Raimona%20NP.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Singi_stream_in_Raimona_NP.jpg",
-          "author": "Panjit basumatary",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "A stream in Raimona National Park.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild%20elephant%20Raimona%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild%20elephant%20Raimona%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Wild_elephant_Raimona_National_Park.jpg",
-          "author": "Panjit basumatary",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Asian elephants photographed in Raimona National Park.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Singi%20stream%20in%20Raimona%20NP.jpg?width=1200",
-      "imageAuthor": "Panjit basumatary",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Singi_stream_in_Raimona_NP.jpg",
-      "imageCaption": "A stream in Raimona National Park.",
-      "photoSearchTerms": [
-        "Raimona National Park Assam",
-        "Raimona National Park wildlife",
-        "Kokrajhar Assam forest wildlife"
-      ]
+      "googleMapsQuery": "Raimona National Park, Assam, India"
     },
     {
       "id": "dehing-patkai",
@@ -281,12 +197,7 @@
       "district": "Dibrugarh and Tinsukia",
       "summary": "A lowland rainforest landscape in eastern Assam, part of the wider Dehing-Patkai forest region.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Dehing_Patkai.jpg/960px-Dehing_Patkai.jpg",
-      "imageCaption": "Evergreen rainforest landscape in the Dehing Patkai forest region.",
-      "imageAuthor": "Trideep Dutta Photography",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Dehing_Patkai.jpg"
+      "googleMapsQuery": "Dehing Patkai National Park, Assam, India"
     },
     {
       "id": "pobitora",
@@ -299,12 +210,7 @@
       "district": "Morigaon",
       "summary": "A small Brahmaputra floodplain sanctuary containing grassland and wetland habitats.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Pobitora_Wildlife_Sanctuary_Assam.jpg/960px-Pobitora_Wildlife_Sanctuary_Assam.jpg",
-      "imageCaption": "Floodplain and wetland landscape at Pobitora Wildlife Sanctuary.",
-      "imageAuthor": "Prof. Vikramjit Kakati",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary_Assam.jpg"
+      "googleMapsQuery": "Pobitora Wildlife Sanctuary, Assam, India"
     },
     {
       "id": "hoollongapar",
@@ -317,12 +223,7 @@
       "district": "Jorhat",
       "summary": "An isolated evergreen forest sanctuary in Upper Assam, known for its primate habitat.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Western_hoolock_gibbon_-_Hollongapar_Gibbon_Sanctuary_2023-01-12_01.jpg/960px-Western_hoolock_gibbon_-_Hollongapar_Gibbon_Sanctuary_2023-01-12_01.jpg",
-      "imageCaption": "A western hoolock gibbon in the canopy at Hollongapar Gibbon Sanctuary.",
-      "imageAuthor": "Krunal Desai - Wildlife Photography",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Western_hoolock_gibbon_-_Hollongapar_Gibbon_Sanctuary_2023-01-12_01.jpg"
+      "googleMapsQuery": "Hoollongapar Gibbon Wildlife Sanctuary, Assam, India"
     },
     {
       "id": "chakrashila",
@@ -335,39 +236,7 @@
       "district": "Kokrajhar and Dhubri region",
       "summary": "A protected hill-forest landscape in western Assam.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "photoSearchTerms": [
-        "Chakrashila Wildlife Sanctuary golden langur",
-        "Chakrashila Assam forest wildlife",
-        "Kokrajhar Assam forest golden langur"
-      ],
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chakrashila%20NB.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chakrashila%20NB.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Chakrashila_NB.jpg",
-          "author": "Greentech17",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Nature camp conducted in Chakrashila Wildlife Sanctuary.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20langur%20(Chakrashila%20Wildlife%20Sanctuary).jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20langur%20(Chakrashila%20Wildlife%20Sanctuary).jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Golden_langur_(Chakrashila_Wildlife_Sanctuary).jpg",
-          "author": "Bikswiki123",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Golden langur at Chakrashila Wildlife Sanctuary.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chakrashila%20NB.jpg?width=1200",
-      "imageAuthor": "Greentech17",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Chakrashila_NB.jpg",
-      "imageCaption": "Nature camp conducted in Chakrashila Wildlife Sanctuary."
+      "googleMapsQuery": "Chakrashila Wildlife Sanctuary, Assam, India"
     },
     {
       "id": "bornadi",
@@ -380,39 +249,7 @@
       "district": "Udalguri",
       "summary": "A foothill sanctuary along the Bhutan border, with forest and grassland habitats.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "photoSearchTerms": [
-        "Bornadi Wildlife Sanctuary Assam",
-        "Bornadi forest Udalguri Assam",
-        "Bhutan foothills Assam forest"
-      ],
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/When%20green%20glows%2C%20you%20know%20it's%20her.%20Emerald%20Dove.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/When%20green%20glows%2C%20you%20know%20it's%20her.%20Emerald%20Dove.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:When_green_glows,_you_know_it's_her._Emerald_Dove.jpg",
-          "author": "Lakhinandan herper",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Emerald dove photographed at Bornadi Wildlife Sanctuary.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20moment%20in%20the%20heart%20of%20Bornodi%2C%20where%20the%20forest%20holds%20its%20breath%20and%20the%20Great%20Hornbill%20becomes%20a%20part%20of%20the%20wilderness%20itself.%20Some%20encounters%20are%20more%20than%20photographs-they%20are%20memories%20of%20the%20wild%20that%20stay%20with%20you%20long.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20moment%20in%20the%20heart%20of%20Bornodi%2C%20where%20the%20forest%20holds%20its%20breath%20and%20the%20Great%20Hornbill%20becomes%20a%20part%20of%20the%20wilderness%20itself.%20Some%20encounters%20are%20more%20than%20photographs-they%20are%20memories%20of%20the%20wild%20that%20stay%20with%20you%20long.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Beautiful_moment_in_the_heart_of_Bornodi,_where_the_forest_holds_its_breath_and_the_Great_Hornbill_becomes_a_part_of_the_wilderness_itself._Some_encounters_are_more_than_photographs-they_are_memories_of_the_wild_that_stay_with_you_long.jpg",
-          "author": "Lakhinandan herper",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Great hornbill photographed at Bornadi Wildlife Sanctuary.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/When%20green%20glows%2C%20you%20know%20it's%20her.%20Emerald%20Dove.jpg?width=1200",
-      "imageAuthor": "Lakhinandan herper",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:When_green_glows,_you_know_it's_her._Emerald_Dove.jpg",
-      "imageCaption": "Emerald dove photographed at Bornadi Wildlife Sanctuary."
+      "googleMapsQuery": "Bornadi Wildlife Sanctuary, Assam, India"
     },
     {
       "id": "sonai-rupai",
@@ -425,23 +262,7 @@
       "district": "Sonitpur",
       "summary": "A foothill protected landscape in northern Assam.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "photoSearchTerms": [
-        "Sonai Rupai Wildlife Sanctuary Assam",
-        "Sonai Rupai Wildlife Sanctuary hornbill elephant",
-        "Sonitpur Assam foothill forest wildlife"
-      ],
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
-          "author": "Sougata Sinha Roy",
-          "license": "CC BY 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-          "description": "Regional context photograph. Landscape and biodiversity of Manas National Park, within the Manas Biosphere Reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Sonai Rupai Wildlife Sanctuary, Assam, India"
     },
     {
       "id": "garampani",
@@ -454,39 +275,7 @@
       "district": "Karbi Anglong",
       "summary": "A forested protected area in the Karbi Anglong hill region.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "photoSearchTerms": [
-        "Garampani Wildlife Sanctuary Karbi Anglong",
-        "Karbi Anglong forest wildlife",
-        "Karbi Anglong Assam evergreen forest"
-      ],
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani%20hanging%20bridge.JPG?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani%20hanging%20bridge.JPG?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Garampani_hanging_bridge.JPG",
-          "author": "Babulbaishya",
-          "license": "CC BY-SA 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-          "description": "Hanging bridge at Garampani Wildlife Sanctuary, Karbi Anglong, Assam.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20water%20spring.JPG?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20water%20spring.JPG?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Hot_water_spring.JPG",
-          "author": "Babulbaishya",
-          "license": "CC BY-SA 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-          "description": "Hot water spring at Garampani Wildlife Sanctuary, Karbi Anglong, Assam.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani%20hanging%20bridge.JPG?width=1200",
-      "imageAuthor": "Babulbaishya",
-      "imageLicense": "CC BY-SA 3.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Garampani_hanging_bridge.JPG",
-      "imageCaption": "Hanging bridge at Garampani Wildlife Sanctuary, Karbi Anglong, Assam."
+      "googleMapsQuery": "Garampani Wildlife Sanctuary, Assam, India"
     },
     {
       "id": "amchang",
@@ -499,23 +288,7 @@
       "district": "Kamrup Metropolitan",
       "summary": "A forested hill landscape on the eastern edge of the Guwahati urban region.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "photoSearchTerms": [
-        "Amchang Wildlife Sanctuary Guwahati Assam",
-        "Amchang Wildlife Sanctuary Greater Adjutant",
-        "Amchang Wildlife Sanctuary Assam bird forest"
-      ],
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/When%20green%20glows%2C%20you%20know%20it's%20her.%20Emerald%20Dove.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/When%20green%20glows%2C%20you%20know%20it's%20her.%20Emerald%20Dove.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:When_green_glows,_you_know_it's_her._Emerald_Dove.jpg",
-          "author": "Lakhinandan herper",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Emerald dove photographed at Bornadi Wildlife Sanctuary. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Amchang Wildlife Sanctuary, Assam, India"
     },
     {
       "id": "panidihing",
@@ -528,23 +301,7 @@
       "district": "Sivasagar",
       "summary": "A wetland and floodplain sanctuary in the Brahmaputra valley.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "photoSearchTerms": [
-        "Pani Dihing Wildlife Sanctuary Sivasagar Assam",
-        "Pani Dihing Wildlife Sanctuary Grey Plover",
-        "Rusty-bellied Shortwing Pani Dihing bird Assam"
-      ],
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fisherman%20at%20Dipor%20Beel%2C%20Guwahati.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fisherman%20at%20Dipor%20Beel%2C%20Guwahati.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Fisherman_at_Dipor_Beel,_Guwahati.jpg",
-          "author": "Ishanjyotibora",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Fisherman at Dipor Beel, Guwahati. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Panidihing Wildlife Sanctuary, Assam, India"
     },
     {
       "id": "deepor-beel",
@@ -557,39 +314,7 @@
       "district": "Kamrup Metropolitan",
       "summary": "A freshwater wetland near Guwahati, listed as a Ramsar Site.",
       "officialUrl": "https://rsis.ramsar.org/ris/1207",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Deepor%20beel.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Deepor%20beel.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Deepor_beel.jpg",
-          "author": "Renzut",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "View of Deepor Beel, an avian wetland in Assam.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fisherman%20at%20Dipor%20Beel%2C%20Guwahati.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fisherman%20at%20Dipor%20Beel%2C%20Guwahati.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Fisherman_at_Dipor_Beel,_Guwahati.jpg",
-          "author": "Ishanjyotibora",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Fisherman at Dipor Beel, Guwahati.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Deepor%20beel.jpg?width=1200",
-      "imageAuthor": "Renzut",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Deepor_beel.jpg",
-      "imageCaption": "View of Deepor Beel, an avian wetland in Assam.",
-      "photoSearchTerms": [
-        "Deepor Beel Assam",
-        "Dipor Bil Guwahati birds",
-        "Deepor Beel Ramsar wetland"
-      ]
+      "googleMapsQuery": "Deepor Beel, Assam, India"
     },
     {
       "id": "namdapha",
@@ -602,18 +327,7 @@
       "district": "Changlang",
       "summary": "A large protected landscape spanning tropical foothills to montane forest zones.",
       "officialUrl": "https://arunachalforests.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:The_Orang_National_Park.jpg",
-          "author": "Dhiraj Nath",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "description": "Regional context photograph. Photograph of Orang National Park, Assam. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Namdapha National Park, Arunachal Pradesh, India"
     },
     {
       "id": "mouling",
@@ -626,18 +340,7 @@
       "district": "Upper Siang",
       "summary": "A mountainous protected landscape in the Upper Siang region.",
       "officialUrl": "https://arunachalforests.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape%20Namdapha%20Forest%20IMG%202591%2022.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape%20Namdapha%20Forest%20IMG%202591%2022.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Landscape_Namdapha_Forest_IMG_2591_22.jpg",
-          "author": "Rohit Naniwadekar",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Forest landscape at Namdapha Tiger Reserve, Arunachal Pradesh, shown as regional habitat context for the Indo-Burma hotspot. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Mouling National Park, Arunachal Pradesh, India"
     },
     {
       "id": "balpakram",
@@ -650,18 +353,7 @@
       "district": "South Garo Hills",
       "summary": "A plateau, forest and canyon landscape in the Garo Hills.",
       "officialUrl": "https://megforest.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20moment%20in%20the%20heart%20of%20Bornodi%2C%20where%20the%20forest%20holds%20its%20breath%20and%20the%20Great%20Hornbill%20becomes%20a%20part%20of%20the%20wilderness%20itself.%20Some%20encounters%20are%20more%20than%20photographs-they%20are%20memories%20of%20the%20wild%20that%20stay%20with%20you%20long.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20moment%20in%20the%20heart%20of%20Bornodi%2C%20where%20the%20forest%20holds%20its%20breath%20and%20the%20Great%20Hornbill%20becomes%20a%20part%20of%20the%20wilderness%20itself.%20Some%20encounters%20are%20more%20than%20photographs-they%20are%20memories%20of%20the%20wild%20that%20stay%20with%20you%20long.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Beautiful_moment_in_the_heart_of_Bornodi,_where_the_forest_holds_its_breath_and_the_Great_Hornbill_becomes_a_part_of_the_wilderness_itself._Some_encounters_are_more_than_photographs-they_are_memories_of_the_wild_that_stay_with_you_long.jpg",
-          "author": "Lakhinandan herper",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Great hornbill photographed at Bornadi Wildlife Sanctuary. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Balpakram National Park, Meghalaya, India"
     },
     {
       "id": "nokrek",
@@ -674,12 +366,7 @@
       "district": "West Garo Hills",
       "summary": "A forested hill protected area associated with the Nokrek Biosphere Reserve.",
       "officialUrl": "https://megforest.gov.in/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Nokrek_National_Park%2C_Tura%2C_Meghalaya.jpg/960px-Nokrek_National_Park%2C_Tura%2C_Meghalaya.jpg",
-      "imageCaption": "Nokrek National Park landscape near Tura, Meghalaya.",
-      "imageAuthor": "Moniruj",
-      "imageLicense": "CC0 1.0",
-      "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Nokrek_National_Park,_Tura,_Meghalaya.jpg"
+      "googleMapsQuery": "Nokrek National Park, Meghalaya, India"
     },
     {
       "id": "keibul-lamjao",
@@ -692,12 +379,7 @@
       "district": "Bishnupur",
       "summary": "A wetland national park within Loktak Lake, associated with floating phumdi habitat.",
       "officialUrl": "https://manipurforest.gov.in/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Keibul_lamjao_national_park.jpeg/960px-Keibul_lamjao_national_park.jpeg",
-      "imageCaption": "View over the floating wetland landscape of Keibul Lamjao National Park.",
-      "imageAuthor": "Nightflyer (Wikimedia Commons)",
-      "imageLicense": "Free Art License",
-      "imageLicenseUrl": "https://artlibre.org/licence/lal/en/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Keibul_lamjao_national_park.jpeg"
+      "googleMapsQuery": "Keibul Lamjao National Park, Manipur, India"
     },
     {
       "id": "murlen",
@@ -710,18 +392,7 @@
       "district": "Champhai",
       "summary": "A montane forest protected landscape in eastern Mizoram.",
       "officialUrl": "https://forest.mizoram.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Singi%20stream%20in%20Raimona%20NP.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Singi%20stream%20in%20Raimona%20NP.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Singi_stream_in_Raimona_NP.jpg",
-          "author": "Panjit basumatary",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. A stream in Raimona National Park. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Murlen National Park, Mizoram, India"
     },
     {
       "id": "phawngpui",
@@ -734,12 +405,7 @@
       "district": "Lawngtlai",
       "summary": "A high-elevation protected landscape around the Blue Mountain.",
       "officialUrl": "https://forest.mizoram.gov.in/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Phawngpui_national_park.jpg/960px-Phawngpui_national_park.jpg",
-      "imageCaption": "Landscape in Phawngpui National Park, Mizoram.",
-      "imageAuthor": "Garima Singh",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Phawngpui_national_park.jpg"
+      "googleMapsQuery": "Phawngpui National Park, Mizoram, India"
     },
     {
       "id": "ntangki",
@@ -752,18 +418,7 @@
       "district": "Peren",
       "summary": "A forested protected landscape in the Peren district region.",
       "officialUrl": "https://nagaland.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chakrashila%20NB.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chakrashila%20NB.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Chakrashila_NB.jpg",
-          "author": "Greentech17",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Nature camp conducted in Chakrashila Wildlife Sanctuary. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Ntangki National Park, Nagaland, India"
     },
     {
       "id": "clouded-leopard",
@@ -776,18 +431,7 @@
       "district": "Sepahijala",
       "summary": "A protected forest landscape within the Sepahijala area.",
       "officialUrl": "https://tripura.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/River%20landscape%20IMG%2020210306%20100925.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/River%20landscape%20IMG%2020210306%20100925.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:River_landscape_IMG_20210306_100925.jpg",
-          "author": "Bishalsonar47",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Manas River landscape inside Manas National Park, part of the wider biosphere reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Clouded Leopard National Park, Tripura, India"
     },
     {
       "id": "rajbari",
@@ -800,18 +444,7 @@
       "district": "South Tripura",
       "summary": "A protected forest landscape in southern Tripura.",
       "officialUrl": "https://tripura.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild%20elephant%20Raimona%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild%20elephant%20Raimona%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Wild_elephant_Raimona_National_Park.jpg",
-          "author": "Panjit basumatary",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Asian elephants photographed in Raimona National Park. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Rajbari National Park, Tripura, India"
     },
     {
       "id": "khangchendzonga",
@@ -824,18 +457,7 @@
       "district": "North and West Sikkim",
       "summary": "A high Himalayan protected landscape of mountains, glaciers, forests and alpine ecosystems; also a UNESCO World Heritage property.",
       "officialUrl": "https://whc.unesco.org/en/list/1513/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
-          "author": "Sougata Sinha Roy",
-          "license": "CC BY 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-          "description": "Regional context photograph. Landscape and biodiversity of Manas National Park, within the Manas Biosphere Reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Khangchendzonga National Park, Sikkim, India"
     },
     {
       "id": "buxa",
@@ -848,18 +470,7 @@
       "district": "Alipurduar",
       "summary": "A protected forest landscape in the eastern Himalayan foothills of northern West Bengal.",
       "officialUrl": "https://www.wildbengal.com/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Western%20Ghats%20from%20Wayanad%2C%20Kerala.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Western%20Ghats%20from%20Wayanad%2C%20Kerala.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:The_Western_Ghats_from_Wayanad,_Kerala.jpg",
-          "author": "Akhil Mohanan",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. View of the Western Ghats from Wayanad, Kerala, representing the Western Ghats biodiversity hotspot. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Buxa National Park, West Bengal, India"
     },
     {
       "id": "india",
@@ -884,12 +495,7 @@
       "district": "Nainital and Pauri Garhwal",
       "summary": "A Himalayan foothill landscape of riverine habitats, sal forests and grasslands. The park is part of the wider Corbett Tiger Reserve.",
       "officialUrl": "https://corbettgov.org/",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Jim_Corbett_National_Park_River.jpg/960px-Jim_Corbett_National_Park_River.jpg",
-      "imageCaption": "River landscape within Jim Corbett National Park.",
-      "imageAuthor": "Atanudey83",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Jim_Corbett_National_Park_River.jpg"
+      "googleMapsQuery": "Jim Corbett National Park, Uttarakhand, India"
     },
     {
       "id": "ranthambore",
@@ -902,12 +508,7 @@
       "district": "Sawai Madhopur",
       "summary": "A dry deciduous forest and rocky hill landscape in eastern Rajasthan, widely associated with tiger conservation.",
       "officialUrl": "https://forest.rajasthan.gov.in/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tiger_-_Ranthambore_National_Park_2012-06-04.jpg/960px-Tiger_-_Ranthambore_National_Park_2012-06-04.jpg",
-      "imageCaption": "Tiger photographed in Ranthambore National Park.",
-      "imageAuthor": "Asif N Khan",
-      "imageLicense": "CC BY 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Tiger_-_Ranthambore_National_Park_2012-06-04.jpg"
+      "googleMapsQuery": "Ranthambore National Park, Rajasthan, India"
     },
     {
       "id": "gir",
@@ -920,12 +521,7 @@
       "district": "Junagadh and Gir Somnath",
       "summary": "A dry deciduous forest and scrub landscape in Gujarat, known as the principal natural habitat of the Asiatic lion.",
       "officialUrl": "https://girlion.gujarat.gov.in/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Asiatic_Lions_in_Gir_National_Park.jpg/960px-Asiatic_Lions_in_Gir_National_Park.jpg",
-      "imageCaption": "Asiatic lions in Gir National Park.",
-      "imageAuthor": "Rhea Bose",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Asiatic_Lions_in_Gir_National_Park.jpg"
+      "googleMapsQuery": "Gir National Park, Gujarat, India"
     },
     {
       "id": "sundarbans",
@@ -938,12 +534,7 @@
       "district": "South 24 Parganas",
       "summary": "A tidal mangrove landscape in the Ganges-Brahmaputra delta, shaped by estuarine channels, mudflats and coastal processes.",
       "officialUrl": "https://www.wildbengal.com/",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Mangroves_of_Sundarbans.jpg/960px-Mangroves_of_Sundarbans.jpg",
-      "imageCaption": "Mangrove vegetation in the Sundarbans.",
-      "imageAuthor": "Thennavan Jayaraman",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Mangroves_of_Sundarbans.jpg"
+      "googleMapsQuery": "Sundarbans National Park, West Bengal, India"
     },
     {
       "id": "periyar",
@@ -956,12 +547,7 @@
       "district": "Idukki and Pathanamthitta",
       "summary": "A Western Ghats protected landscape centred on forested hills and the Periyar reservoir, with tropical and montane habitats.",
       "officialUrl": "https://www.keralaforest.gov.in/",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Periyar_National_Park%2C_Kerala.jpg/960px-Periyar_National_Park%2C_Kerala.jpg",
-      "imageCaption": "The lake and forested hill landscape of Periyar.",
-      "imageAuthor": "Alifdrlam",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Periyar_National_Park,_Kerala.jpg"
+      "googleMapsQuery": "Periyar National Park, Kerala, India"
     },
     {
       "id": "kanha",
@@ -974,18 +560,7 @@
       "district": "Mandla and Balaghat",
       "summary": "A central Indian highland landscape of sal forest, meadows and streams, protected as part of the Kanha Tiger Reserve.",
       "officialUrl": "https://forest.mponline.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Bengal%20Tiger%20in%20Sundarbans%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Bengal%20Tiger%20in%20Sundarbans%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Royal_Bengal_Tiger_in_Sundarbans_National_Park.jpg",
-          "author": "Jayne Stockdale",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Royal Bengal tiger in Sundarbans National Park, within the Sundarbans Biosphere Reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Kanha National Park, Madhya Pradesh, India"
     },
     {
       "id": "hemis",
@@ -998,18 +573,7 @@
       "district": "Leh",
       "summary": "A high-altitude Trans-Himalayan landscape of arid mountains and valleys, known for snow leopard habitat.",
       "officialUrl": "https://ladakh.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Nilgiri_Biosphere_Reserve.jpg",
-          "author": "Anoop K",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Dense forest landscape near Gopinatham within the Nilgiri Biosphere Reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Hemis National Park, Ladakh, India"
     },
     {
       "id": "bandipur",
@@ -1022,18 +586,7 @@
       "district": "Chamarajanagar",
       "summary": "A Western Ghats and Deccan transition forest landscape within the Nilgiri Biosphere Reserve region.",
       "officialUrl": "https://aranya.gov.in/",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Nilgiri_Biosphere_Reserve.jpg",
-          "author": "Anoop K",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Dense forest landscape near Gopinatham within the Nilgiri Biosphere Reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Bandipur National Park, Karnataka, India"
     },
     {
       "id": "andhra-pradesh",
@@ -1358,34 +911,7 @@
       "district": "Western Assam",
       "summary": "A UNESCO biosphere reserve spanning riverine grasslands, tropical forests and the Himalayan foothills, with exceptional wildlife diversity.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
-          "author": "Sougata Sinha Roy",
-          "license": "CC BY 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-          "description": "Landscape and biodiversity of Manas National Park, within the Manas Biosphere Reserve.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/River%20landscape%20IMG%2020210306%20100925.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/River%20landscape%20IMG%2020210306%20100925.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:River_landscape_IMG_20210306_100925.jpg",
-          "author": "Bishalsonar47",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Manas River landscape inside Manas National Park, part of the wider biosphere reserve.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=1200",
-      "imageAuthor": "Sougata Sinha Roy",
-      "imageLicense": "CC BY 3.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
-      "imageCaption": "Landscape and biodiversity of Manas National Park, within the Manas Biosphere Reserve."
+      "googleMapsQuery": "Manas Biosphere Reserve, Assam, India"
     },
     {
       "id": "nokrek-biosphere",
@@ -1398,34 +924,7 @@
       "district": "Garo Hills",
       "summary": "A biosphere reserve in the Garo Hills, known for evergreen forests, rich biodiversity and the wild citrus gene pool.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fungus%20Dead%20Log%20Nokrek%20Daribokgre%20Oct24%20A7CR%2003596.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fungus%20Dead%20Log%20Nokrek%20Daribokgre%20Oct24%20A7CR%2003596.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Fungus_Dead_Log_Nokrek_Daribokgre_Oct24_A7CR_03596.jpg",
-          "author": "Timothy A. Gonsalves",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Fungi on a fallen tree trunk in Nokrek Biosphere Reserve, Daribokgre, Meghalaya.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/C.%20indica%20T%20Nokrek%20West%20Garo%20Hills.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/C.%20indica%20T%20Nokrek%20West%20Garo%20Hills.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:C._indica_T_Nokrek_West_Garo_Hills.jpg",
-          "author": "Dinesh Kumar, Milind Shivratan Ladaniya, Manju Gurjar, Sunil Kumar and Sachin Mendke",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Citrus indica associated with Nokrek Biosphere Reserve, West Garo Hills.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fungus%20Dead%20Log%20Nokrek%20Daribokgre%20Oct24%20A7CR%2003596.jpg?width=1200",
-      "imageAuthor": "Timothy A. Gonsalves",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Fungus_Dead_Log_Nokrek_Daribokgre_Oct24_A7CR_03596.jpg",
-      "imageCaption": "Fungi on a fallen tree trunk in Nokrek Biosphere Reserve, Daribokgre, Meghalaya."
+      "googleMapsQuery": "Nokrek Biosphere Reserve, Meghalaya, India"
     },
     {
       "id": "nilgiri-biosphere",
@@ -1438,34 +937,7 @@
       "district": "Western Ghats",
       "summary": "India's first biosphere reserve, linking forests across Tamil Nadu, Kerala and Karnataka in the Western Ghats.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20biosphere%20reserve.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20biosphere%20reserve.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Nilgiri_biosphere_reserve.jpg",
-          "author": "Akhil p chandra",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Forest landscape of the Nilgiri Biosphere Reserve.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Nilgiri_Biosphere_Reserve.jpg",
-          "author": "Anoop K",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Dense forest landscape near Gopinatham within the Nilgiri Biosphere Reserve.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20biosphere%20reserve.jpg?width=1200",
-      "imageAuthor": "Akhil p chandra",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Nilgiri_biosphere_reserve.jpg",
-      "imageCaption": "Forest landscape of the Nilgiri Biosphere Reserve."
+      "googleMapsQuery": "Nilgiri Biosphere Reserve, Tamil Nadu, India"
     },
     {
       "id": "sundarbans-biosphere",
@@ -1478,34 +950,7 @@
       "district": "Ganges-Brahmaputra delta",
       "summary": "A vast tidal mangrove landscape of creeks, mudflats and estuarine habitats in the lower Ganges delta.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20Matla%20River%20at%20Sundarbans%20Biosphere%20Reserve.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20Matla%20River%20at%20Sundarbans%20Biosphere%20Reserve.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Matla_River_at_Sundarbans_Biosphere_Reserve.jpg",
-          "author": "Sudipta sadhukhan",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Matla River in the Sundarbans Biosphere Reserve.",
-          "scope": "exact-location"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Bengal%20Tiger%20in%20Sundarbans%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Bengal%20Tiger%20in%20Sundarbans%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Royal_Bengal_Tiger_in_Sundarbans_National_Park.jpg",
-          "author": "Jayne Stockdale",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Royal Bengal tiger in Sundarbans National Park, within the Sundarbans Biosphere Reserve.",
-          "scope": "exact-location"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20Matla%20River%20at%20Sundarbans%20Biosphere%20Reserve.jpg?width=1200",
-      "imageAuthor": "Sudipta sadhukhan",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Beautiful_Matla_River_at_Sundarbans_Biosphere_Reserve.jpg",
-      "imageCaption": "Matla River in the Sundarbans Biosphere Reserve."
+      "googleMapsQuery": "Sundarbans Biosphere Reserve, West Bengal, India"
     },
     {
       "id": "pachmarhi-biosphere",
@@ -1518,18 +963,7 @@
       "district": "Satpura Range",
       "summary": "A central Indian highland reserve with sal and teak forests, plateaus, gorges and important wildlife habitats.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Western%20Ghats%20from%20Wayanad%2C%20Kerala.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Western%20Ghats%20from%20Wayanad%2C%20Kerala.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:The_Western_Ghats_from_Wayanad,_Kerala.jpg",
-          "author": "Akhil Mohanan",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. View of the Western Ghats from Wayanad, Kerala, representing the Western Ghats biodiversity hotspot. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Pachmarhi Biosphere Reserve, Madhya Pradesh, India"
     },
     {
       "id": "similipal-biosphere",
@@ -1542,18 +976,7 @@
       "district": "Mayurbhanj",
       "summary": "A forested upland biosphere reserve with waterfalls, sal forests, grasslands and diverse wildlife.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Bengal%20Tiger%20in%20Sundarbans%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Bengal%20Tiger%20in%20Sundarbans%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Royal_Bengal_Tiger_in_Sundarbans_National_Park.jpg",
-          "author": "Jayne Stockdale",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Royal Bengal tiger in Sundarbans National Park, within the Sundarbans Biosphere Reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Similipal Biosphere Reserve, Odisha, India"
     },
     {
       "id": "gulf-mannar-biosphere",
@@ -1566,18 +989,7 @@
       "district": "Gulf of Mannar",
       "summary": "A marine biosphere reserve with coral reefs, seagrass beds, mangroves and island ecosystems.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20biosphere%20reserve.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20biosphere%20reserve.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Nilgiri_biosphere_reserve.jpg",
-          "author": "Akhil p chandra",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Forest landscape of the Nilgiri Biosphere Reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Gulf of Mannar Biosphere Reserve, Tamil Nadu, India"
     },
     {
       "id": "agasthyamalai-biosphere",
@@ -1590,18 +1002,7 @@
       "district": "Southern Western Ghats",
       "summary": "A biologically rich mountain landscape in the southern Western Ghats, with tropical forests and high endemism.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Nilgiri_Biosphere_Reserve.jpg",
-          "author": "Anoop K",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Regional context photograph. Dense forest landscape near Gopinatham within the Nilgiri Biosphere Reserve. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Agasthyamalai Biosphere Reserve, Kerala, India"
     },
     {
       "id": "khangchendzonga-biosphere",
@@ -1614,18 +1015,7 @@
       "district": "Eastern Himalaya",
       "summary": "A high-altitude Himalayan biosphere landscape with glaciers, alpine meadows, forests and dramatic elevation gradients.",
       "officialUrl": "https://www.unesco.org/en/mab",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:The_Orang_National_Park.jpg",
-          "author": "Dhiraj Nath",
-          "license": "CC0 1.0",
-          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "description": "Regional context photograph. Photograph of Orang National Park, Assam. This image illustrates the wider ecological region and is not claimed to be taken inside the mapped protected-area boundary.",
-          "scope": "regional-context"
-        }
-      ]
+      "googleMapsQuery": "Khangchendzonga Biosphere Reserve, Sikkim, India"
     },
     {
       "id": "indo-burma-hotspot",
@@ -1638,34 +1028,7 @@
       "district": "Northeast India and eastern subcontinent",
       "summary": "One of the world's recognised biodiversity hotspots, covering much of Northeast India and neighbouring parts of Southeast Asia.",
       "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest-Arunachal%20pradesh.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest-Arunachal%20pradesh.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Forest-Arunachal_pradesh.jpg",
-          "author": "Rashid Jorvee",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Forest landscape in Arunachal Pradesh, shown as regional habitat context for the Indo-Burma hotspot.",
-          "scope": "regional-context"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape%20Namdapha%20Forest%20IMG%202591%2022.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Landscape%20Namdapha%20Forest%20IMG%202591%2022.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Landscape_Namdapha_Forest_IMG_2591_22.jpg",
-          "author": "Rohit Naniwadekar",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Forest landscape at Namdapha Tiger Reserve, Arunachal Pradesh, shown as regional habitat context for the Indo-Burma hotspot.",
-          "scope": "regional-context"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest-Arunachal%20pradesh.jpg?width=1200",
-      "imageAuthor": "Rashid Jorvee",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Forest-Arunachal_pradesh.jpg",
-      "imageCaption": "Forest landscape in Arunachal Pradesh, shown as regional habitat context for the Indo-Burma hotspot."
+      "googleMapsQuery": "Indo-Burma Biodiversity Hotspot, Assam, India"
     },
     {
       "id": "himalaya-hotspot",
@@ -1678,34 +1041,7 @@
       "district": "Himalayan arc",
       "summary": "A globally important mountain hotspot with exceptional altitudinal variation, endemic species and fragile alpine ecosystems.",
       "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kangchenjunga%20India.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kangchenjunga%20India.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_India.jpg",
-          "author": "Jakub Michankow",
-          "license": "CC BY 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-          "description": "Kangchenjunga seen from Pelling, Sikkim, representing the Himalayan hotspot region.",
-          "scope": "regional-context"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchenjunga%20view%2001.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchenjunga%20view%2001.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Kanchenjunga_view_01.jpg",
-          "author": "Tarunsamanta",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Kangchenjunga seen from Gangtok, Sikkim, representing the Himalayan hotspot region.",
-          "scope": "regional-context"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kangchenjunga%20India.jpg?width=1200",
-      "imageAuthor": "Jakub Michankow",
-      "imageLicense": "CC BY 2.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_India.jpg",
-      "imageCaption": "Kangchenjunga seen from Pelling, Sikkim, representing the Himalayan hotspot region."
+      "googleMapsQuery": "Himalaya Biodiversity Hotspot, Sikkim, India"
     },
     {
       "id": "western-ghats-hotspot",
@@ -1718,34 +1054,7 @@
       "district": "Western Ghats",
       "summary": "A globally significant hotspot of tropical forests, high endemism and exceptional freshwater and montane biodiversity.",
       "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots",
-      "images": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest%20of%20the%20Western%20Ghats.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest%20of%20the%20Western%20Ghats.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:Forest_of_the_Western_Ghats.jpg",
-          "author": "Naik2408",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Forest in the Western Ghats near Karnataka, representing the Western Ghats biodiversity hotspot.",
-          "scope": "regional-context"
-        },
-        {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Western%20Ghats%20from%20Wayanad%2C%20Kerala.jpg?width=1200",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Western%20Ghats%20from%20Wayanad%2C%20Kerala.jpg?width=700",
-          "source": "https://commons.wikimedia.org/wiki/File:The_Western_Ghats_from_Wayanad,_Kerala.jpg",
-          "author": "Akhil Mohanan",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "View of the Western Ghats from Wayanad, Kerala, representing the Western Ghats biodiversity hotspot.",
-          "scope": "regional-context"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Forest%20of%20the%20Western%20Ghats.jpg?width=1200",
-      "imageAuthor": "Naik2408",
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Forest_of_the_Western_Ghats.jpg",
-      "imageCaption": "Forest in the Western Ghats near Karnataka, representing the Western Ghats biodiversity hotspot."
+      "googleMapsQuery": "Western Ghats–Sri Lanka Hotspot, Kerala, India"
     },
     {
       "id": "gujarat-state",
@@ -1776,5 +1085,6 @@
   ],
   "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
   "imagePolicy": "Wikimedia Commons photos are displayed with per-file author, source and licence. Other locations are looked up dynamically through the Commons API. If only regional habitat photographs are available, the UI marks them as context photographs rather than claiming they depict the exact protected area.",
-  "photoPolicy": "Images include exact-location photos where identified, plus explicitly labelled regional-context photographs to avoid blank cards. Additional location-specific images are searched from Wikimedia Commons on demand. Each image keeps its source, author and licence metadata. Regional-context photos must not be interpreted as having been captured inside the named park or sanctuary."
+  "photoPolicy": "Google Maps photos are displayed only from live Places API responses and with author attributions. No Google Maps photos are scraped, copied, or stored in this repository.",
+  "photoProvider": "Google Maps Places API (New), loaded live when a restricted Google Maps Platform API key is configured. Photo URLs and photo objects are not persisted."
 }
