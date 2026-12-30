@@ -120,3 +120,60 @@
  .map-legend{display:none}
 }
 @media(prefers-reduced-motion:reduce){.gallery-thumbnails button,.sound-toggle,.map-utility{transition:none!important}}
+
+/* Raha College wall-magazine identity, loading screen and translated controls */
+.site-loader{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 22%,#19425c 0%,#081c31 42%,#030a14 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+.site-loader.loaded{opacity:0;visibility:hidden;pointer-events:none}
+.loader-card{width:min(360px,calc(100% - 42px));display:flex;flex-direction:column;align-items:center;gap:13px;padding:24px 24px 22px;border:1px solid #ffffff2a;border-radius:18px;background:#fdfdfc;box-shadow:0 25px 90px #0008;color:#101d47;text-align:center}
+.loader-logo{display:block;width:min(230px,78%);height:auto;object-fit:contain}
+.loader-card strong{font-size:11px;font-weight:800;letter-spacing:2px;color:#17145f}
+.loader-card>span{font-size:8px;font-weight:700;letter-spacing:1.4px;color:#1a2c73}
+.loader-card small{font-size:10px;color:#607184}
+.loader-progress{width:100%;height:3px;margin-top:2px;overflow:hidden;border-radius:9px;background:#dce3eb}
+.loader-progress span{display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,#17145f,#0ba6ad,#ffd72b);animation:loaderTravel 1.5s ease-in-out infinite alternate}
+@keyframes loaderTravel{from{transform:translateX(-10%)}to{transform:translateX(175%)}}
+.language-wrap{height:34px;display:flex;align-items:center;gap:5px;padding:0 8px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff08;color:#e8f4f8}
+.language-wrap>span{font-size:14px;color:#8ee4ef}
+.language-wrap select{max-width:86px;border:0;outline:0;background:transparent;color:#edf7fb;font-size:9px;cursor:pointer}
+.language-wrap option{background:#071b2e;color:white}
+#google_translate_element{position:fixed!important;left:-10000px!important;top:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.goog-te-banner-frame.skiptranslate,.goog-te-gadget-icon{display:none!important}
+body{top:0!important}
+.goog-te-gadget{font-size:0!important}
+.footer-college-logo{width:78px;height:64px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.footer-brand{align-items:center}
+.hero h1{max-width:1120px}
+.hero h1 span{overflow-wrap:anywhere}
+.site-header .brand{max-width:270px}
+@media(max-width:760px){
+ .site-header .brand{max-width:160px;white-space:normal;line-height:1.35;font-size:7px;letter-spacing:.8px}
+ .language-wrap{height:30px;padding:0 5px;gap:2px}
+ .language-wrap select{max-width:65px;font-size:8px}
+ .footer-college-logo{width:62px;height:52px}
+}
+@media(max-width:420px){
+ .site-header{gap:4px}.site-header .brand{max-width:115px;font-size:6px}
+ .header-actions{flex:0 0 auto}
+ .language-wrap{height:27px;padding:0 4px}
+ .language-wrap select{max-width:50px;font-size:7px}
+ .icon-button{width:27px;height:27px}
+}
+
+/* Photo pairs: two genuine thumbnails per card when the source provides them */
+.feature-photo-pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;height:174px;overflow:hidden;background:linear-gradient(135deg,#0a2639,#142e40)}
+.feature-photo-choice{position:relative;display:block;min-width:0;min-height:0;width:100%;height:100%;padding:0;overflow:hidden;border:0;background:linear-gradient(145deg,#0b2235,#193c4d);cursor:zoom-in}
+.feature-photo-choice[hidden]{display:none!important}
+.feature-photo-choice img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.16,1,.3,1),filter .25s}
+.feature-photo-choice:hover img{transform:scale(1.06);filter:saturate(1.12)}
+.feature-photo-choice .image-cue{position:absolute;z-index:2;right:6px;bottom:6px;padding:5px 6px;border:1px solid #ffffff72;border-radius:3px;background:#04101dcc;color:#fff;font-size:7px;letter-spacing:.8px}
+.feature-photo-choice.photo-unavailable{cursor:default}
+.photo-pair-status{position:absolute;z-index:2;left:8px;top:8px;max-width:calc(100% - 16px);padding:5px 7px;border:1px solid #ffffff55;border-radius:4px;background:#04101dcc;color:#d7edf4;font-size:7px;letter-spacing:.5px;pointer-events:none}
+.feature-photo-pair.has-photos .photo-pair-status{opacity:0;transition:opacity .2s}
+.feature-photo-pair.has-photos:hover .photo-pair-status{opacity:1}
+.feature-card .feature-body{min-height:172px}
+.feature-photo-choice:nth-child(2){border-left:1px solid #071b2e}
+.feature-grid-northeast .feature-photo-pair{background:#0a2236}
+.feature-grid-northeast .feature-photo-choice{background:#0a2236}
+@media(max-width:760px){.feature-photo-pair{height:154px}}
+@media(max-width:480px){.feature-photo-pair{height:185px}.feature-card .feature-body{min-height:155px}}
+@media(prefers-reduced-motion:reduce){.loader-progress span{animation:none;width:100%}.site-loader{transition:none}}
