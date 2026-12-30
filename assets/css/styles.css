@@ -361,3 +361,10 @@ body{top:0!important}
 @media(max-width:760px){
  .feature-photo-pair.no-google-key,.feature-photo-pair.photos-error{height:100px}
 }
+
+/* No-key Commons photo cards: progressive two-image loading */
+.feature-photo-pair.is-loading{background:linear-gradient(125deg,#0b2639,#163c50)}
+.feature-photo-pair.is-loading .photo-pair-status{left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:85%;text-align:center;font-size:9px;padding:8px 12px}
+.feature-photo-pair.photos-error{height:118px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:linear-gradient(135deg,#0b2639,#071522)}
+.feature-photo-pair.photos-error .photo-pair-status{position:static;max-width:90%;text-align:center;background:transparent;border:0;font-size:9px}
+.feature-photo-pair.photos-error .google-maps-photos-link{position:static;display:inline-flex;padding:7px 12px;border:1px solid #70d9f288;border-radius:999px;color:#c8f5fa;font-size:8px;letter-spacing:1px}
