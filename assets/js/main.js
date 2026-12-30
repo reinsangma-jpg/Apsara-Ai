@@ -146,7 +146,7 @@ function renderStates(){
   button.addEventListener("click",()=>{
    setRegionMode("northeast");
    $("stateFilter").value=state.name;$("typeFilter").value="all";
-   renderLocationList();selectFeature(state.id,updatePanel);
+   renderLocationList();setVisibleFeatures(filteredFeatures().map(x=>x.id));selectFeature(state.id,updatePanel);
    grid.querySelectorAll("button").forEach(el=>el.classList.toggle("active",el===button));
    $("explorer").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});
   });
