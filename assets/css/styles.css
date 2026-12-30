@@ -240,7 +240,9 @@ body{top:0!important}
 .about-magazine{grid-template-columns:minmax(0,1.6fr) minmax(170px,.7fr)}
 .about-magazine-mark{display:none!important}
 @media(max-width:1240px){
- .desktop-nav a[href="./terms.html"],.desktop-nav a[href="./about.html"]{display:none}
+ .desktop-nav{gap:9px}
+ .desktop-nav a{font-size:8px}
+ .site-header .header-actions{gap:4px}
 }
 @media(max-width:760px){
  .feature-photo-pair,.feature-photo-pair.no-google-key{height:154px}
