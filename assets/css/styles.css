@@ -377,3 +377,10 @@ body{top:0!important}
 .hero-globe canvas{display:block;width:100%!important;height:100%!important;outline:none}
 .hero-globe-fallback{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:saturate(1.12)}
 .hero-globe-wrap:has(.globe-unavailable):before{opacity:.7}
+
+/* Curated Commons images render immediately; live-search failure must not hide saved images. */
+.feature-photo-pair:not(.is-loading):not(.photos-error) .feature-photo-choice{display:block}
+.feature-photo-choice img{background:#102638}
+.feature-photo-pair.photos-error.has-photos{display:grid;height:174px}
+.feature-photo-pair.photos-error.has-photos .feature-photo-choice{display:block}
+.feature-photo-pair.photos-error.has-photos .photo-pair-status{position:absolute;left:7px;top:7px;bottom:auto;width:auto;background:#04101dcf;border:1px solid #ffffff40;padding:4px 6px}
