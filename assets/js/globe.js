@@ -1,30 +1,3 @@
-let viewer=null;
-let markerEntities=new Map();
-let selectedId=null;
-let stateLabelsEnabled=true;
-let boundariesEnabled=true;
-let boundarySources=[];
-let boundaryEntities=[];
-
-const imageryOptions={
-  satellite:{
-    url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    credit:"Esri World Imagery",
-    label:"Imagery: Esri World Imagery"
-  },
-  standard:{
-    url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    credit:"© OpenStreetMap contributors",
-    label:"Map data: © OpenStreetMap contributors"
-  },
-  topographic:{
-    url:"https://tile.opentopomap.org/{z}/{x}/{y}.png",
-    credit:"© OpenTopoMap contributors",
-    label:"Map data: © OpenTopoMap contributors"
-  }
-};
-
-
 export async function createHeroGlobe(containerId){
   const element=document.getElementById(containerId);
   if(!element) return null;
@@ -124,6 +97,7 @@ export function waitForEarthReady(hero,onProgress=()=>{},timeoutMs=24000){
     return true;
   });
 }
+
 
 
 let viewer=null;
