@@ -12,7 +12,7 @@ A GitHub Pages-compatible educational geography website for Raha College, Raha, 
 - `assets/js/main.js` — filters, search, galleries, translations, navigation and loading screen.
 - `assets/js/globe.js` — Cesium globe, imagery, markers and boundary overlays.
 - `assets/js/static-pages.js` — translation selector and navigation for the separate pages.
-- `assets/js/config.js` — Google Maps Platform browser key setting.
+- `assets/js/config.js` — retained as a legacy empty configuration file; no API key is required.
 - `data/locations.json` — 85 place/state records.
 - `data/india-state-ut-boundaries.geojson` — 36 state/UT reference polygons.
 - `assets/images/raha-college-logo.svg` — supplied Raha College logo, used on the loading screen only.
@@ -43,48 +43,8 @@ The CesiumJS globe is fixed at a single camera height. Drag to rotate the Earth.
 
 State/UT boundaries are drawn from the locally hosted `data/india-state-ut-boundaries.geojson`; the national outline is loaded from Natural Earth. State names are shown as map labels. These layers are educational reference data, not legal or Survey of India boundary records.
 
-## Google Maps photos — configuration required
+## Photographs and image licences
 
-The photo gallery uses the official Google Maps Platform Maps JavaScript API and Places API (New). No Wikimedia Commons photos or copied Google Maps page images are displayed by the site. Photo URLs are requested live and held only in the page session; required Google author attributions are shown in the gallery.
+Place photographs are retrieved from the public Wikimedia Commons API directly in the browser. No Google Maps API key, server, or paid image API is required. The site requests two or more reusable photographs per place when available, filters for Creative Commons / public-domain licence metadata, and displays the author, source file and licence in the image viewer. Results load as each card enters the viewport, so the full gallery does not download at once.
 
-To enable Google Maps photos:
-
-1. Create or choose a Google Cloud project.
-2. Enable **Maps JavaScript API** and **Places API (New)**.
-3. Enable billing. Places API usage may incur charges under Google's current pricing.
-4. Create an API key.
-5. Apply website HTTP-referrer restrictions. Allow your published GitHub Pages origin, for example `https://reinsangma-jpg.github.io/*`, and only the local development origin you actually use.
-6. Restrict the key to the Maps JavaScript API and Places API (New).
-7. Paste the restricted key into `assets/js/config.js`:
-
-```js
-window.RAHA_GOOGLE_MAPS_API_KEY = "YOUR_RESTRICTED_BROWSER_KEY";
-```
-
-The browser key is visible in the page source by design; referrer and API restrictions are essential. Do not use an unrestricted key. Without a configured key, the cards show a compact **Open this place in Google Maps** panel; they do not show fake, scraped or unrelated photographs. The API key is currently blank in this repository, so actual Google contributor photographs cannot appear until you supply and configure your restricted key.
-
-Official documentation:
-- [Place Photos](https://developers.google.com/maps/documentation/javascript/place-photos)
-- [Text Search (New)](https://developers.google.com/maps/documentation/javascript/place-search)
-- [API key guidance](https://developers.google.com/maps/documentation/javascript/get-api-key)
-
-## Translation
-
-The site offers English, Hindi and Assamese through Google's website translation widget. Translation is machine-generated, so specialist geographical terms and place names should be checked before formal academic use.
-
-## Data limitations
-
-Location points are approximate references for exploration. The state/UT outlines are simplified community reference geometry merged to 36 current state/UT names. Neither markers nor outlines should be presented as surveyed or legally authoritative data. Satellite imagery is external imagery and is not live monitoring. Elevation terrain and live GIS analysis are not connected in this version.
-
-## External services
-
-- CesiumJS 1.125 — interactive globe.
-- Esri World Imagery — satellite basemap.
-- OpenStreetMap — standard basemap.
-- OpenTopoMap — topographic basemap.
-- Natural Earth — country outline.
-- Google Maps Platform Places API — optional live place photos.
-- Google Translate — optional page translation.
-- Google Fonts — DM Sans and Inter.
-
-The service providers may change availability, requirements, attribution or pricing. Check their current terms before production or institutional deployment.
+Google Images is a search engine, not a blanket image licence. If you find an image through Google, verify its original source and licence before copying it into the site. See [Google's image reuse guidance](https://support.google.com/websearch/answer/29508).
