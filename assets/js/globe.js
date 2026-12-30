@@ -81,10 +81,9 @@ export async function createGlobe(containerId, features, onSelect){
       selectFeature(picked.id.featureData.id,onSelect);
     }
   },C.ScreenSpaceEventType.LEFT_CLICK);
-  // Start with a straight-down view over central India. A shallow pitch at this altitude
-  // points the camera towards the horizon, which leaves the Earth cropped at the bottom.
+  // Keep a consistent India-scale view; boundary lines are added before the loader closes.
   viewer.camera.changed.addEventListener(updateStateLabelVisibility);
-  loadAdministrativeBoundaries();
+  await loadAdministrativeBoundaries();
   flyTo(22.5,79);
   updateStateLabelVisibility();
   return viewer;
@@ -225,7 +224,7 @@ export function resetGlobe(){
   if(!viewer) return;
   selectedId=null;
   viewer.selectedEntity=undefined;
-  flyTo(22.5,79,4000000,-90);
+  flyTo(22.5,79);
 }
 export function flyToIndia(){flyTo(22.5,79)}
 export function flyToAssam(){flyTo(26.2,92.8)}
