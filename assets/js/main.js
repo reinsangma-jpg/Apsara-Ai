@@ -294,7 +294,7 @@ function makeFeatureCard(feature){
  const summary=document.createElement("p");summary.textContent=feature.summary;
  const meta=document.createElement("div");meta.className="feature-meta";
  const district=document.createElement("span");district.textContent=feature.district||feature.state;
- const locate=document.createElement("span");locate.textContent="LOCATE ON GLOBE";
+ const locate=document.createElement("span");locate.textContent="LOCATE ON MAP";
  meta.append(district,locate);body.append(top,title,summary,meta);
  body.addEventListener("click",()=>selectPlace(feature));
  article.append(photoPair,body);
@@ -598,7 +598,7 @@ async function startExplorerMap(){
   await createGlobe("cesiumContainer",features,updatePanel);
   setVisibleFeatures(regionFeatures().map(x=>x.id));
   $("globeLoading").classList.add("hidden");
-  setStatus("GLOBE READY · SCROLL / PINCH TO ZOOM");
+  setStatus("MAP READY · WHEEL / PINCH TO ZOOM");
  }catch(error){
   console.error("Explorer map failed:",error);
   $("globeLoading").classList.add("hidden");
