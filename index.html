@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#061321">
-  <meta name="description" content="Explore India's living landscapes through an interactive 3D globe, satellite imagery and a curated guide to protected areas, with a focus on Assam and Northeast India.">
-  <title>Bharat Geointelligence — Explore the Living Landscapes of Earth</title>
+  <meta name="description" content="Raha College Geography Department Wall Magazine: an interactive educational atlas of Assam, Northeast India and India, featuring protected areas, biodiversity, photography and geospatial learning.">
+  <title>Raha College Geography Department Wall Magazine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,15 +14,25 @@
   <script>window.CESIUM_BASE_URL = "https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/";</script>
 </head>
 <body>
+  <div class="site-loader" id="siteLoader" role="status" aria-live="polite">
+    <div class="loader-card">
+      <img src="./assets/images/raha-college-logo.svg" alt="Raha College logo" class="loader-logo">
+      <div class="loader-progress"><span></span></div>
+      <strong>RAHA COLLEGE</strong>
+      <span>GEOGRAPHY DEPARTMENT · WALL MAGAZINE</span>
+      <small>Exploring places, people and the planet</small>
+    </div>
+  </div>
   <header class="site-header" id="top">
     <a class="brand" href="#home" aria-label="Bharat Geointelligence home">
       <span class="brand-mark" aria-hidden="true"><span></span><i></i></span>
-      <span>BHARAT <b>GEOINTELLIGENCE</b></span>
+      <span>RAHA COLLEGE <b>GEOGRAPHY DEPARTMENT</b></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#home">Home</a><a href="#explorer">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast</a><a href="#india">India</a><a href="#biodiversity">Biodiversity</a>
     </nav>
     <div class="header-actions">
+      <label class="language-wrap" for="languageSelect"><span aria-hidden="true">文</span><select id="languageSelect" aria-label="Translate website"><option value="en">English</option><option value="hi">हिन्दी</option><option value="as">অসমীয়া</option></select></label><div id="google_translate_element" aria-hidden="true"></div>
       <button class="icon-button sound-toggle" id="ambientToggle" aria-label="Start morning birds ambience" aria-pressed="false" title="Morning birds ambience">♫</button>
       <button class="icon-button sound-toggle" id="effectsToggle" aria-label="Toggle interface sounds" aria-pressed="true" title="Interface sound effects">♪</button>
       <button class="icon-button" id="headerSearchBtn" aria-label="Focus geographical search" title="Search locations">⌕</button>
@@ -39,17 +49,17 @@
     <section class="hero" id="home">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-content">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> A living atlas of India · Assam first</div>
-        <h1><span>Explore the</span><span class="headline-accent">Living Landscapes</span><span>of Earth.</span></h1>
-        <p class="hero-copy">Move from the view of a planet to the details of a place. Discover India's geography, protected landscapes and biodiversity through an interactive 3D Earth.</p>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Raha College · Department of Geography · Digital Wall Magazine</div>
+        <h1><span>Raha College</span><span class="headline-accent">Geography Department</span><span>Wall Magazine.</span></h1>
+        <p class="hero-copy">A digital wall magazine presenting the geography, landscapes, people and biodiversity of Assam, Northeast India and the wider world. Explore protected areas, learn through photographs and discover how maps help us understand our changing planet.</p>
         <div class="hero-actions"><a class="button button-primary" href="#explorer">Explore 3D Earth <span>↗</span></a><a class="button button-secondary" href="#assam">Discover Assam <span>↓</span></a></div>
-        <div class="hero-meta"><div><strong>08</strong><span>Northeastern states</span></div><div><strong>01</strong><span>Interactive globe</span></div><div><strong>01</strong><span>Living atlas · growing</span></div></div>
+        <div class="hero-meta"><div><strong>GEOGRAPHY</strong><span>Learn beyond the classroom</span></div><div><strong>ASSAM</strong><span>Our regional focus</span></div><div><strong>WALL MAGAZINE</strong><span>Explore · Read · Discover</span></div></div>
       </div>
       <div class="hero-coordinate"><span>26° 11′ N</span><span>91° 44′ E</span><i></i><span>ASSAM, INDIA</span></div>
       <a class="scroll-cue" href="#explorer"><span></span> SCROLL TO EXPLORE</a>
     </section>
     <section class="explorer-section" id="explorer">
-      <div class="section-heading section-heading-dark"><div><div class="section-kicker">01 / Interactive geography</div><h2>Earth, at your fingertips.</h2></div><p>Rotate the globe, zoom into a region and select a marker to open its location profile. Switch between satellite, standard and topographic imagery.</p></div>
+      <div class="section-heading section-heading-dark"><div><div class="section-kicker">01 / Interactive geography</div><h2>Explore the world, place by place.</h2></div><p>Use satellite imagery, state and national boundaries, readable state labels and location profiles to explore India’s varied geography.</p></div>
       <div class="explorer-shell" id="explorerShell">
         <div class="map-topbar"><div class="map-status"><span class="live-dot"></span><span id="mapStatus">INITIALISING GLOBE</span></div><div class="map-top-actions"><button id="resetView" class="map-utility">Reset view</button><button id="mapFullscreen" class="map-utility">⛶ Fullscreen</button><button id="boundaryToggle" class="map-utility" aria-pressed="true">Boundaries: ON</button><button id="labelsToggle" class="map-utility" aria-pressed="true">State names: ON</button></div></div>
         <div class="map-layout">
@@ -116,13 +126,25 @@
     </section>
   </div>
   <footer class="site-footer">
-    <div class="footer-brand"><span class="brand-mark"><span></span><i></i></span><div><strong>BHARAT GEOINTELLIGENCE</strong><p>Explore the living landscapes of India.</p></div></div>
+    <div class="footer-brand"><img src="./assets/images/raha-college-logo.svg" alt="Raha College" class="footer-college-logo"><div><strong>RAHA COLLEGE · GEOGRAPHY DEPARTMENT</strong><p>Digital Geography Department Wall Magazine.</p></div></div>
     <div class="footer-links"><a href="#explorer">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast India</a><a href="#india">India</a><a href="#biodiversity">Geospatial knowledge</a></div>
-    <div class="footer-note">Morning ambience: “Birdsong morning 01” by Matutinho, CC BY-SA 4.0, via Wikimedia Commons. Interface sounds are generated locally. An independent educational geography project. Not an official government mapping or wildlife authority. Location markers are indicative and are not legal boundaries.</div>
+    <div class="footer-note">This educational wall magazine is a student-facing geography resource. Location points are indicative, not legal boundaries. Boundary overlays are reference data, not official survey records. Photographs retain their individual source and licence credits. Morning ambience and machine translation are optional third-party services.</div>
     <div class="footer-bottom"><span>© 2026 Bharat Geointelligence</span><a href="#top">Back to top ↑</a><span>Built for geographical learning</span></div>
   </footer>
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script>
   <script type="module" src="./assets/js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      if (!window.google || !google.translate) return;
+      new google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: "en,hi,as",
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, "google_translate_element");
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>
