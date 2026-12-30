@@ -2,6 +2,7 @@ import {createGlobe,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomI
 
 const $=id=>document.getElementById(id);
 let features=[];
+let activeFeature=null;
 let regionMode="all";
 let slideIndex=0;
 let slideTimer=null;
@@ -42,7 +43,14 @@ function closePanel(){
  document.querySelectorAll(".location-item").forEach(b=>b.classList.remove("active"));
 }
 function updatePanel(feature){
+ activeFeature=feature;
  $("panelType").textContent=feature.type+" · "+feature.state;
+ const panelImage=$("panelImage");
+ panelImage.src=featureImage(feature);
+ panelImage.alt=feature.image?feature.name+" — "+(feature.imageCaption||feature.summary):"Illustrative habitat artwork for "+feature.name;
+ panelImage.classList.toggle("is-fallback",!feature.image);
+ panelImage.onerror=()=>{panelImage.onerror=null;panelImage.src=placeholderImage;panelImage.classList.add("is-fallback")};
+ $("panelImageLabel").textContent=feature.image?"VIEW PHOTOGRAPH ↗":"VIEW ILLUSTRATION ↗";
  $("panelName").textContent=feature.name;
  $("panelSummary").textContent=feature.summary;
  $("panelFacts").replaceChildren();
@@ -239,6 +247,7 @@ function setupControls(){
  $("clearSearch").addEventListener("click",()=>{$("locationSearch").value="";$("searchResults").classList.remove("open");$("locationSearch").focus()});
  document.addEventListener("click",event=>{if(!event.target.closest(".search-wrap"))$("searchResults").classList.remove("open")});
  $("closePanel").addEventListener("click",closePanel);
+ $("panelImageButton").addEventListener("click",()=>{if(activeFeature)openImageViewer(activeFeature)});
  $("resetView").addEventListener("click",()=>{resetGlobe();closePanel()});
  $("zoomIn").addEventListener("click",zoomIn);$("zoomOut").addEventListener("click",zoomOut);$("goIndia").addEventListener("click",flyToIndia);
  $("mapFullscreen").addEventListener("click",toggleFullscreen);
