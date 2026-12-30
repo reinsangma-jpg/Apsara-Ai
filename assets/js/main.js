@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-4";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-5";
 
 const $=id=>document.getElementById(id);
 let features=[];
