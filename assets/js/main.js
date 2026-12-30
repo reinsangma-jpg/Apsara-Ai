@@ -60,7 +60,7 @@ function updatePanel(feature){
  if(firstPhoto){panelImage.src=firstPhoto.url;panelImage.alt="Google Maps photo of "+feature.name;panelImage.classList.remove("no-photo")}
  else{panelImage.removeAttribute("src");panelImage.alt="Google Maps photo preview";panelImage.classList.add("no-photo")}
  panelImage.onerror=()=>{panelImage.onerror=null;panelImage.removeAttribute("src");panelImage.classList.add("no-photo")};
- $("panelImageLabel").textContent=firstPhoto?"OPEN GOOGLE MAPS PHOTO GALLERY ↗":"VIEW PHOTOS ON GOOGLE MAPS ↗";
+ $("panelImageLabel").textContent=firstPhoto?"OPEN GOOGLE MAPS PHOTO GALLERY ↗":"OPEN THIS PLACE IN GOOGLE MAPS ↗";
  if(!firstPhoto){
   ensureFeaturePhotos(feature).then(photos=>{
    if(activeFeature!==feature)return;
@@ -156,7 +156,7 @@ async function ensureFeaturePhotos(feature){
   const request={
    textQuery:query,
    fields:["displayName","photos","googleMapsURI","location","formattedAddress"],
-   locationBias:{center:{lat:feature.lat,lng:feature.lon},radius:100000},
+   locationBias:{center:{lat:feature.lat,lng:feature.lon},radius:50000},
    maxResultCount:5,
    language:"en",
    region:"in"
@@ -230,31 +230,51 @@ function paintPhotoPair(pair,feature,photos){
  const keyReady=Boolean(String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim());
  status.textContent=photos.length
   ? photos.length+" Google Maps photo"+(photos.length===1?"":"s")
-  : keyReady?"No Google Maps photos found for this place":"Google Maps photo access needs an API key";
+  : keyReady?"No Google Maps photos found for this place":"Google Maps photo access is not connected yet.";
  pair.classList.toggle("has-photos",photos.length>0);
  pair.classList.toggle("single-photo",photos.length===1);
  pair.classList.toggle("no-google-key",!keyReady&&!photos.length);
- pair.classList.remove("is-loading");
- pair.querySelector(".google-maps-photos-link").href=googleMapsSearchUrl(feature);
+ pair.classList.remove("photos-error","is-loading");
+ const mapsLink=pair.querySelector(".google-maps-photos-link");
+ mapsLink.href=googleMapsSearchUrl(feature);
+ mapsLink.textContent="OPEN PLACE IN GOOGLE MAPS ↗";
 }
 function observePhotoPair(pair,feature){
+ const mapsLink=pair.querySelector(".google-maps-photos-link");
+ const status=pair.querySelector(".photo-pair-status");
+ const keyReady=Boolean(String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim());
+ if(!keyReady){
+  pair.classList.add("no-google-key");
+  pair.classList.remove("is-loading");
+  status.textContent="Google Maps photo access is not connected yet.";
+  mapsLink.textContent="OPEN THIS PLACE IN GOOGLE MAPS ↗";
+  pair.dataset.photoRequest="blocked";
+  return;
+ }
  const loadPhotos=()=>{
-  if(!photosAllowed||pair.dataset.photoRequest==="running")return;
+  if(!photosAllowed||pair.dataset.photoRequest==="running"||pair.dataset.photoRequest==="done")return;
   pair.dataset.photoRequest="running";
+  pair.classList.remove("no-google-key","photos-error");
   pair.classList.add("is-loading");
+  status.textContent="Finding Google Maps photographs…";
   const buttons=[...pair.querySelectorAll(".feature-photo-choice")];
   buttons.forEach(beginPhotoSlotLoading);
-  ensureFeaturePhotos(feature)
-   .then(photos=>paintPhotoPair(pair,feature,photos))
+  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Google Places photo search timed out.")),20000));
+  Promise.race([ensureFeaturePhotos(feature),timeout])
+   .then(photos=>{
+    pair.dataset.photoRequest="done";
+    if(!photos.length)throw new Error("No Google Maps photos are available for this place.");
+    paintPhotoPair(pair,feature,photos);
+   })
    .catch(error=>{
     pair.dataset.photoRequest="failed";
     pair.classList.remove("is-loading");
     buttons.forEach(button=>{button.replaceChildren();button.hidden=true});
-    pair.querySelector(".photo-pair-status").textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()
-     ?"Google Maps photos unavailable · open Maps"
-     :"Google Maps key required · open Maps";
-    pair.classList.add("no-google-key");
-    console.info("Google Maps photos not loaded for "+feature.name+":",error.message);
+    status.textContent="Google Maps photos could not be loaded. Check the Maps key, billing and Places API access.";
+    status.title=error.message;
+    mapsLink.textContent="VIEW THIS PLACE IN GOOGLE MAPS ↗";
+    pair.classList.add("photos-error");
+    console.warn("Google Maps photos not loaded for "+feature.name+":",error.message);
    });
  };
  pair._loadPhotos=loadPhotos;pair._feature=feature;
@@ -285,8 +305,8 @@ function makeFeatureCard(feature){
  const photoPair=document.createElement("div");photoPair.className="feature-photo-pair no-google-key";
  const imageButtonA=document.createElement("button");imageButtonA.type="button";imageButtonA.className="feature-photo-choice";imageButtonA.hidden=true;
  const imageButtonB=document.createElement("button");imageButtonB.type="button";imageButtonB.className="feature-photo-choice";imageButtonB.hidden=true;
- const status=document.createElement("span");status.className="photo-pair-status";status.textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()?"Loading Google Maps photos…":"Google Maps photo access needs an API key";
- const mapsLink=document.createElement("a");mapsLink.className="google-maps-photos-link";mapsLink.href=googleMapsSearchUrl(feature);mapsLink.target="_blank";mapsLink.rel="noopener noreferrer";mapsLink.textContent="OPEN GOOGLE MAPS PHOTOS ↗";
+ const status=document.createElement("span");status.className="photo-pair-status";status.textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()?"Google Maps photographs will load here.":"Google Maps photo access is not connected yet.";
+ const mapsLink=document.createElement("a");mapsLink.className="google-maps-photos-link";mapsLink.href=googleMapsSearchUrl(feature);mapsLink.target="_blank";mapsLink.rel="noopener noreferrer";mapsLink.textContent="OPEN THIS PLACE IN GOOGLE MAPS ↗";
  photoPair.append(imageButtonA,imageButtonB,status,mapsLink);
  paintPhotoPair(photoPair,feature,featurePhotos(feature));
  observePhotoPair(photoPair,feature);
