@@ -51,11 +51,16 @@ function updatePanel(feature){
  activeFeature=feature;
  $("panelType").textContent=feature.type+" · "+feature.state;
  const panelImage=$("panelImage");
- panelImage.src=featureImage(feature);
- panelImage.alt=feature.image?feature.name+" — "+(feature.imageCaption||feature.summary):"Illustrative habitat artwork for "+feature.name;
- panelImage.classList.toggle("is-fallback",!feature.image);
- panelImage.onerror=()=>{panelImage.onerror=null;panelImage.src=placeholderImage;panelImage.classList.add("is-fallback")};
- $("panelImageLabel").textContent=feature.image?"VIEW PHOTOGRAPH ↗":"VIEW ILLUSTRATION ↗";
+ const firstPhoto=featurePhotos(feature)[0];
+ panelImage.classList.toggle("no-photo",!firstPhoto);
+ if(firstPhoto){panelImage.src=firstPhoto.thumb||firstPhoto.url;panelImage.alt=firstPhoto.description||feature.name}
+ else{panelImage.removeAttribute("src");panelImage.alt="Photographs are being searched for "+feature.name}
+ panelImage.onerror=()=>{panelImage.onerror=null;panelImage.removeAttribute("src");panelImage.classList.add("no-photo")};
+ $("panelImageLabel").textContent=firstPhoto?"OPEN PHOTO GALLERY ↗":"FIND PHOTOGRAPHS ↗";
+ if(!firstPhoto)ensureFeaturePhotos(feature).then(photos=>{
+  if(activeFeature!==feature)return;
+  if(photos[0]){panelImage.classList.remove("no-photo");panelImage.src=photos[0].thumb||photos[0].url;panelImage.alt=photos[0].description||feature.name;$("panelImageLabel").textContent="OPEN PHOTO GALLERY ↗"}
+ });
  $("panelName").textContent=feature.name;
  $("panelSummary").textContent=feature.summary;
  $("panelFacts").replaceChildren();
@@ -177,7 +182,7 @@ function paintPhotoPair(pair,feature,photos){
   button.onclick=()=>openImageViewer(feature,index);
  });
  const status=pair.querySelector(".photo-pair-status");
- status.textContent=photos.length>=2?photos.length+" photos":"Searching for verified photos…";
+ status.textContent=photos.length>=2?photos.length+" photos":photos.length===1?"1 photo · searching for another":"No verified photo found yet";
  pair.classList.toggle("has-photos",photos.length>0);
 }
 function observePhotoPair(pair,feature){
