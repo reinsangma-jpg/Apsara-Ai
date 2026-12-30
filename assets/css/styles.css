@@ -270,3 +270,25 @@ body{top:0!important}
 @media(max-width:1000px){.hero-globe-wrap{right:-5%;width:55vw;height:55vw;min-width:380px;min-height:380px;opacity:.83}.hero-content{max-width:790px}.hero h1{max-width:800px}}
 @media(max-width:760px){.hero-globe-wrap{right:-18%;top:37%;width:88vw;height:88vw;min-width:300px;min-height:300px;opacity:.48}.hero-globe-caption{display:none}.hero-content{z-index:3;margin:88px auto 30px}.hero:after{background:linear-gradient(90deg,#020a14eF,#061321b5 72%,#06132160),linear-gradient(0deg,#04101d 0%,transparent 30%,#04101d40 100%)}}
 @media(max-width:480px){.hero-globe-wrap{right:-27%;top:35%;width:100vw;height:100vw;min-width:280px;min-height:280px;opacity:.4}.hero h1{max-width:100%}}
+
+/* Reliable entrance: visible progress ring, actionable recovery, and per-image loading. */
+.loader-progress-ring{width:116px;height:116px;flex:0 0 116px}
+.loader-progress-ring svg{width:116px;height:116px}
+.loader-ring-track,.loader-ring-value{stroke-width:6}
+.loader-ring-value{stroke:#119fa8;filter:drop-shadow(0 0 4px #119fa855)}
+.loader-progress-ring span{font-size:25px}
+.loader-recovery-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;margin-top:7px}
+.loader-recovery-actions button{min-height:38px;padding:9px 12px;border:1px solid #243d77;border-radius:999px;background:#f0f7ff;color:#17145f;font-size:10px;font-weight:800;cursor:pointer}
+.loader-recovery-actions button+button{border-color:#129ca4;background:#e9fbf9;color:#075b61}
+.loader-recovery-actions button[hidden]{display:none!important}
+.photo-loading-ring{position:absolute;z-index:3;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #ffffff38;border-top-color:#a9f1ff;border-right-color:#69d8ea;border-radius:50%;animation:photoRingSpin .75s linear infinite;filter:drop-shadow(0 2px 6px #0009);pointer-events:none}
+@keyframes photoRingSpin{to{transform:rotate(360deg)}}
+.feature-photo-choice.image-ready .photo-loading-ring{display:none}
+.feature-photo-choice.image-ready img{opacity:1}
+.feature-photo-choice:not(.image-ready) img{opacity:0;transition:opacity .2s}
+.feature-photo-choice.image-failed .photo-loading-ring{display:none}
+.photo-image-error{position:absolute;inset:auto 5px 7px;padding:5px 6px;background:#240f16d9;color:#ffd7de;font-size:7px;text-align:center;letter-spacing:.5px}
+.feature-photo-pair.is-loading .photo-pair-status{opacity:1}
+.feature-photo-pair.is-loading .feature-photo-choice{display:block!important;background:linear-gradient(135deg,#102a3d,#071827)}
+.feature-photo-pair.is-loading .google-maps-photos-link{opacity:.25;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.photo-loading-ring{animation:none;border-top-color:#a9f1ff}.loader-ring-value{transition:none}}
