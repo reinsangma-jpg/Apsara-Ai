@@ -77,8 +77,8 @@ function updatePanel(feature){
   const strong=document.createElement("strong");strong.textContent=value;
   box.append(small,strong);$("panelFacts").append(box);
  });
- $("panelSource").href=googleMapsSearchUrl(feature);
- $("panelSource").textContent="Open this place in Google Maps ↗";
+ $("panelSource").href=commonsSearchUrl(feature);
+ $("panelSource").textContent="Search photographs on Wikimedia Commons ↗";
  $("placePanel").classList.add("open");
  $("placePanel").setAttribute("aria-hidden","false");
  document.querySelectorAll(".location-item").forEach(b=>b.classList.toggle("active",b.dataset.id===feature.id));
@@ -115,7 +115,7 @@ function renderLocationList(){
 function featurePhotos(feature){
  return Array.isArray(feature._photos)?feature._photos:[];
 }
-function googleMapsSearchUrl(feature){
+function commonsSearchUrl(feature){
  return "https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(feature.name+" "+feature.state+" India")+"&title=Special:MediaSearch&type=image";
 }
 async function ensureFeaturePhotos(feature){
@@ -200,13 +200,13 @@ function paintPhotoPair(pair,feature,photos){
  pair.classList.toggle("no-google-key",false);
  pair.classList.remove("photos-error","is-loading");
  const mapsLink=pair.querySelector(".google-maps-photos-link");
- mapsLink.href=googleMapsSearchUrl(feature);
+ mapsLink.href=commonsSearchUrl(feature);
  mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
 }
 function observePhotoPair(pair,feature){
  const mapsLink=pair.querySelector(".google-maps-photos-link");
  const status=pair.querySelector(".photo-pair-status");
- mapsLink.href=googleMapsSearchUrl(feature);
+ mapsLink.href=commonsSearchUrl(feature);
  mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
  const loadPhotos=()=>{
   if(!photosAllowed||pair.dataset.photoRequest==="running"||pair.dataset.photoRequest==="done")return;
@@ -263,7 +263,7 @@ function makeFeatureCard(feature){
  const imageButtonA=document.createElement("button");imageButtonA.type="button";imageButtonA.className="feature-photo-choice";imageButtonA.hidden=true;
  const imageButtonB=document.createElement("button");imageButtonB.type="button";imageButtonB.className="feature-photo-choice";imageButtonB.hidden=true;
  const status=document.createElement("span");status.className="photo-pair-status";status.textContent="Photographs load automatically when this card enters view.";
- const mapsLink=document.createElement("a");mapsLink.className="google-maps-photos-link";mapsLink.href=googleMapsSearchUrl(feature);mapsLink.target="_blank";mapsLink.rel="noopener noreferrer";mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
+ const mapsLink=document.createElement("a");mapsLink.className="google-maps-photos-link";mapsLink.href=commonsSearchUrl(feature);mapsLink.target="_blank";mapsLink.rel="noopener noreferrer";mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
  photoPair.append(imageButtonA,imageButtonB,status,mapsLink);
  paintPhotoPair(photoPair,feature,featurePhotos(feature));
  observePhotoPair(photoPair,feature);
@@ -394,7 +394,7 @@ async function fetchGoogleMapsGallery(feature,requestId){
  }catch(error){
   if(requestId!==galleryRequestId)return;
   $("galleryStatus").textContent="Photograph search failed. Check your internet connection and try again.";
-  $("imageViewerSource").href=googleMapsSearchUrl(feature);
+  $("imageViewerSource").href=commonsSearchUrl(feature);
   $("imageViewerSource").textContent="Search photographs on Wikimedia Commons ↗";
   $("imageViewerSource").style.display="inline-flex";
   $("imageViewerLicense").style.display="none";
@@ -410,7 +410,7 @@ function openImageViewer(feature,index=0){
  $("imageViewerDescription").textContent=feature.summary;
  $("galleryThumbnails").replaceChildren();
  $("galleryStatus").textContent="Searching Wikimedia Commons…";
- $("imageViewerSource").href=googleMapsSearchUrl(feature);
+ $("imageViewerSource").href=commonsSearchUrl(feature);
  $("imageViewerSource").textContent="Search photographs on Wikimedia Commons ↗";
  $("imageViewerSource").style.display="inline-flex";
  $("imageViewerLicense").style.display="none";
