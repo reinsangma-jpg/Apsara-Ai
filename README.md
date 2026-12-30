@@ -50,4 +50,4 @@ The explorer includes four map filters: Assam, Northeast (all eight Northeastern
 
 ## Data limitations
 
-The included coordinates are approximate point references for educational exploration. They are not official surveyed coordinates or protected-area boundary polygons. No live satellite monitoring, AI image analysis, elevation terrain provider, or legal boundary dataset is connected in this version. Add verified official datasets before presenting boundary, area, species inventory or conservation claims as authoritative.
+The included coordinates are approximate point references for educational exploration. They are not official surveyed coordinates or protected-area boundary polygons. Photographs sourced from Wikimedia Commons are credited with author names, source pages and licence links in the image viewer. Locations without a selected photograph use a clearly labelled habitat illustration instead. No live satellite monitoring, AI image analysis, elevation terrain provider, or legal boundary dataset is connected in this version. Add verified official datasets before presenting boundary, area, species inventory or conservation claims as authoritative.
