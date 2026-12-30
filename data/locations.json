@@ -276,8 +276,8 @@
           "scope": "exact-location"
         },
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Bengal_Florican_wiki.jpg/640px-Bengal_Florican_wiki.jpg",
-          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Bengal_Florican_wiki.jpg/640px-Bengal_Florican_wiki.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Bengal_Florican_wiki.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/db/Bengal_Florican_wiki.jpg",
           "source": "https://commons.wikimedia.org/wiki/File:Bengal_Florican_wiki.jpg",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bengal_Florican_wiki.jpg",
           "author": "Nejib Ahmed",
@@ -323,11 +323,11 @@
           "scope": "exact-location"
         },
         {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dibru-Saikhowa_National_Park_%282%29.jpg?width=1280",
-          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Dibru-Saikhowa_National_Park_%282%29.jpg?width=1280",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Dibru-Saikhowa_National_Park_%282%29.jpg/1280px-Dibru-Saikhowa_National_Park_%282%29.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Dibru-Saikhowa_National_Park_%282%29.jpg/1280px-Dibru-Saikhowa_National_Park_%282%29.jpg",
           "source": "https://commons.wikimedia.org/wiki/File:Dibru-Saikhowa_National_Park_(2).jpg",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dibru-Saikhowa_National_Park_(2).jpg",
-          "author": "Flickr contributor dibrusoikhuwa",
+          "author": "Rubul Deka",
           "license": "CC BY 2.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
           "credit": "Flickr contributor dibrusoikhuwa",
@@ -456,8 +456,8 @@
           "source": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary,_Assam.jpg",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary,_Assam.jpg",
           "author": "BhuyanBhaskar",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
           "credit": "BhuyanBhaskar",
           "displayName": "Pobitora Wildlife Sanctuary, Assam.jpg",
           "description": "Pobitora Wildlife Sanctuary in Morigaon district, Assam.",
@@ -515,9 +515,9 @@
           "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Northern_Pig-tailed_Macaque_%28Macaca_leonina%29.jpg?width=1280",
           "source": "https://commons.wikimedia.org/wiki/File:Northern_Pig-tailed_Macaque_(Macaca_leonina).jpg",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Pig-tailed_Macaque_(Macaca_leonina).jpg",
-          "author": "Wikimedia Commons contributor",
-          "license": "Check source file",
-          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Northern_Pig-tailed_Macaque_(Macaca_leonina).jpg",
+          "author": "Swapnil Borah",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
           "credit": "Wikimedia Commons contributor",
           "displayName": "Northern Pig-tailed Macaque (Macaca leonina).jpg",
           "description": "A northern pig-tailed macaque recorded in Hoollongapar Gibbon Sanctuary.",
@@ -542,7 +542,41 @@
       "district": "Kokrajhar and Dhubri region",
       "summary": "A protected hill-forest landscape in western Assam.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Chakrashila Wildlife Sanctuary, Assam, India"
+      "googleMapsQuery": "Chakrashila Wildlife Sanctuary, Assam, India",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Chakrashila_NB.jpg/1280px-Chakrashila_NB.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Chakrashila_NB.jpg/1280px-Chakrashila_NB.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Chakrashila_NB.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chakrashila_NB.jpg",
+          "author": "Greentech17",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Greentech17",
+          "displayName": "Chakrashila NB.jpg",
+          "description": "Members of Nature's Beckon at a nature camp in Chakrashila Wildlife Sanctuary.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Golden_langur_%28Chakrashila_Wildlife_Sanctuary%29.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Golden_langur_%28Chakrashila_Wildlife_Sanctuary%29.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Golden_langur_(Chakrashila_Wildlife_Sanctuary).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_langur_(Chakrashila_Wildlife_Sanctuary).jpg",
+          "author": "Bikswiki123",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Bikswiki123",
+          "displayName": "Golden langur (Chakrashila Wildlife Sanctuary).jpg",
+          "description": "A golden langur photographed in Chakrashila Wildlife Sanctuary.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Chakrashila_NB.jpg/1280px-Chakrashila_NB.jpg",
+      "imageAuthor": "Greentech17",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Chakrashila_NB.jpg",
+      "imageCaption": "Members of Nature's Beckon at a nature camp in Chakrashila Wildlife Sanctuary."
     },
     {
       "id": "bornadi",
@@ -555,7 +589,41 @@
       "district": "Udalguri",
       "summary": "A foothill sanctuary along the Bhutan border, with forest and grassland habitats.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Bornadi Wildlife Sanctuary, Assam, India"
+      "googleMapsQuery": "Bornadi Wildlife Sanctuary, Assam, India",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/When_green_glows%2C_you_know_it%27s_her._Emerald_Dove.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/When_green_glows%2C_you_know_it%27s_her._Emerald_Dove.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:When_green_glows,_you_know_it's_her._Emerald_Dove.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:When_green_glows,_you_know_it's_her._Emerald_Dove.jpg",
+          "author": "Lakhinandan herper",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Lakhinandan herper",
+          "displayName": "When green glows, you know it's her. Emerald Dove.jpg",
+          "description": "An emerald dove photographed at Bornadi Wildlife Sanctuary, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_moment_in_the_heart_of_Bornodi%2C_where_the_forest_holds_its_breath_and_the_Great_Hornbill_becomes_a_part_of_the_wilderness_itself._Some_encounters_are_more_than_photographs-they_are_memories_of_the_wild_that_stay_with_you_long.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_moment_in_the_heart_of_Bornodi%2C_where_the_forest_holds_its_breath_and_the_Great_Hornbill_becomes_a_part_of_the_wilderness_itself._Some_encounters_are_more_than_photographs-they_are_memories_of_the_wild_that_stay_with_you_long.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:Beautiful_moment_in_the_heart_of_Bornodi,_where_the_forest_holds_its_breath_and_the_Great_Hornbill_becomes_a_part_of_the_wilderness_itself._Some_encounters_are_more_than_photographs-they_are_memories_of_the_wild_that_stay_with_you_long.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_moment_in_the_heart_of_Bornodi,_where_the_forest_holds_its_breath_and_the_Great_Hornbill_becomes_a_part_of_the_wilderness_itself._Some_encounters_are_more_than_photographs-they_are_memories_of_the_wild_that_stay_with_you_long.jpg",
+          "author": "Lakhinandan herper",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Lakhinandan herper",
+          "displayName": "Beautiful moment in the heart of Bornodi, where the forest holds its breath and the Great Hornbill becomes a part of the wilderness itself. Some encounters are more than photographs-they are memories of the wild that stay with you long.jpg",
+          "description": "A great hornbill photographed at Bornadi Wildlife Sanctuary, Assam.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/When_green_glows%2C_you_know_it%27s_her._Emerald_Dove.jpg?width=1280",
+      "imageAuthor": "Lakhinandan herper",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:When_green_glows,_you_know_it's_her._Emerald_Dove.jpg",
+      "imageCaption": "An emerald dove photographed at Bornadi Wildlife Sanctuary, Assam."
     },
     {
       "id": "sonai-rupai",
@@ -581,7 +649,41 @@
       "district": "Karbi Anglong",
       "summary": "A forested protected area in the Karbi Anglong hill region.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Garampani Wildlife Sanctuary, Assam, India"
+      "googleMapsQuery": "Garampani Wildlife Sanctuary, Assam, India",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani_hanging_bridge.JPG?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani_hanging_bridge.JPG?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:Garampani_hanging_bridge.JPG",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garampani_hanging_bridge.JPG",
+          "author": "Babulbaishya",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Babulbaishya",
+          "displayName": "Garampani hanging bridge.JPG",
+          "description": "A hanging bridge at Garampani Wildlife Sanctuary, Karbi Anglong, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hot_water_spring.JPG/1280px-Hot_water_spring.JPG",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hot_water_spring.JPG/1280px-Hot_water_spring.JPG",
+          "source": "https://commons.wikimedia.org/wiki/File:Hot_water_spring.JPG",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hot_water_spring.JPG",
+          "author": "Babulbaishya",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Babulbaishya",
+          "displayName": "Hot water spring.JPG",
+          "description": "The hot-water spring at Garampani Wildlife Sanctuary, Karbi Anglong, Assam.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Garampani_hanging_bridge.JPG?width=1280",
+      "imageAuthor": "Babulbaishya",
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Garampani_hanging_bridge.JPG",
+      "imageCaption": "A hanging bridge at Garampani Wildlife Sanctuary, Karbi Anglong, Assam."
     },
     {
       "id": "amchang",
@@ -1391,6 +1493,6 @@
   ],
   "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
   "imagePolicy": "Wikimedia Commons photos are displayed with per-file author, source and licence. Other locations are looked up dynamically through the Commons API. If only regional habitat photographs are available, the UI marks them as context photographs rather than claiming they depict the exact protected area.",
-  "photoPolicy": "Google Maps photos are displayed only from live Places API responses and with author attributions. No Google Maps photos are scraped, copied, or stored in this repository.",
+  "photoPolicy": "Curated photo records are stored in the local location JSON and load directly in ordinary image elements. No Google Maps API key or live search is required for these records. Each image links to its original Wikimedia Commons file and records its author and reuse licence.",
   "photoProvider": "Static, directly hosted Wikimedia Commons media URLs; no client-side image search API or key is required. Each preloaded photo retains its source page, author and licence. Do not imply that a regional wildlife image was taken at a protected area unless the source page says so."
 }
