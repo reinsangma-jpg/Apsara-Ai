@@ -108,7 +108,7 @@ export function selectFeature(id,onSelect){
   viewer.selectedEntity=entity;
   onSelect(entity.featureData);
   const p=entity.featureData;
-  const altitude=p.type==="State"?1100000:Math.max(85000,p.state==="Assam"?125000:180000);
+  const altitude=p.type==="Country"?4300000:p.type==="State"?1100000:Math.max(85000,p.state==="Assam"?125000:180000);
   flyTo(p.lat,p.lon,altitude);
 }
 
@@ -132,4 +132,6 @@ export function resetGlobe(){
 export function zoomIn(){if(viewer)viewer.camera.zoomIn(180000)}
 export function zoomOut(){if(viewer)viewer.camera.zoomOut(180000)}
 export function flyToIndia(){flyTo(22.5,79,4300000)}
+export function flyToAssam(){flyTo(26.2,92.8,700000)}
+export function flyToNortheast(){flyTo(26.4,93.2,1750000)}
 export function getViewer(){return viewer}
