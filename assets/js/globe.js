@@ -164,6 +164,7 @@ function applyTileLayer(kind){
  });
  activeTileLayer=layer;
  layer.on("tileerror",()=>{
+  if(activeTileLayer!==layer||activeImageryKind!==kind)return;
   tileFailureCount++;
   if(tileFailureCount>=5&&kind!=="standard"&&!mapFallbackActive){
    mapFallbackActive=true;
