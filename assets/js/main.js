@@ -11,6 +11,7 @@ let soundEffectsEnabled=true;
 let galleryRequestId=0;
 let currentGalleryFeature=null;
 let currentGalleryImages=[];
+let photoObserver=null;
 
 const slides=[
  ["GEOGRAPHICAL INTELLIGENCE · 01","Explore India's diverse mountain ecosystems.","From Himalayan ranges to the highlands of Northeast India."],
@@ -99,23 +100,110 @@ function renderLocationList(){
  $("locationList").replaceChildren();
  shown.forEach(feature=>$("locationList").append(makeLocationButton(feature)));
 }
+function featurePhotos(feature){
+ if(Array.isArray(feature.images)&&feature.images.length)return feature.images;
+ if(feature.image)return [{url:feature.image,thumb:feature.image,source:feature.imageSource||"",author:feature.imageAuthor||"Wikimedia Commons contributor",license:feature.imageLicense||"See source page",licenseUrl:feature.imageLicenseUrl||feature.imageSource||"",description:feature.imageCaption||feature.summary,scope:"exact-location"}];
+ return [];
+}
 function featureImage(feature){
- return feature.image||placeholderImage;
+ return featurePhotos(feature)[0]?.url||"";
+}
+function commonsPhotoFromPage(page,scope,feature){
+ const info=page.imageinfo?.[0];if(!info)return null;
+ const meta=info.extmetadata||{};
+ const title=page.title||"";
+ if(!/\.(jpe?g|png|webp)$/i.test(title))return null;
+ if(/logo|flag|map|icon|coat of arms|seal/i.test(title))return null;
+ return {
+  url:info.thumburl||info.url,
+  thumb:info.thumburl||info.url,
+  source:info.descriptionurl||"https://commons.wikimedia.org/",
+  author:cleanCommonsText(meta.Artist?.value||meta.Credit?.value||""),
+  license:cleanCommonsText(meta.LicenseShortName?.value||"Licence shown on Commons source page"),
+  licenseUrl:meta.LicenseUrl?.value||info.descriptionurl||"",
+  description:cleanCommonsText(meta.ImageDescription?.value||title||feature.name),
+  scope
+ };
+}
+async function ensureFeaturePhotos(feature){
+ const existing=featurePhotos(feature);
+ if(existing.length>=2)return existing;
+ if(feature._photosPromise)return feature._photosPromise;
+ feature._photosPromise=(async()=>{
+  const photos=[...existing];
+  const seen=new Set(photos.map(p=>p.url));
+  const searches=[
+   {q:feature.name+" "+feature.state,scope:"exact-or-location"},
+   {q:feature.name,scope:"location-search"},
+   {q:(feature.district||feature.state)+" "+feature.state+" forest wildlife wetland birds",scope:"regional-context"}
+  ];
+  for(const search of searches){
+   if(photos.length>=2)break;
+   const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(search.q)+"&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1200&format=json&origin=*";
+   try{
+    const response=await fetch(endpoint,{headers:{"Accept":"application/json"}});
+    if(!response.ok)continue;
+    const payload=await response.json();
+    const pages=Object.values(payload.query?.pages||{});
+    for(const page of pages){
+     const photo=commonsPhotoFromPage(page,search.scope,feature);
+     if(!photo||seen.has(photo.url))continue;
+     seen.add(photo.url);photos.push(photo);
+     if(photos.length>=6)break;
+    }
+   }catch(error){console.warn("Photo search failed for",feature.name,error)}
+  }
+  feature.images=photos;
+  if(photos[0]&&!feature.image){
+   feature.image=photos[0].url;feature.imageAuthor=photos[0].author;feature.imageLicense=photos[0].license;
+   feature.imageLicenseUrl=photos[0].licenseUrl;feature.imageSource=photos[0].source;feature.imageCaption=photos[0].description;
+  }
+  return photos;
+ })().finally(()=>{delete feature._photosPromise});
+ return feature._photosPromise;
+}
+function paintPhotoPair(pair,feature,photos){
+ const buttons=[...pair.querySelectorAll(".feature-photo-choice")];
+ buttons.forEach((button,index)=>{
+  const photo=photos[index];
+  button.replaceChildren();
+  if(!photo){button.hidden=true;return}
+  button.hidden=false;
+  const image=document.createElement("img");image.loading="lazy";image.decoding="async";image.src=photo.thumb||photo.url;image.alt=photo.description||feature.name;
+  image.onerror=()=>{button.classList.add("photo-unavailable");image.remove()};
+  const cue=document.createElement("span");cue.className="image-cue";cue.textContent="PHOTO "+(index+1)+" ↗";
+  button.append(image,cue);
+  button.setAttribute("aria-label","Open photograph "+(index+1)+" for "+feature.name);
+  button.onclick=()=>openImageViewer(feature,index);
+ });
+ const status=pair.querySelector(".photo-pair-status");
+ status.textContent=photos.length>=2?photos.length+" photos":"Searching for verified photos…";
+ pair.classList.toggle("has-photos",photos.length>0);
+}
+function observePhotoPair(pair,feature){
+ const loadPhotos=()=>ensureFeaturePhotos(feature).then(photos=>paintPhotoPair(pair,feature,photos)).catch(()=>{pair.querySelector(".photo-pair-status").textContent="Photos unavailable right now"});
+ if(!photoObserver){loadPhotos();return}
+ pair._loadPhotos=loadPhotos;pair._feature=feature;photoObserver.observe(pair);
+}
+function setupPhotoObserver(){
+ if(!("IntersectionObserver" in window))return;
+ photoObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   photoObserver.unobserve(entry.target);
+   entry.target._loadPhotos?.();
+  });
+ },{rootMargin:"260px 0px",threshold:.05});
 }
 function makeFeatureCard(feature){
- const article=document.createElement("article");
- article.className="feature-card";
- const imageButton=document.createElement("button");
- imageButton.type="button";imageButton.className="feature-photo";
- imageButton.setAttribute("aria-label","View image and description for "+feature.name);
- const image=document.createElement("img");
- image.loading="lazy";image.decoding="async";image.src=featureImage(feature);
- image.alt=feature.image?feature.name+" — "+(feature.imageCaption||feature.summary):"Illustrative habitat artwork for "+feature.name;
- if(!feature.image)image.classList.add("is-fallback");
- image.addEventListener("error",()=>{image.src=placeholderImage;image.classList.add("is-fallback")},{once:true});
- const cue=document.createElement("span");cue.className="image-cue";cue.textContent="VIEW IMAGE ↗";
- imageButton.append(image,cue);
- imageButton.addEventListener("click",()=>openImageViewer(feature));
+ const article=document.createElement("article");article.className="feature-card";
+ const photoPair=document.createElement("div");photoPair.className="feature-photo-pair";
+ const imageButtonA=document.createElement("button");imageButtonA.type="button";imageButtonA.className="feature-photo-choice";
+ const imageButtonB=document.createElement("button");imageButtonB.type="button";imageButtonB.className="feature-photo-choice";imageButtonB.hidden=true;
+ const status=document.createElement("span");status.className="photo-pair-status";status.textContent="Finding photographs…";
+ photoPair.append(imageButtonA,imageButtonB,status);
+ paintPhotoPair(photoPair,feature,featurePhotos(feature));
+ observePhotoPair(photoPair,feature);
  const body=document.createElement("button");body.type="button";body.className="feature-body";
  const top=document.createElement("div");top.className="feature-card-top";
  const tag=document.createElement("span");tag.className="feature-tag";tag.textContent=feature.type;
@@ -128,7 +216,7 @@ function makeFeatureCard(feature){
  const locate=document.createElement("span");locate.textContent="LOCATE ON GLOBE";
  meta.append(district,locate);body.append(top,title,summary,meta);
  body.addEventListener("click",()=>selectPlace(feature));
- article.append(imageButton,body);
+ article.append(photoPair,body);
  return article;
 }
 function selectPlace(feature){
@@ -207,65 +295,65 @@ function cleanCommonsText(value){
  const node=document.createElement("div");node.innerHTML=value||"";return (node.textContent||node.innerText||"").trim();
 }
 function setGalleryPhoto(photo,index){
+ if(!photo)return;
  const image=$("imageViewerImage");image.src=photo.url;image.alt=photo.description||currentGalleryFeature.name;
- image.onerror=()=>{image.onerror=null;image.src=placeholderImage};
- $("imageViewerCredit").textContent="Photo: "+(photo.author||"Author not specified")+" · "+(photo.license||"See source page for licence")+". "+(photo.description||"");
+ image.onerror=()=>{image.onerror=null;image.alt="Photograph failed to load"};
+ $("imageViewerCredit").textContent="Photo: "+(photo.author||"Author not provided")+" · "+(photo.license||"Check source page for licence")+". "+(photo.description||"")+(photo.scope==="regional-context"?" Regional habitat context; this image is not confirmed inside the protected-area boundary.":"");
  $("imageViewerSource").href=photo.source||"https://commons.wikimedia.org/";
  $("imageViewerSource").style.display=photo.source?"inline-flex":"none";
  $("imageViewerLicense").href=photo.licenseUrl||photo.source||"https://commons.wikimedia.org/";
- $("imageViewerLicense").textContent=(photo.license||"Licence details")+" ↗";$("imageViewerLicense").style.display=photo.licenseUrl?"inline-flex":"none";
+ $("imageViewerLicense").textContent=(photo.license||"Licence details")+" ↗";
+ $("imageViewerLicense").style.display=photo.licenseUrl?"inline-flex":"none";
  $("galleryThumbnails").querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===index));
-}
-async function fetchCommonsGallery(feature,requestId){
- const query=feature.name+" "+(feature.state||"India");
- const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(query)+"&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1200&format=json&origin=*";
- try{
-  const response=await fetch(endpoint,{headers:{"Accept":"application/json"}});
-  if(!response.ok)throw new Error("Wikimedia Commons returned "+response.status);
-  const payload=await response.json();
-  if(requestId!==galleryRequestId)return;
-  const pages=Object.values(payload.query?.pages||{});
-  const photos=pages.map(page=>{
-   const info=page.imageinfo?.[0];if(!info)return null;
-   const meta=info.extmetadata||{};
-   return {url:info.thumburl||info.url,thumb:info.thumburl||info.url,source:info.descriptionurl||"https://commons.wikimedia.org/",author:cleanCommonsText(meta.Artist?.value||meta.Credit?.value||""),license:cleanCommonsText(meta.LicenseShortName?.value||"See source page"),licenseUrl:meta.LicenseUrl?.value||info.descriptionurl||"",description:cleanCommonsText(meta.ImageDescription?.value||page.title||feature.name)};
-  }).filter(photo=>photo.url);
-  const seen=new Set(currentGalleryImages.map(photo=>photo.url));
-  photos.forEach(photo=>{if(!seen.has(photo.url)){seen.add(photo.url);currentGalleryImages.push(photo)}});
-  if(requestId!==galleryRequestId)return;
-  if(!feature.image&&currentGalleryImages.length)setGalleryPhoto(currentGalleryImages[0],0);
-  renderGalleryThumbnails();
-  $("galleryStatus").textContent=currentGalleryImages.length>=2
-   ? currentGalleryImages.length+" photographs available · select a thumbnail to view."
-   : "Only "+currentGalleryImages.length+" usable photograph(s) were found for this search. Try another place name.";
- }catch(error){
-  if(requestId!==galleryRequestId)return;
-  $("galleryStatus").textContent="Additional photographs could not load. Check your connection; the saved location image remains available.";
- }
 }
 function renderGalleryThumbnails(){
  const tray=$("galleryThumbnails");tray.replaceChildren();
  currentGalleryImages.forEach((photo,index)=>{
   const button=document.createElement("button");button.type="button";button.className=index===0?"active":"";
   button.setAttribute("aria-label","View photograph "+(index+1));
-  const img=document.createElement("img");img.loading="lazy";img.src=photo.thumb;img.alt=photo.description||"Location photograph";
-  img.onerror=()=>button.remove();button.append(img);
-  button.addEventListener("click",()=>setGalleryPhoto(photo,index));tray.append(button);
+  const img=document.createElement("img");img.loading="lazy";img.src=photo.thumb||photo.url;img.alt=photo.description||"Location photograph";
+  img.onerror=()=>{button.remove()};
+  button.append(img);button.addEventListener("click",()=>setGalleryPhoto(photo,index));tray.append(button);
  });
 }
-function openImageViewer(feature){
- lastFocusedElement=document.activeElement;currentGalleryFeature=feature;currentGalleryImages=[];galleryRequestId++;
+async function fetchCommonsGallery(feature,requestId){
+ try{
+  const photos=await ensureFeaturePhotos(feature);
+  if(requestId!==galleryRequestId)return;
+  const byUrl=new Set(currentGalleryImages.map(p=>p.url));
+  photos.forEach(photo=>{if(!byUrl.has(photo.url)){byUrl.add(photo.url);currentGalleryImages.push(photo)}});
+  if(currentGalleryImages.length){
+   setGalleryPhoto(currentGalleryImages[Math.min(currentGalleryImages.length-1,0)],0);
+   renderGalleryThumbnails();
+  }
+  const count=currentGalleryImages.length;
+  $("galleryStatus").textContent=count>=2
+   ? count+" photographs available. Select a thumbnail to view each image."
+   : count===1
+    ? "One photograph found. No second verified Commons image was available for this place yet."
+    : "No verified photograph was found. Try another location or check the official source page.";
+ }catch(error){
+  if(requestId!==galleryRequestId)return;
+  $("galleryStatus").textContent="Photo search is unavailable. Check your connection and try again.";
+ }
+}
+function openImageViewer(feature,index=0){
+ lastFocusedElement=document.activeElement;currentGalleryFeature=feature;currentGalleryImages=featurePhotos(feature).slice();galleryRequestId++;
  const requestId=galleryRequestId;
- const hasPhoto=Boolean(feature.image);
- if(hasPhoto)currentGalleryImages.push({url:feature.image,thumb:feature.image,source:feature.imageSource||"",author:feature.imageAuthor||"Wikimedia Commons contributor",license:feature.imageLicense||"See source page",licenseUrl:feature.imageLicenseUrl||feature.imageSource||"",description:feature.imageCaption||feature.summary});
- else {const image=$("imageViewerImage");image.src=placeholderImage;image.alt="Illustrative habitat artwork, not a site photograph."; $("imageViewerCredit").textContent="Illustrative habitat artwork only. Searching for verified photographs."; $("imageViewerSource").style.display="none";$("imageViewerLicense").style.display="none";}
  $("imageViewerRegion").textContent=(feature.type+" · "+feature.state).toUpperCase();
  $("imageViewerTitle").textContent=feature.name;
  $("imageViewerDescription").textContent=feature.summary;
  $("galleryThumbnails").replaceChildren();
- $("galleryStatus").textContent="Searching Wikimedia Commons for additional photographs…";
- setGalleryPhoto(currentGalleryImages[0],0);
- renderGalleryThumbnails();
+ $("galleryStatus").textContent=currentGalleryImages.length>=2?"Loading photo gallery…":"Searching Commons for at least two location photographs…";
+ if(currentGalleryImages.length){
+  setGalleryPhoto(currentGalleryImages[Math.min(index,currentGalleryImages.length-1)],Math.min(index,currentGalleryImages.length-1));
+  renderGalleryThumbnails();
+ }else{
+  $("imageViewerImage").removeAttribute("src");
+  $("imageViewerImage").alt="Searching for location photographs";
+  $("imageViewerCredit").textContent="Images are being searched from Wikimedia Commons. Any broader regional image will be marked as context only.";
+  $("imageViewerSource").style.display="none";$("imageViewerLicense").style.display="none";
+ }
  $("imageViewer").classList.add("open");$("imageViewer").setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";$("closeImageViewer").focus();
  fetchCommonsGallery(feature,requestId);
@@ -283,6 +371,24 @@ function setSlide(index){
 function startCarousel(){
  if(slideTimer)clearInterval(slideTimer);
  if(!reducedMotion())slideTimer=setInterval(()=>setSlide((slideIndex+1)%slides.length),3500);
+}
+function setupTranslator(){
+ const select=$("languageSelect");
+ const cookie=document.cookie.split("; ").find(item=>item.startsWith("googtrans="));
+ const saved=cookie?cookie.split("=")[1].split("/").filter(Boolean).pop():"en";
+ if(select&&["en","hi","as"].includes(saved))select.value=saved;
+ select?.addEventListener("change",()=>{
+  const language=select.value;
+  document.cookie="googtrans=/en/"+language+";path=/;max-age=31536000;SameSite=Lax";
+  document.cookie="googtrans=/en/"+language+";path=/;domain="+location.hostname+";max-age=31536000;SameSite=Lax";
+  const combo=document.querySelector(".goog-te-combo");
+  if(combo){combo.value=language;combo.dispatchEvent(new Event("change"));}
+  else location.reload();
+ });
+}
+function hideSiteLoader(){
+ const loader=$("siteLoader");
+ if(loader){loader.classList.add("loaded");setTimeout(()=>loader.remove(),850);}
 }
 function setupNavigation(){
  const menu=$("mobileNav"),button=$("menuButton");
@@ -377,10 +483,10 @@ async function load(){
   renderStates();renderCards();filterStateOptions();renderLocationList();updateRegionButtonState();
   await createGlobe("cesiumContainer",features,updatePanel);
   setVisibleFeatures(regionFeatures().map(x=>x.id));
-  $("globeLoading").classList.add("hidden");setStatus("GLOBE READY · SATELLITE IMAGERY");
+  $("globeLoading").classList.add("hidden");setStatus("GLOBE READY · SATELLITE IMAGERY");hideSiteLoader();
  }catch(error){
-  console.error(error);$("globeLoading").classList.add("hidden");$("globeError").hidden=false;setStatus("GLOBE UNAVAILABLE");
+  console.error(error);$("globeLoading").classList.add("hidden");$("globeError").hidden=false;setStatus("GLOBE UNAVAILABLE");hideSiteLoader();
   $("globeError").querySelector("p").textContent=error.message+" Please refresh after checking your connection.";
  }
 }
-setupNavigation();setupSound();setupControls();startCarousel();load();
+setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();startCarousel();load();
