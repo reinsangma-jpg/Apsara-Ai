@@ -213,7 +213,7 @@ function setGalleryPhoto(photo,index){
  $("imageViewerSource").href=photo.source||"https://commons.wikimedia.org/";
  $("imageViewerSource").style.display=photo.source?"inline-flex":"none";
  $("imageViewerLicense").href=photo.licenseUrl||photo.source||"https://commons.wikimedia.org/";
- $("imageViewerLicense").textContent=(photo.license||"Licence details")+" ↗";
+ $("imageViewerLicense").textContent=(photo.license||"Licence details")+" ↗";$("imageViewerLicense").style.display=photo.licenseUrl?"inline-flex":"none";
  $("galleryThumbnails").querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===index));
 }
 async function fetchCommonsGallery(feature,requestId){
@@ -233,6 +233,7 @@ async function fetchCommonsGallery(feature,requestId){
   const seen=new Set(currentGalleryImages.map(photo=>photo.url));
   photos.forEach(photo=>{if(!seen.has(photo.url)){seen.add(photo.url);currentGalleryImages.push(photo)}});
   if(requestId!==galleryRequestId)return;
+  if(!feature.image&&currentGalleryImages.length)setGalleryPhoto(currentGalleryImages[0],0);
   renderGalleryThumbnails();
   $("galleryStatus").textContent=currentGalleryImages.length>=2
    ? currentGalleryImages.length+" photographs available · select a thumbnail to view."
@@ -257,7 +258,7 @@ function openImageViewer(feature){
  const requestId=galleryRequestId;
  const hasPhoto=Boolean(feature.image);
  if(hasPhoto)currentGalleryImages.push({url:feature.image,thumb:feature.image,source:feature.imageSource||"",author:feature.imageAuthor||"Wikimedia Commons contributor",license:feature.imageLicense||"See source page",licenseUrl:feature.imageLicenseUrl||feature.imageSource||"",description:feature.imageCaption||feature.summary});
- else currentGalleryImages.push({url:placeholderImage,thumb:placeholderImage,source:"",author:"",license:"Illustration",licenseUrl:"",description:"Illustrative habitat artwork only; not a site photograph."});
+ else {const image=$("imageViewerImage");image.src=placeholderImage;image.alt="Illustrative habitat artwork, not a site photograph."; $("imageViewerCredit").textContent="Illustrative habitat artwork only. Searching for verified photographs."; $("imageViewerSource").style.display="none";$("imageViewerLicense").style.display="none";}
  $("imageViewerRegion").textContent=(feature.type+" · "+feature.state).toUpperCase();
  $("imageViewerTitle").textContent=feature.name;
  $("imageViewerDescription").textContent=feature.summary;
