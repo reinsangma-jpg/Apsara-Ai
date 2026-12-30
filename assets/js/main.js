@@ -137,11 +137,13 @@ async function ensureFeaturePhotos(feature){
  feature._photosPromise=(async()=>{
   const photos=[...existing];
   const seen=new Set(photos.map(p=>p.url));
-  const searches=[
-   {q:feature.name+" "+feature.state,scope:"exact-or-location"},
-   {q:feature.name,scope:"location-search"},
-   {q:(feature.district||feature.state)+" "+feature.state+" forest wildlife wetland birds",scope:"regional-context"}
-  ];
+  const searches=Array.isArray(feature.photoSearchTerms)&&feature.photoSearchTerms.length
+   ? feature.photoSearchTerms.map((q,index)=>({q,scope:index<2?"location-search":"regional-context"}))
+   : [
+      {q:feature.name+" "+feature.state,scope:"exact-or-location"},
+      {q:feature.name,scope:"location-search"},
+      {q:(feature.district||feature.state)+" "+feature.state+" forest wildlife wetland birds",scope:"regional-context"}
+     ];
   for(const search of searches){
    if(photos.length>=2)break;
    const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(search.q)+"&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1200&format=json&origin=*";
