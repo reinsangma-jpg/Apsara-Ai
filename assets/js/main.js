@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-8";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-9";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -579,7 +579,7 @@ async function startExplorerMap(){
   await createGlobe("cesiumContainer",features,updatePanel);
   setVisibleFeatures(regionFeatures().map(x=>x.id));
   $("globeLoading").classList.add("hidden");
-  setStatus("GLOBE READY · FIXED SCALE · ROTATION ENABLED");
+  setStatus("GLOBE READY · SCROLL / PINCH TO ZOOM");
  }catch(error){
   console.error("Explorer map failed:",error);
   $("globeLoading").classList.add("hidden");
