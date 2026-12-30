@@ -194,10 +194,10 @@ function paintPhotoPair(pair,feature,photos){
  const keyReady=true;
  status.textContent=photos.length
   ? photos.length+" Wikimedia Commons photograph"+(photos.length===1?"":"s")
-  : keyReady?"No Wikimedia Commons photographs found for this place":"Wikimedia Commons photograph access is not connected yet.";
+  :"No openly licensed photographs found for this place.";
  pair.classList.toggle("has-photos",photos.length>0);
  pair.classList.toggle("single-photo",photos.length===1);
- pair.classList.toggle("no-google-key",!keyReady&&!photos.length);
+ pair.classList.toggle("no-google-key",false);
  pair.classList.remove("photos-error","is-loading");
  const mapsLink=pair.querySelector(".google-maps-photos-link");
  mapsLink.href=googleMapsSearchUrl(feature);
@@ -262,7 +262,7 @@ function makeFeatureCard(feature){
  const photoPair=document.createElement("div");photoPair.className="feature-photo-pair is-loading";
  const imageButtonA=document.createElement("button");imageButtonA.type="button";imageButtonA.className="feature-photo-choice";imageButtonA.hidden=true;
  const imageButtonB=document.createElement("button");imageButtonB.type="button";imageButtonB.className="feature-photo-choice";imageButtonB.hidden=true;
- const status=document.createElement("span");status.className="photo-pair-status";status.textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()?"Wikimedia Commons photographgraphs will load here.":"Wikimedia Commons photograph access is not connected yet.";
+ const status=document.createElement("span");status.className="photo-pair-status";status.textContent="Photographs load automatically when this card enters view.";
  const mapsLink=document.createElement("a");mapsLink.className="google-maps-photos-link";mapsLink.href=googleMapsSearchUrl(feature);mapsLink.target="_blank";mapsLink.rel="noopener noreferrer";mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
  photoPair.append(imageButtonA,imageButtonB,status,mapsLink);
  paintPhotoPair(photoPair,feature,featurePhotos(feature));
