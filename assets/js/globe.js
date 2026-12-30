@@ -125,7 +125,7 @@ async function loadAdministrativeBoundaries(){
   if(!viewer)return;
   const C=window.Cesium;
   const sources=[
-    {url:"https://raw.githubusercontent.com/india-in-data/india-states-2019/master/india_states.geojson",kind:"states"},
+    {url:"./data/india-state-ut-boundaries.geojson",kind:"states"},
     {url:"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",kind:"countries"}
   ];
   for(const source of sources){
