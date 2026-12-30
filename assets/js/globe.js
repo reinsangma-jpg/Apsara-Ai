@@ -24,6 +24,51 @@ const imageryOptions={
   }
 };
 
+
+export async function createHeroGlobe(containerId){
+  const C=window.Cesium;
+  const element=document.getElementById(containerId);
+  if(!C||!element)return null;
+  try{
+    const heroViewer=new C.Viewer(containerId,{
+      animation:false,timeline:false,baseLayerPicker:false,geocoder:false,
+      homeButton:false,sceneModePicker:false,navigationHelpButton:false,
+      fullscreenButton:false,infoBox:false,selectionIndicator:false,
+      baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),
+      requestRenderMode:false,shadows:false,shouldAnimate:false,
+      skyBox:false,skyAtmosphere:true
+    });
+    heroViewer.scene.globe.baseColor=C.Color.fromCssColorString("#08233a");
+    heroViewer.scene.globe.enableLighting=true;
+    heroViewer.scene.backgroundColor=C.Color.TRANSPARENT;
+    const controller=heroViewer.scene.screenSpaceCameraController;
+    controller.enableRotate=true;
+    controller.enableZoom=false;
+    controller.enableTranslate=false;
+    controller.enableTilt=false;
+    controller.enableLook=false;
+    controller.minimumZoomDistance=18500000;
+    controller.maximumZoomDistance=18500000;
+    const provider=new C.UrlTemplateImageryProvider({
+      url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      credit:"Esri World Imagery",maximumLevel:8
+    });
+    heroViewer.imageryLayers.addImageryProvider(provider);
+    heroViewer.camera.setView({
+      destination:C.Cartesian3.fromDegrees(78,22,22500000),
+      orientation:{heading:0,pitch:C.Math.toRadians(-90),roll:0}
+    });
+    heroViewer.scene.screenSpaceCameraController.inertiaSpin=0.88;
+    heroViewer.scene.requestRender();
+    element._cesiumViewer=heroViewer;
+    return heroViewer;
+  }catch(error){
+    console.warn("Hero Earth globe could not initialise:",error);
+    element.classList.add("globe-unavailable");
+    return null;
+  }
+}
+
 export async function createGlobe(containerId, features, onSelect){
   if(!window.Cesium) throw new Error("CesiumJS did not load. Check the CDN connection.");
   const C=window.Cesium;
