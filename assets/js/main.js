@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-5";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-5";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -543,6 +543,8 @@ function setupControls(){
  $("panelImageButton").addEventListener("click",()=>{if(activeFeature)openImageViewer(activeFeature)});
  $("resetView").addEventListener("click",()=>{resetGlobe();closePanel()});
  $("goIndia").addEventListener("click",flyToIndia);
+ $("mapZoomIn").addEventListener("click",zoomIn);
+ $("mapZoomOut").addEventListener("click",zoomOut);
  $("mapFullscreen").addEventListener("click",toggleFullscreen);
  $("boundaryToggle").addEventListener("click",async()=>{
   const enabled=$("boundaryToggle").getAttribute("aria-pressed")!=="true";
