@@ -79,7 +79,7 @@ export async function createGlobe(containerId, features, onSelect){
   // Start with a straight-down view over central India. A shallow pitch at this altitude
   // points the camera towards the horizon, which leaves the Earth cropped at the bottom.
   viewer.camera.changed.addEventListener(updateStateLabelVisibility);
-  await loadAdministrativeBoundaries();
+  loadAdministrativeBoundaries();
   flyTo(22.5,79,4000000,-90);
   updateStateLabelVisibility();
   return viewer;
