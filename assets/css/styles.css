@@ -403,3 +403,10 @@ body{top:0!important}
  .leaflet-map-container .leaflet-control-zoom a{width:37px!important;height:37px!important;line-height:36px!important}
  .state-label-divicon span{font-size:8px;padding:2px 4px}
 }
+
+/* State culture details */
+.panel-culture{margin:18px 0 5px;padding:16px 15px;border:1px solid #8ab5c433;border-radius:10px;background:linear-gradient(145deg,#0b2234,#0a1b2b)}
+.panel-culture[hidden]{display:none!important}
+.panel-culture h4{margin:0 0 14px;color:#8ee4ef;font-size:9px;letter-spacing:1.5px}
+.panel-culture strong{display:block;margin:12px 0 5px;color:#f2fbff;font-size:12px}
+.panel-culture p{margin:0;color:#bdd0dc;font-size:10px;line-height:1.75}
