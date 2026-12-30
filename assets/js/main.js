@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-3";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-4";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -57,14 +57,14 @@ function updatePanel(feature){
  $("panelType").textContent=feature.type+" · "+feature.state;
  const panelImage=$("panelImage");
  const firstPhoto=featurePhotos(feature)[0];
- if(firstPhoto){panelImage.src=firstPhoto.url;panelImage.alt="Google Maps photo of "+feature.name;panelImage.classList.remove("no-photo")}
- else{panelImage.removeAttribute("src");panelImage.alt="Google Maps photo preview";panelImage.classList.add("no-photo")}
+ if(firstPhoto){panelImage.src=firstPhoto.url;panelImage.alt="Wikimedia Commons photograph of "+feature.name;panelImage.classList.remove("no-photo")}
+ else{panelImage.removeAttribute("src");panelImage.alt="Wikimedia Commons photograph preview";panelImage.classList.add("no-photo")}
  panelImage.onerror=()=>{panelImage.onerror=null;panelImage.removeAttribute("src");panelImage.classList.add("no-photo")};
- $("panelImageLabel").textContent=firstPhoto?"OPEN GOOGLE MAPS PHOTO GALLERY ↗":"OPEN THIS PLACE IN GOOGLE MAPS ↗";
+ $("panelImageLabel").textContent=firstPhoto?"OPEN PHOTO GALLERY ↗":"SEARCH MORE PHOTOGRAPHS ↗";
  if(!firstPhoto){
   ensureFeaturePhotos(feature).then(photos=>{
    if(activeFeature!==feature)return;
-   if(photos[0]){panelImage.src=photos[0].url;panelImage.alt="Google Maps photo of "+feature.name;panelImage.classList.remove("no-photo");$("panelImageLabel").textContent="OPEN GOOGLE MAPS PHOTO GALLERY ↗"}
+   if(photos[0]){panelImage.src=photos[0].url;panelImage.alt="Wikimedia Commons photograph of "+feature.name;panelImage.classList.remove("no-photo");$("panelImageLabel").textContent="OPEN PHOTO GALLERY ↗"}
   }).catch(()=>{});
  }
  $("panelName").textContent=feature.name;
@@ -113,89 +113,53 @@ function renderLocationList(){
  shown.forEach(feature=>$("locationList").append(makeLocationButton(feature)));
 }
 function featurePhotos(feature){
- return Array.isArray(feature._googlePhotos)?feature._googlePhotos:[];
+ return Array.isArray(feature._photos)?feature._photos:[];
 }
 function googleMapsSearchUrl(feature){
- const query=feature.googleMapsQuery||(feature.name+", "+feature.state+", India");
- return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);
-}
-async function getGooglePlacesLibrary(){
- const key=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim();
- if(!key)throw new Error("Google Maps photo access is not configured yet. Add a restricted API key in assets/js/config.js.");
- if(!googlePlacesPromise){
-  googlePlacesPromise=(async()=>{
-   if(!window.google?.maps?.importLibrary){
-    await new Promise((resolve,reject)=>{
-     const existing=document.querySelector("script[data-raha-google-maps]");
-     if(existing){existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",()=>reject(new Error("Google Maps could not load.")),{once:true});return}
-     const script=document.createElement("script");
-     script.dataset.rahaGoogleMaps="true";
-     script.async=true;script.defer=true;
-     script.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(key)+"&loading=async&v=weekly";
-     script.onload=resolve;
-     script.onerror=()=>reject(new Error("Google Maps JavaScript API failed to load. Check the API key and enabled APIs."));
-     document.head.appendChild(script);
-    });
-   }
-   if(!window.google?.maps?.importLibrary)throw new Error("Google Maps Places library is unavailable.");
-   const library=await window.google.maps.importLibrary("places");
-   return library.Place;
-  })().catch(error=>{googlePlacesPromise=null;throw error});
- }
- return googlePlacesPromise;
-}
-function normalizePlaceName(value){
- return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g,"").replace(/nationalpark|wildlifesanctuary|biospherereserve|sanctuary|park|reserve/g,"");
+ return "https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(feature.name+" "+feature.state+" India")+"&title=Special:MediaSearch&type=image";
 }
 async function ensureFeaturePhotos(feature){
- if(feature._googlePhotos?.length)return feature._googlePhotos;
- if(feature._googlePhotosPromise)return feature._googlePhotosPromise;
- feature._googlePhotosPromise=(async()=>{
-  const Place=await getGooglePlacesLibrary();
-  const query=feature.googleMapsQuery||(feature.name+", "+feature.state+", India");
-  const request={
-   textQuery:query,
-   fields:["displayName","photos","googleMapsURI","location","formattedAddress"],
-   locationBias:{center:{lat:feature.lat,lng:feature.lon},radius:50000},
-   maxResultCount:5,
-   language:"en",
-   region:"in"
-  };
-  const result=await Place.searchByText(request);
-  const places=result.places||[];
-  if(!places.length)throw new Error("Google Maps did not return a matching place.");
-  const wanted=normalizePlaceName(feature.name);
-  const place=places.find(item=>{
-   const found=normalizePlaceName(item.displayName);
-   return found===wanted||found.includes(wanted)||wanted.includes(found);
-  });
-  if(!place)throw new Error("Google Maps returned results, but none matched this place closely enough.");
-  const mapsUri=place.googleMapsURI||googleMapsSearchUrl(feature);
-  const rawPhotos=Array.isArray(place.photos)?place.photos:[];
-  const photos=rawPhotos.slice(0,10).map((photo,index)=>{
-   let url="";
-   try{url=photo.getURI({maxWidth:1200,maxHeight:900})||""}catch(error){}
-   if(!url)return null;
-   const authorAttributions=(photo.authorAttributions||[]).map(attribution=>({
-    name:attribution.displayName||"Google Maps contributor",
-    uri:attribution.uri||""
-   }));
+ if(feature._photos?.length)return feature._photos;
+ if(feature._photosPromise)return feature._photosPromise;
+ feature._photosPromise=(async()=>{
+  const terms=[feature.name+" "+feature.state+" India",feature.name+" India"];
+  let pages=[];
+  for(const term of terms){
+   const params=new URLSearchParams({
+    action:"query",generator:"search",gsrsearch:term,gsrnamespace:"6",gsrlimit:"18",
+    prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1200",format:"json",origin:"*"
+   });
+   const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString(),{headers:{"Accept":"application/json"}});
+   if(!response.ok)throw new Error("Wikimedia Commons image search returned HTTP "+response.status);
+   const data=await response.json();
+   pages=Object.values(data.query?.pages||{});
+   if(pages.length)break;
+  }
+  const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").trim();
+  const photos=pages.map(page=>{
+   const info=page.imageinfo?.[0];if(!info)return null;
+   const meta=info.extmetadata||{};
+   const license=clean(meta.LicenseShortName?.value||"");
+   const allowed=/^(CC BY(-SA)?|CC0|Public domain|PDM|PD)/i.test(license);
+   const mime=String(info.mime||"");
+   if(!allowed||!/^image\/(jpeg|png|webp)$/i.test(mime))return null;
+   const url=info.thumburl||info.url;if(!url)return null;
    return {
-    url,index,
-    displayName:place.displayName||feature.name,
-    placeUri:mapsUri,
-    authorAttributions,
-    width:photo.widthPx||0,
-    height:photo.heightPx||0
+    url,
+    title:page.title||feature.name,
+    displayName:page.title||feature.name,
+    sourceUrl:info.descriptionurl||info.url,
+    author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),
+    license,
+    licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+    credit:clean(meta.Credit?.value||"Wikimedia Commons contributor")
    };
   }).filter(Boolean);
-  if(!photos.length)throw new Error("Google Maps has no photos available for this place.");
-  // Google photo objects and URIs stay in memory for this page session only.
-  feature._googlePhotos=photos;
-  feature._googlePlaceUri=mapsUri;
-  return photos;
- })().finally(()=>{delete feature._googlePhotosPromise});
- return feature._googlePhotosPromise;
+  const unique=[...new Map(photos.map(photo=>[photo.url,photo])).values()];
+  feature._photos=unique.slice(0,8);
+  return feature._photos;
+ })().finally(()=>{delete feature._photosPromise});
+ return feature._photosPromise;
 }
 function beginPhotoSlotLoading(button){
  button.hidden=false;button.replaceChildren();button.classList.remove("image-ready","image-failed");
@@ -211,9 +175,9 @@ function paintPhotoPair(pair,feature,photos){
   button.hidden=false;
   const image=document.createElement("img");
   image.loading="eager";image.decoding="async";image.src=photo.url;
-  image.alt="Google Maps photo of "+(photo.displayName||feature.name);
+  image.alt="Wikimedia Commons photograph of "+(photo.displayName||feature.name);
   const ring=document.createElement("span");ring.className="photo-loading-ring";ring.setAttribute("aria-label","Loading photograph");
-  const cue=document.createElement("span");cue.className="image-cue";cue.textContent="GOOGLE MAPS PHOTO ↗";
+  const cue=document.createElement("span");cue.className="image-cue";cue.textContent="WIKIMEDIA COMMONS PHOTO ↗";
   button.append(image,ring,cue);
   let imageTimeout=setTimeout(()=>{
    if(!button.classList.contains("image-ready")&&!button.classList.contains("image-failed"))failed();
@@ -223,61 +187,54 @@ function paintPhotoPair(pair,feature,photos){
   image.addEventListener("load",loaded,{once:true});
   image.addEventListener("error",failed,{once:true});
   if(image.complete&&image.naturalWidth>0)loaded();
-  button.setAttribute("aria-label","Open Google Maps photo "+(index+1)+" for "+feature.name);
+  button.setAttribute("aria-label","Open Wikimedia Commons photograph "+(index+1)+" for "+feature.name);
   button.onclick=()=>openImageViewer(feature,index);
  });
  const status=pair.querySelector(".photo-pair-status");
- const keyReady=Boolean(String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim());
+ const keyReady=true;
  status.textContent=photos.length
-  ? photos.length+" Google Maps photo"+(photos.length===1?"":"s")
-  : keyReady?"No Google Maps photos found for this place":"Google Maps photo access is not connected yet.";
+  ? photos.length+" Wikimedia Commons photograph"+(photos.length===1?"":"s")
+  : keyReady?"No Wikimedia Commons photographs found for this place":"Wikimedia Commons photograph access is not connected yet.";
  pair.classList.toggle("has-photos",photos.length>0);
  pair.classList.toggle("single-photo",photos.length===1);
  pair.classList.toggle("no-google-key",!keyReady&&!photos.length);
  pair.classList.remove("photos-error","is-loading");
  const mapsLink=pair.querySelector(".google-maps-photos-link");
  mapsLink.href=googleMapsSearchUrl(feature);
- mapsLink.textContent="OPEN PLACE IN GOOGLE MAPS ↗";
+ mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
 }
 function observePhotoPair(pair,feature){
  const mapsLink=pair.querySelector(".google-maps-photos-link");
  const status=pair.querySelector(".photo-pair-status");
- const keyReady=Boolean(String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim());
- if(!keyReady){
-  pair.classList.add("no-google-key");
-  pair.classList.remove("is-loading");
-  status.textContent="Google Maps photo access is not connected yet.";
-  mapsLink.textContent="OPEN THIS PLACE IN GOOGLE MAPS ↗";
-  pair.dataset.photoRequest="blocked";
-  return;
- }
+ mapsLink.href=googleMapsSearchUrl(feature);
+ mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
  const loadPhotos=()=>{
   if(!photosAllowed||pair.dataset.photoRequest==="running"||pair.dataset.photoRequest==="done")return;
   pair.dataset.photoRequest="running";
   pair.classList.remove("no-google-key","photos-error");
   pair.classList.add("is-loading");
-  status.textContent="Finding Google Maps photographs…";
+  status.textContent="Finding reusable photographs…";
   const buttons=[...pair.querySelectorAll(".feature-photo-choice")];
   buttons.forEach(beginPhotoSlotLoading);
-  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Google Places photo search timed out.")),20000));
+  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Wikimedia Commons search timed out.")),25000));
   Promise.race([ensureFeaturePhotos(feature),timeout])
    .then(photos=>{
     pair.dataset.photoRequest="done";
-    if(!photos.length)throw new Error("No Google Maps photos are available for this place.");
+    if(!photos.length)throw new Error("No openly licensed photographs found.");
     paintPhotoPair(pair,feature,photos);
    })
    .catch(error=>{
     pair.dataset.photoRequest="failed";
     pair.classList.remove("is-loading");
     buttons.forEach(button=>{button.replaceChildren();button.hidden=true});
-    status.textContent="Google Maps photos could not be loaded. Check the Maps key, billing and Places API access.";
+    status.textContent="Photographs could not be loaded. Check your connection or search Commons directly.";
     status.title=error.message;
-    mapsLink.textContent="VIEW THIS PLACE IN GOOGLE MAPS ↗";
+    mapsLink.textContent="SEARCH PHOTOGRAPHS ↗";
     pair.classList.add("photos-error");
-    console.warn("Google Maps photos not loaded for "+feature.name+":",error.message);
+    console.warn("Commons photos not loaded for "+feature.name,error.message);
    });
  };
- pair._loadPhotos=loadPhotos;pair._feature=feature;
+ pair._loadPhotos=loadPhotos;
  if(photoObserver)photoObserver.observe(pair);
 }
 function enableBackgroundPhotoLoading(){
@@ -302,11 +259,11 @@ function setupPhotoObserver(){
 }
 function makeFeatureCard(feature){
  const article=document.createElement("article");article.className="feature-card";
- const photoPair=document.createElement("div");photoPair.className="feature-photo-pair no-google-key";
+ const photoPair=document.createElement("div");photoPair.className="feature-photo-pair is-loading";
  const imageButtonA=document.createElement("button");imageButtonA.type="button";imageButtonA.className="feature-photo-choice";imageButtonA.hidden=true;
  const imageButtonB=document.createElement("button");imageButtonB.type="button";imageButtonB.className="feature-photo-choice";imageButtonB.hidden=true;
- const status=document.createElement("span");status.className="photo-pair-status";status.textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()?"Google Maps photographs will load here.":"Google Maps photo access is not connected yet.";
- const mapsLink=document.createElement("a");mapsLink.className="google-maps-photos-link";mapsLink.href=googleMapsSearchUrl(feature);mapsLink.target="_blank";mapsLink.rel="noopener noreferrer";mapsLink.textContent="OPEN THIS PLACE IN GOOGLE MAPS ↗";
+ const status=document.createElement("span");status.className="photo-pair-status";status.textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()?"Wikimedia Commons photographgraphs will load here.":"Wikimedia Commons photograph access is not connected yet.";
+ const mapsLink=document.createElement("a");mapsLink.className="google-maps-photos-link";mapsLink.href=googleMapsSearchUrl(feature);mapsLink.target="_blank";mapsLink.rel="noopener noreferrer";mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
  photoPair.append(imageButtonA,imageButtonB,status,mapsLink);
  paintPhotoPair(photoPair,feature,featurePhotos(feature));
  observePhotoPair(photoPair,feature);
@@ -399,29 +356,26 @@ function renderSearch(){
 }
 function setGalleryPhoto(photo,index){
  if(!photo)return;
- const image=$("imageViewerImage");image.src=photo.url;image.alt="Google Maps photo of "+(photo.displayName||currentGalleryFeature.name);
- image.onerror=()=>{image.onerror=null;image.alt="Google Maps photo could not be loaded"};
+ const image=$("imageViewerImage");image.src=photo.url;image.alt="Wikimedia Commons photograph of "+(photo.displayName||currentGalleryFeature.name);
+ image.onerror=()=>{image.onerror=null;image.alt="Photograph could not be loaded"};
  const credit=$("imageViewerCredit");credit.replaceChildren();
- const note=document.createElement("span");note.textContent="Photo from Google Maps Places · "+(photo.displayName||currentGalleryFeature.name)+". ";
+ const note=document.createElement("span");note.textContent="Wikimedia Commons · "+(photo.credit||photo.title||currentGalleryFeature.name)+" · "+(photo.license||"Licence details on source page")+". ";
  credit.append(note);
- (photo.authorAttributions||[]).forEach((author,i)=>{
-  if(i)credit.append(document.createTextNode(" · "));
-  const link=document.createElement("a");link.textContent=author.name;
-  if(author.uri){link.href=author.uri;link.target="_blank";link.rel="noopener noreferrer"}
-  credit.append(link);
- });
- $("imageViewerSource").href=photo.placeUri||googleMapsSearchUrl(currentGalleryFeature);
- $("imageViewerSource").textContent="Open place on Google Maps ↗";
+ if(photo.author){const author=document.createElement("span");author.textContent="Author: "+photo.author+". ";credit.append(author)}
+ $("imageViewerSource").href=photo.sourceUrl||photo.url;
+ $("imageViewerSource").textContent="Open original Commons file ↗";
  $("imageViewerSource").style.display="inline-flex";
- $("imageViewerLicense").style.display="none";
+ $("imageViewerLicense").href=photo.licenseUrl||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia";
+ $("imageViewerLicense").textContent=photo.license||"View licence ↗";
+ $("imageViewerLicense").style.display="inline-flex";
  $("galleryThumbnails").querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===index));
 }
 function renderGalleryThumbnails(){
  const tray=$("galleryThumbnails");tray.replaceChildren();
  currentGalleryImages.forEach((photo,index)=>{
   const button=document.createElement("button");button.type="button";button.className=index===0?"active":"";
-  button.setAttribute("aria-label","View Google Maps photograph "+(index+1));
-  const img=document.createElement("img");img.loading="lazy";img.src=photo.url;img.alt="Google Maps photo "+(index+1);
+  button.setAttribute("aria-label","View Wikimedia Commons photographgraph "+(index+1));
+  const img=document.createElement("img");img.loading="lazy";img.src=photo.url;img.alt="Wikimedia Commons photograph "+(index+1);
   img.onerror=()=>button.remove();
   button.append(img);button.addEventListener("click",()=>setGalleryPhoto(photo,index));tray.append(button);
  });
@@ -433,20 +387,19 @@ async function fetchGoogleMapsGallery(feature,requestId){
   currentGalleryImages=photos;
   if(photos.length){
    setGalleryPhoto(photos[0],0);renderGalleryThumbnails();
-   $("galleryStatus").textContent=photos.length+" Google Maps photos available. Select a thumbnail to view.";
+   $("galleryStatus").textContent=photos.length+" reusable photographs available. Select a thumbnail to view.";
   }else{
-   $("galleryStatus").textContent="No Google Maps photos are available for this place.";
+   $("galleryStatus").textContent="No openly licensed photographs were found for this place.";
   }
  }catch(error){
   if(requestId!==galleryRequestId)return;
-  $("galleryStatus").textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()
-   ?"Google Maps photo lookup failed. Open the place in Google Maps to view its photographs."
-   :"Google Maps photo access is not configured. Add your restricted API key in assets/js/config.js, or open the place in Google Maps.";
+  $("galleryStatus").textContent="Photograph search failed. Check your internet connection and try again.";
   $("imageViewerSource").href=googleMapsSearchUrl(feature);
-  $("imageViewerSource").textContent="View photos on Google Maps ↗";
+  $("imageViewerSource").textContent="Search photographs on Wikimedia Commons ↗";
   $("imageViewerSource").style.display="inline-flex";
   $("imageViewerLicense").style.display="none";
-  $("imageViewerCredit").textContent="This site does not copy images from Google Maps pages. Photos are displayed through the official Places Photos API when a key is configured.";
+  $("imageViewerCredit").textContent="Images are sourced from Wikimedia Commons. Each file retains its author attribution and licence.";
+  console.warn("Commons photo search failed for "+feature.name,error);
  }
 }
 function openImageViewer(feature,index=0){
@@ -456,9 +409,9 @@ function openImageViewer(feature,index=0){
  $("imageViewerTitle").textContent=feature.name;
  $("imageViewerDescription").textContent=feature.summary;
  $("galleryThumbnails").replaceChildren();
- $("galleryStatus").textContent="Connecting to Google Maps Places…";
+ $("galleryStatus").textContent="Searching Wikimedia Commons…";
  $("imageViewerSource").href=googleMapsSearchUrl(feature);
- $("imageViewerSource").textContent="View photos on Google Maps ↗";
+ $("imageViewerSource").textContent="Search photographs on Wikimedia Commons ↗";
  $("imageViewerSource").style.display="inline-flex";
  $("imageViewerLicense").style.display="none";
  if(currentGalleryImages.length){
@@ -466,8 +419,8 @@ function openImageViewer(feature,index=0){
   renderGalleryThumbnails();
  }else{
   $("imageViewerImage").removeAttribute("src");
-  $("imageViewerImage").alt="Google Maps photos have not loaded";
-  $("imageViewerCredit").textContent="Google Maps photos are requested live and are not stored by this site.";
+  $("imageViewerImage").alt="Wikimedia Commons photographs have not loaded";
+  $("imageViewerCredit").textContent="Wikimedia Commons photographs are requested live and are not stored by this site.";
  }
  $("imageViewer").classList.add("open");$("imageViewer").setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";$("closeImageViewer").focus();
