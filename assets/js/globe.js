@@ -80,6 +80,8 @@ export function waitForEarthReady(heroViewer,onProgress=()=>{},timeoutMs=28000){
   let removeProgress=null;
   let removeFrame=null;
   let lastProgress=26;
+  const startedAt=performance.now();
+  const imageryProvider=heroViewer.imageryLayers.length?heroViewer.imageryLayers.get(0).imageryProvider:null;
   const publish=(value,message)=>{
     const bounded=Math.max(lastProgress,Math.min(98,Math.round(value)));
     lastProgress=bounded;
@@ -110,9 +112,11 @@ export function waitForEarthReady(heroViewer,onProgress=()=>{},timeoutMs=28000){
     let firstRender=false;
     const afterRender=()=>{
       firstRender=true;
-      if(globe.tilesLoaded&&heroViewer.imageryLayers.length>0)stableFrames++;
+      const providerReady=!imageryProvider||imageryProvider.ready!==false;
+      const minimumVisibleTime=performance.now()-startedAt>=1000;
+      if(globe.tilesLoaded&&providerReady&&heroViewer.imageryLayers.length>0&&minimumVisibleTime)stableFrames++;
       else stableFrames=0;
-      if(stableFrames>=3)finish(true);
+      if(stableFrames>=4)finish(true);
     };
     removeFrame=scene.postRender.addEventListener(afterRender);
     timeoutId=setTimeout(()=>{
