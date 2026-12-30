@@ -155,15 +155,20 @@ async function ensureFeaturePhotos(feature){
  if(feature._photosPromise)return feature._photosPromise;
  feature._photosPromise=(async()=>{
   const terms=feature.type==="State"
-   ?[...(feature.culture?.photoSearchTerms||[]),feature.name+" traditional clothing India",feature.name+" festival traditional attire"]
-   :[feature.name+" "+feature.state+" India",feature.name+" India"];
+   ?[...(feature.culture?.photoSearchTerms||[]),
+     feature.name+" traditional dress India",
+     feature.name+" traditional clothing",
+     feature.name+" festival",
+     feature.name+" people culture",
+     feature.name]
+   :[feature.name+" "+feature.state+" India",feature.name+" India",feature.name];
   const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").trim();
-  const collected=[...saved],seen=new Set(collected.map(photo=>photo.url));
+  const collected=[...saved],seen=new Set(collected.map(photo=>photo.title||photo.url));
   let lastError=null;
   for(const term of [...new Set(terms)]){
    try{
     const searchParams=new URLSearchParams({
-     action:"query",list:"search",srsearch:term,srnamespace:"6",srlimit:"30",
+     action:"query",list:"search",srsearch:term,srnamespace:"6",srlimit:"40",
      format:"json",origin:"*",utf8:"1"
     });
     const searchResponse=await fetch("https://commons.wikimedia.org/w/api.php?"+searchParams.toString(),{
@@ -184,21 +189,27 @@ async function ensureFeaturePhotos(feature){
     const imageResult=await imageResponse.json();
     for(const page of Object.values(imageResult.query?.pages||{})){
      const info=page.imageinfo?.[0];if(!info)continue;
-     const url=info.thumburl||info.url;if(!url||seen.has(url))continue;
+     const title=page.title||feature.name;
+     if(seen.has(title))continue;
      const mime=String(info.mime||"");
-     if(mime&&!/^image\//i.test(mime))continue;
+     if(mime&&!/^image\/(jpeg|png|webp|gif)$/i.test(mime))continue;
+     const fileName=title.replace(/^File:/i,"");
+     const directUrl="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(fileName)+"?width=1200";
+     const url=directUrl||info.thumburl||info.url;
+     if(!url)continue;
      const meta=info.extmetadata||{};
      const license=clean(meta.LicenseShortName?.value||"License details on source page");
      const photo={
-      url,thumb:url,title:page.title||feature.name,displayName:page.title||feature.name,
+      url,thumb:info.thumburl||url,fallbackUrl:info.url||info.thumburl||url,
+      title,displayName:title,
       sourceUrl:info.descriptionurl||info.url||"https://commons.wikimedia.org/",
       author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),
       license,licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
       credit:clean(meta.Credit?.value||"Wikimedia Commons contributor"),
-      description:clean(meta.ImageDescription?.value||page.title||feature.name),
+      description:clean(meta.ImageDescription?.value||title||feature.name),
       scope:"location-search"
      };
-     seen.add(url);collected.push(photo);
+     seen.add(title);collected.push(photo);
     }
     if(collected.length>=2)break;
    }catch(error){lastError=error}
@@ -223,6 +234,9 @@ function paintPhotoPair(pair,feature,photos){
   button.hidden=false;
   const image=document.createElement("img");
   image.loading="eager";image.decoding="async";image.src=photo.url;
+  if(photo.fallbackUrl&&photo.fallbackUrl!==photo.url){
+   image.addEventListener("error",()=>{if(image.src!==photo.fallbackUrl)image.src=photo.fallbackUrl},{once:true});
+  }
   image.alt="Wikimedia Commons photograph of "+(photo.displayName||feature.name);
   const ring=document.createElement("span");ring.className="photo-loading-ring";ring.setAttribute("aria-label","Loading photograph");
   const cue=document.createElement("span");cue.className="image-cue";cue.textContent="WIKIMEDIA COMMONS PHOTO ↗";
