@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" fill="none">
+<defs>
+ <radialGradient id="space" cx="72%" cy="53%" r="70%"><stop stop-color="#153D5F"/><stop offset=".47" stop-color="#071B30"/><stop offset="1" stop-color="#020912"/></radialGradient>
+ <radialGradient id="planet" cx="35%" cy="35%" r="75%"><stop stop-color="#75B8C5"/><stop offset=".28" stop-color="#2D6F83"/><stop offset=".7" stop-color="#0B2E48"/><stop offset="1" stop-color="#061727"/></radialGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E3FBFF"/><stop offset=".45" stop-color="#5FCDF0"/><stop offset="1" stop-color="#2C74AD" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+ <clipPath id="earthClip"><circle cx="1290" cy="560" r="470"/></clipPath>
+</defs>
+<rect width="1800" height="1100" fill="url(#space)"/>
+<g fill="#DDF8FF" opacity=".6"><circle cx="134" cy="130" r="1.4"/><circle cx="442" cy="232" r="1"/><circle cx="735" cy="87" r="1.2"/><circle cx="1060" cy="191" r="1.1"/><circle cx="1670" cy="205" r="1.6"/><circle cx="1515" cy="850" r="1"/><circle cx="990" cy="880" r="1.5"/><circle cx="250" cy="780" r="1"/><circle cx="620" cy="650" r="1.2"/><circle cx="1740" cy="540" r="1"/></g>
+<ellipse cx="1310" cy="590" rx="535" ry="510" fill="#39BDEB" opacity=".2" filter="url(#glow)"/>
+<circle cx="1290" cy="560" r="470" fill="url(#planet)"/>
+<g clip-path="url(#earthClip)" opacity=".8">
+ <path d="M830 344 920 288 1020 316 1074 380 1020 424 1000 493 914 514 859 452Z" fill="#568D78" opacity=".8"/>
+ <path d="m1100 210 118-44 124 62 63 98-66 52-31 108-110-5-83-78-68-85z" fill="#3E866E"/>
+ <path d="m1320 520 103-46 88 43 31 95-63 72-13 110-86 24-54-101-69-70z" fill="#477D68"/>
+ <path d="m1480 260 120-24 90 76-52 82-131-12-63-59z" fill="#4E8D76"/>
+ <path d="m920 646 96-38 63 54-35 103-120 24-53-65z" fill="#397E6D"/>
+ <g stroke="#9ED2BA" stroke-opacity=".18" stroke-width="2">
+  <path d="M780 390 1710 390M790 500 1770 500M820 620 1760 620M850 740 1720 740"/>
+  <path d="M1000 75 1000 1050M1150 75 1150 1050M1300 75 1300 1050M1450 75 1450 1050M1600 75 1600 1050"/>
+ </g>
+ <g fill="#9ED2BA" opacity=".23"><path d="M1010 300 1060 285 1085 320 1050 356 1000 341Z"/><path d="M1390 400 1450 380 1490 420 1460 460 1395 448Z"/><path d="M1220 750 1290 710 1340 760 1300 810 1235 800Z"/></g>
+ <path d="M840 260Q1260 100 1720 340" stroke="#D8F7FF" stroke-opacity=".18" stroke-width="4"/>
+</g>
+<circle cx="1290" cy="560" r="474" stroke="url(#rim)" stroke-width="7"/>
+<path d="M800 920Q1270 1090 1790 790" stroke="#69D8F1" stroke-opacity=".6" stroke-width="2"/>
+<path d="M890 982Q1280 1130 1660 965" stroke="#A4F0FF" stroke-opacity=".2"/>
+<g transform="translate(1190 65) rotate(12)">
+ <path d="M0 25 110 0 107 54 0 74Z" fill="#1D466A" stroke="#81CFE8" stroke-width="2"/>
+ <path d="m165 0 109 24-4 49-111-20z" fill="#1D466A" stroke="#81CFE8" stroke-width="2"/>
+ <path d="m107 28 58-10 10 54-68 4z" fill="#B7D5DC"/>
+ <path d="m119 18 25-38 29 46" stroke="#E3F9FF" stroke-width="4"/>
+ <path d="M136 76 126 110 147 104 163 76" fill="#A6E4F2"/>
+ <g stroke="#5DA6C9" stroke-width="1" opacity=".8"><path d="M0 38 108 30M0 52 108 44M26 18 27 68M54 12 55 61M80 5 81 57M165 38 271 60M192 31 190 74M220 38 218 80M247 45 245 86"/></g>
+</g>
+<g stroke="#71D7F0" stroke-opacity=".24"><path d="M0 910H670M0 938H520M0 966H380"/><path d="M55 0V1100M88 0V1100"/></g>
+<text x="110" y="850" fill="#9EC5D4" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">BHARAT GEOINTELLIGENCE</text>
+<text x="110" y="888" fill="#4D91AD" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">EARTH OBSERVATION / REGIONAL EXPLORATION</text>
+</svg>
