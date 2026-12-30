@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.133/Build/Cesium/Widgets/widgets.css">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261230-7">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261230-8">
   <script>window.CESIUM_BASE_URL = "https://cesium.com/downloads/cesiumjs/releases/1.133/Build/Cesium/";</script>
 </head>
 <body>
@@ -128,16 +128,16 @@
             <div id="cesiumContainer" class="cesium-container" aria-label="Interactive 3D Earth globe"></div>
             <div class="globe-loading" id="globeLoading"><div class="loader-ring"></div><strong>Preparing the Earth</strong><span>Loading map imagery and location data…</span></div>
             <div class="globe-error" id="globeError" hidden><strong>3D globe unavailable</strong><p>The Cesium library or map imagery could not be loaded. Check your connection and reload the page.</p><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Open OpenStreetMap ↗</a></div>
-            <div class="globe-controls"><button id="goIndia" aria-label="Return the globe to India">IN</button></div>
+            <div class="globe-controls"><button id="goIndia" aria-label="Return the globe to India">IN</button><button id="mapZoomIn" aria-label="Zoom in on the map">＋</button><button id="mapZoomOut" aria-label="Zoom out on the map">−</button></div>
             <div class="imagery-switcher" role="group" aria-label="Map imagery"><button data-imagery="satellite" class="active">Satellite</button><button data-imagery="standard">Standard</button><button data-imagery="topographic">Topo</button></div>
             <div class="map-attribution" id="mapAttribution">Imagery: Esri World Imagery</div><div class="map-legend" aria-label="Map boundary legend"><span><i class="national"></i> National boundary</span><span><i class="state"></i> State boundaries</span><span>● State labels</span></div>
             <aside class="place-panel" id="placePanel" aria-live="polite" aria-hidden="true"><button class="panel-close" id="closePanel" aria-label="Close location details">×</button><div class="panel-kicker" id="panelType">PROTECTED AREA</div><button class="panel-image" id="panelImageButton" type="button" aria-label="Open place image"><img id="panelImage" alt="Google Maps place photograph"><span id="panelImageLabel">VIEW IMAGE ↗</span></button><h3 id="panelName">Select a location</h3><p id="panelSummary">Choose a marker or a location from the directory.</p><div class="panel-facts" id="panelFacts"></div><div class="panel-accuracy">LOCATION POINT · APPROXIMATE COORDINATES</div><a class="panel-source" id="panelSource" href="https://forest.assam.gov.in/" target="_blank" rel="noopener">Open official reference ↗</a></aside>
             <div class="map-compass" aria-hidden="true"><span>N</span><b>↑</b></div>
           </div>
         </div>
-        <div class="map-footer"><span><i></i> Drag to rotate the Earth · zoom and pan are locked</span><span>Boundaries: Natural Earth country + GADM-derived 36 state/UT layer · illustrative, not legal</span></div>
+        <div class="map-footer"><span><i></i> Drag to rotate · scroll or pinch to zoom · right-drag to pan and tilt</span><span>Boundaries: Natural Earth country + GADM-derived 36 state/UT layer · illustrative, not legal</span></div>
       </div>
-      <p class="map-disclaimer">The globe uses public web map imagery. Satellite imagery is not live or real-time. The globe remains at a fixed viewing scale; drag to rotate it. Terrain is currently displayed on the reference ellipsoid; elevation terrain requires a dedicated terrain dataset and service.</p>
+      <p class="map-disclaimer">The explorer uses public web map imagery. Satellite imagery is not live or real-time. Drag to rotate, use the mouse wheel or touch pinch to zoom, and right-drag to pan or tilt. The homepage Earth is a separate fixed-scale globe: drag to rotate, but zoom is intentionally disabled there. Terrain is currently displayed on the reference ellipsoid; elevation terrain requires a dedicated terrain dataset and service.</p>
     </section>
     <section class="region-section" id="assam"><div class="section-heading section-heading-light"><div><div class="section-kicker section-kicker-green">02 / Assam explorer</div><h2>Where the Brahmaputra breathes.</h2></div><p>Explore Assam's national parks, wildlife sanctuaries and wetlands. Select a place to fly to its approximate map point.</p></div><div class="feature-grid" id="assamGrid"></div></section>
     <section class="northeast-section" id="northeast"><div class="section-heading section-heading-dark"><div><div class="section-kicker">03 / Northeast India</div><h2>Eight states. Many worlds.</h2></div><p>From Eastern Himalayan landscapes to the floodplains and forests of the Indo-Burma region, explore selected protected areas across the Northeast.</p></div><div class="state-grid" id="stateGrid"></div><div class="feature-grid feature-grid-northeast" id="northeastGrid"></div></section>
@@ -181,7 +181,7 @@
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>\n  <script src="https://cesium.com/downloads/cesiumjs/releases/1.133/Build/Cesium/Cesium.js"></script>
 
-  <script type="module" src="./assets/js/main.js?v=20261230-7" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
+  <script type="module" src="./assets/js/main.js?v=20261230-8" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
   <script>
     function googleTranslateElementInit() {
       if (!window.google || !google.translate) return;
