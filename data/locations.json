@@ -1,6 +1,6 @@
 {
   "datasetName": "Bharat Geointelligence regional location index",
-  "lastReviewed": "2026-12-30",
+  "compiledOn": "2026-12-30",
   "coordinateNote": "Coordinates are approximate map reference points for exploration only. They are not surveyed boundary data and must not be used for navigation, legal, administrative or conservation decisions.",
   "boundaryNote": "No official protected-area polygons are included in this starter dataset. The markers are point references, not park boundaries.",
   "features": [
