@@ -214,7 +214,13 @@
       "lon": 95.45,
       "district": "Dibrugarh and Tinsukia",
       "summary": "A lowland rainforest landscape in eastern Assam, part of the wider Dehing-Patkai forest region.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Dehing_Patkai.jpg/960px-Dehing_Patkai.jpg",
+      "imageCaption": "Evergreen rainforest landscape in the Dehing Patkai forest region.",
+      "imageAuthor": "Trideep Dutta Photography",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Dehing_Patkai.jpg"
     },
     {
       "id": "pobitora",
@@ -226,7 +232,13 @@
       "lon": 91.99,
       "district": "Morigaon",
       "summary": "A small Brahmaputra floodplain sanctuary containing grassland and wetland habitats.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Pobitora_Wildlife_Sanctuary_Assam.jpg/960px-Pobitora_Wildlife_Sanctuary_Assam.jpg",
+      "imageCaption": "Floodplain and wetland landscape at Pobitora Wildlife Sanctuary.",
+      "imageAuthor": "Prof. Vikramjit Kakati",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary_Assam.jpg"
     },
     {
       "id": "hoollongapar",
@@ -238,7 +250,13 @@
       "lon": 94.35,
       "district": "Jorhat",
       "summary": "An isolated evergreen forest sanctuary in Upper Assam, known for its primate habitat.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Western_hoolock_gibbon_-_Hollongapar_Gibbon_Sanctuary_2023-01-12_01.jpg/960px-Western_hoolock_gibbon_-_Hollongapar_Gibbon_Sanctuary_2023-01-12_01.jpg",
+      "imageCaption": "A western hoolock gibbon in the canopy at Hollongapar Gibbon Sanctuary.",
+      "imageAuthor": "Krunal Desai - Wildlife Photography",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Western_hoolock_gibbon_-_Hollongapar_Gibbon_Sanctuary_2023-01-12_01.jpg"
     },
     {
       "id": "chakrashila",
@@ -370,7 +388,13 @@
       "lon": 90.32,
       "district": "West Garo Hills",
       "summary": "A forested hill protected area associated with the Nokrek Biosphere Reserve.",
-      "officialUrl": "https://megforest.gov.in/"
+      "officialUrl": "https://megforest.gov.in/",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Nokrek_National_Park%2C_Tura%2C_Meghalaya.jpg/960px-Nokrek_National_Park%2C_Tura%2C_Meghalaya.jpg",
+      "imageCaption": "Nokrek National Park landscape near Tura, Meghalaya.",
+      "imageAuthor": "Moniruj",
+      "imageLicense": "CC0 1.0",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Nokrek_National_Park,_Tura,_Meghalaya.jpg"
     },
     {
       "id": "keibul-lamjao",
@@ -412,7 +436,13 @@
       "lon": 93.05,
       "district": "Lawngtlai",
       "summary": "A high-elevation protected landscape around the Blue Mountain.",
-      "officialUrl": "https://forest.mizoram.gov.in/"
+      "officialUrl": "https://forest.mizoram.gov.in/",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Phawngpui_national_park.jpg/960px-Phawngpui_national_park.jpg",
+      "imageCaption": "Landscape in Phawngpui National Park, Mizoram.",
+      "imageAuthor": "Garima Singh",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Phawngpui_national_park.jpg"
     },
     {
       "id": "ntangki",
