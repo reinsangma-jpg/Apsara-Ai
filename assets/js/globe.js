@@ -1,6 +1,9 @@
 let viewer=null;
 let markerEntities=new Map();
 let selectedId=null;
+let stateLabelsEnabled=true;
+let boundariesEnabled=true;
+let boundarySources=[];
 
 const imageryOptions={
   satellite:{
@@ -53,7 +56,7 @@ export async function createGlobe(containerId, features, onSelect){
         text:feature.name,font:"11px Inter, sans-serif",
         fillColor:C.Color.WHITE,outlineColor:C.Color.BLACK,outlineWidth:3,
         style:C.LabelStyle.FILL_AND_OUTLINE,
-        show:false,verticalOrigin:C.VerticalOrigin.BOTTOM,
+        show:feature.type==="State",verticalOrigin:C.VerticalOrigin.BOTTOM,
         pixelOffset:new C.Cartesian2(0,-13),
         disableDepthTestDistance:Number.POSITIVE_INFINITY
       }
@@ -69,10 +72,56 @@ export async function createGlobe(containerId, features, onSelect){
   },C.ScreenSpaceEventType.LEFT_CLICK);
   // Start with a straight-down view over central India. A shallow pitch at this altitude
   // points the camera towards the horizon, which leaves the Earth cropped at the bottom.
+  viewer.camera.changed.addEventListener(updateStateLabelVisibility);
+  await loadAdministrativeBoundaries();
   flyTo(22.5,79,4000000,-90);
   return viewer;
 }
 
+function updateStateLabelVisibility(){
+  if(!viewer)return;
+  const show=stateLabelsEnabled&&viewer.camera.positionCartographic.height<9000000;
+  markerEntities.forEach(entity=>{if(entity.featureData.type==="State")entity.label.show=show});
+}
+async function loadAdministrativeBoundaries(){
+  if(!viewer)return;
+  const C=window.Cesium;
+  const sources=[
+    {url:"https://raw.githubusercontent.com/geohacker/india/master/state/india_state.geojson",kind:"states"},
+    {url:"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",kind:"countries"}
+  ];
+  for(const source of sources){
+    try{
+      const ds=await C.GeoJsonDataSource.load(source.url,{
+        clampToGround:true,
+        stroke:C.Color.fromCssColorString(source.kind==="states"?"#68d8ef":"#f1c979"),
+        strokeWidth:source.kind==="states"?1.8:2.8,
+        fill:C.Color.TRANSPARENT
+      });
+      if(source.kind==="countries"){
+        ds.entities.values.forEach(entity=>{
+          const props=entity.properties;
+          const name=props?.ADMIN?.getValue?.()||props?.NAME?.getValue?.()||props?.name?.getValue?.()||"";
+          if(name!=="India")entity.show=false;
+          if(entity.polygon){entity.polygon.material=C.Color.TRANSPARENT;entity.polygon.outline=true;entity.polygon.outlineColor=C.Color.fromCssColorString("#f1c979");}
+        });
+      }else{
+        ds.entities.values.forEach(entity=>{
+          if(entity.polygon){entity.polygon.material=C.Color.TRANSPARENT;entity.polygon.outline=true;entity.polygon.outlineColor=C.Color.fromCssColorString("#68d8ef");}
+        });
+      }
+      await viewer.dataSources.add(ds);ds.show=boundariesEnabled;boundarySources.push(ds);
+    }catch(error){console.warn("Boundary overlay unavailable:",source.kind,error)}
+  }
+}
+export async function setBoundaries(enabled){
+  boundariesEnabled=Boolean(enabled);
+  boundarySources.forEach(source=>source.show=boundariesEnabled);
+  return boundariesEnabled;
+}
+export function setStateLabels(enabled){
+  stateLabelsEnabled=Boolean(enabled);updateStateLabelVisibility();
+}
 export async function setImagery(kind){
   if(!viewer) throw new Error("The globe is not ready yet.");
   const C=window.Cesium;
@@ -103,10 +152,10 @@ export function selectFeature(id,onSelect){
   const entity=markerEntities.get(id);
   if(!entity||!viewer) return;
   if(selectedId&&markerEntities.has(selectedId)){
-    markerEntities.get(selectedId).label.show=false;
+    markerEntities.get(selectedId).label.show=markerEntities.get(selectedId).featureData.type==="State"&&stateLabelsEnabled&&viewer.camera.positionCartographic.height<9000000;
   }
   selectedId=id;
-  entity.label.show=true;
+  entity.label.show=entity.featureData.type!=="State"||stateLabelsEnabled;
   viewer.selectedEntity=entity;
   onSelect(entity.featureData);
   const p=entity.featureData;
