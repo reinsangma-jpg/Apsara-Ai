@@ -61,7 +61,7 @@ To enable Google Maps photos:
 window.RAHA_GOOGLE_MAPS_API_KEY = "YOUR_RESTRICTED_BROWSER_KEY";
 ```
 
-The browser key is visible in the page source by design; referrer and API restrictions are essential. Do not use an unrestricted key. Without a configured key, each location card shows an **Open Google Maps Photos** link instead of an unrelated or unverified photo.
+The browser key is visible in the page source by design; referrer and API restrictions are essential. Do not use an unrestricted key. Without a configured key, the cards show a compact **Open this place in Google Maps** panel; they do not show fake, scraped or unrelated photographs. The API key is currently blank in this repository, so actual Google contributor photographs cannot appear until you supply and configure your restricted key.
 
 Official documentation:
 - [Place Photos](https://developers.google.com/maps/documentation/javascript/place-photos)
