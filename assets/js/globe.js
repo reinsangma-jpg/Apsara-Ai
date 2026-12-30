@@ -1,0 +1,127 @@
+let viewer=null;
+let markerEntities=new Map();
+let selectedId=null;
+
+const imageryOptions={
+  satellite:{
+    url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    credit:"Esri World Imagery",
+    label:"Imagery: Esri World Imagery"
+  },
+  standard:{
+    url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    credit:"© OpenStreetMap contributors",
+    label:"Map data: © OpenStreetMap contributors"
+  },
+  topographic:{
+    url:"https://tile.opentopomap.org/{z}/{x}/{y}.png",
+    credit:"© OpenTopoMap contributors",
+    label:"Map data: © OpenTopoMap contributors"
+  }
+};
+
+export async function createGlobe(containerId, features, onSelect){
+  if(!window.Cesium) throw new Error("CesiumJS did not load. Check the CDN connection.");
+  const C=window.Cesium;
+  viewer=new C.Viewer(containerId,{
+    animation:false,timeline:false,baseLayerPicker:false,geocoder:false,
+    homeButton:false,sceneModePicker:false,navigationHelpButton:false,
+    fullscreenButton:false,infoBox:false,selectionIndicator:false,
+    baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),
+    requestRenderMode:false,shadows:false,shouldAnimate:false
+  });
+  viewer.scene.globe.baseColor=C.Color.fromCssColorString("#071b2e");
+  viewer.scene.globe.enableLighting=true;
+  viewer.scene.backgroundColor=C.Color.fromCssColorString("#04101d");
+  viewer.scene.screenSpaceCameraController.minimumZoomDistance=250;
+  viewer.scene.screenSpaceCameraController.maximumZoomDistance=50000000;
+  await setImagery("satellite");
+  markerEntities.clear();
+  features.forEach(feature=>{
+    if(!Number.isFinite(feature.lat)||!Number.isFinite(feature.lon)) return;
+    const entity=viewer.entities.add({
+      id:feature.id,
+      name:feature.name,
+      position:C.Cartesian3.fromDegrees(feature.lon,feature.lat),
+      point:{
+        pixelSize:feature.type==="State"?7:10,
+        color:C.Color.fromCssColorString(feature.type==="State"?"#68c6e8":feature.state==="Assam"?"#78dfa7":"#f0ca75"),
+        outlineColor:C.Color.WHITE,outlineWidth:2,
+        heightReference:C.HeightReference.CLAMP_TO_GROUND
+      },
+      label:{
+        text:feature.name,font:"11px Inter, sans-serif",
+        fillColor:C.Color.WHITE,outlineColor:C.Color.BLACK,outlineWidth:3,
+        style:C.LabelStyle.FILL_AND_OUTLINE,
+        show:false,verticalOrigin:C.VerticalOrigin.BOTTOM,
+        pixelOffset:new C.Cartesian2(0,-13),
+        disableDepthTestDistance:Number.POSITIVE_INFINITY
+      }
+    });
+    entity.featureData=feature;
+    markerEntities.set(feature.id,entity);
+  });
+  viewer.selectedEntityChanged.addEventListener(entity=>{
+    if(entity&&entity.featureData) onSelect(entity.featureData);
+  });
+  viewer.screenSpaceEventHandler.setInputAction(event=>{
+    const picked=viewer.scene.pick(event.position);
+    if(picked&&picked.id&&picked.id.featureData){
+      selectFeature(picked.id.featureData.id,onSelect);
+    }
+  },C.ScreenSpaceEventType.LEFT_CLICK);
+  flyTo(22.5,79,23000000);
+  return viewer;
+}
+
+export async function setImagery(kind){
+  if(!viewer) throw new Error("The globe is not ready yet.");
+  const C=window.Cesium;
+  const option=imageryOptions[kind];
+  if(!option) throw new Error("That imagery layer is not supported.");
+  viewer.imageryLayers.removeAll(true);
+  const provider=new C.UrlTemplateImageryProvider({
+    url:option.url,credit:option.credit,
+    maximumLevel:kind==="topographic"?17:19
+  });
+  const layer=viewer.imageryLayers.addImageryProvider(provider);
+  layer.alpha=1;
+  viewer.scene.requestRender();
+  return option.label;
+}
+
+export function flyTo(lat,lon,height=500000){
+  if(!viewer) return;
+  const C=window.Cesium;
+  viewer.camera.flyTo({
+    destination:C.Cartesian3.fromDegrees(lon,lat,height),
+    orientation:{heading:0,pitch:C.Math.toRadians(-52),roll:0},
+    duration:1.8
+  });
+}
+
+export function selectFeature(id,onSelect){
+  const entity=markerEntities.get(id);
+  if(!entity||!viewer) return;
+  if(selectedId&&markerEntities.has(selectedId)){
+    markerEntities.get(selectedId).label.show=false;
+  }
+  selectedId=id;
+  entity.label.show=true;
+  viewer.selectedEntity=entity;
+  onSelect(entity.featureData);
+  const p=entity.featureData;
+  const altitude=p.type==="State"?1100000:Math.max(85000,p.state==="Assam"?125000:180000);
+  flyTo(p.lat,p.lon,altitude);
+}
+
+export function resetGlobe(){
+  if(!viewer) return;
+  selectedId=null;
+  viewer.selectedEntity=undefined;
+  viewer.camera.flyHome(1.8);
+}
+export function zoomIn(){if(viewer)viewer.camera.zoomIn(180000)}
+export function zoomOut(){if(viewer)viewer.camera.zoomOut(180000)}
+export function flyToIndia(){flyTo(22.5,79,4300000)}
+export function getViewer(){return viewer}
