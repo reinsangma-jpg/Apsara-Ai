@@ -186,6 +186,7 @@ function paintPhotoPair(pair,feature,photos){
  const status=pair.querySelector(".photo-pair-status");
  status.textContent=photos.length>=2?photos.length+" photos":photos.length===1?"1 photo · searching for another":"No verified photo found yet";
  pair.classList.toggle("has-photos",photos.length>0);
+ pair.classList.toggle("single-photo",photos.length===1);
 }
 function observePhotoPair(pair,feature){
  const loadPhotos=()=>ensureFeaturePhotos(feature).then(photos=>paintPhotoPair(pair,feature,photos)).catch(()=>{pair.querySelector(".photo-pair-status").textContent="Photos unavailable right now"});
@@ -386,6 +387,11 @@ function setupTranslator(){
  if(select&&["en","hi","as"].includes(saved))select.value=saved;
  select?.addEventListener("change",()=>{
   const language=select.value;
+  if(language==="en"){
+   document.cookie="googtrans=;path=/;max-age=0;SameSite=Lax";
+   document.cookie="googtrans=;path=/;domain="+location.hostname+";max-age=0;SameSite=Lax";
+   location.reload();return;
+  }
   document.cookie="googtrans=/en/"+language+";path=/;max-age=31536000;SameSite=Lax";
   document.cookie="googtrans=/en/"+language+";path=/;domain="+location.hostname+";max-age=31536000;SameSite=Lax";
   const combo=document.querySelector(".goog-te-combo");
