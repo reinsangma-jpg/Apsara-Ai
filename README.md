@@ -86,3 +86,13 @@ Orang, Raimona and Deepor Beel have two saved Commons photographs each. Other pa
 ## Boundaries and labels
 
 State outlines are drawn as ground-clamped Cesium polylines above the imagery layer; India's national outline is drawn separately. State names are displayed as high-contrast Cesium labels at India-scale zoom. The 2019 state reference data is not a current legal boundary source.
+
+
+### Verified Assam photo additions
+
+Additional two-photo sets are now saved for:
+- Garampani Wildlife Sanctuary — hanging bridge and hot-water spring (Babulbaishya, CC BY-SA 3.0).
+- Chakrashila Wildlife Sanctuary — nature camp and golden langur (Greentech17 and Bikswiki123, CC BY-SA 4.0).
+- Bornadi Wildlife Sanctuary — emerald dove and great hornbill (Lakhinandan herper, CC BY-SA 4.0).
+
+Panidihing searches Commons with sanctuary and Sivasagar wetland terms. If Commons returns only regional wetlands imagery, the gallery labels it as context rather than claiming it is a site photograph.
