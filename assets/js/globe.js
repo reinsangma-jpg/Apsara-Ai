@@ -69,6 +69,60 @@ export async function createHeroGlobe(containerId){
   }
 }
 
+export function waitForEarthReady(heroViewer,onProgress=()=>{},timeoutMs=28000){
+  if(!heroViewer||heroViewer.isDestroyed?.())return Promise.resolve(false);
+  const scene=heroViewer.scene;
+  const globe=scene.globe;
+  let maxPending=1;
+  let stableFrames=0;
+  let completed=false;
+  let timeoutId=null;
+  let removeProgress=null;
+  let removeFrame=null;
+  let lastProgress=26;
+  const publish=(value,message)=>{
+    const bounded=Math.max(lastProgress,Math.min(98,Math.round(value)));
+    lastProgress=bounded;
+    onProgress(bounded,message);
+  };
+  publish(30,"Waiting for the first satellite imagery tiles…");
+  return new Promise(resolve=>{
+    const finish=ready=>{
+      if(completed)return;
+      completed=true;
+      if(timeoutId)clearTimeout(timeoutId);
+      if(removeProgress)removeProgress();
+      if(removeFrame)removeFrame();
+      if(ready)publish(98,"Satellite imagery rendered. Opening the wall magazine…");
+      resolve(ready);
+    };
+    if(globe.tileLoadProgressEvent?.addEventListener){
+      removeProgress=globe.tileLoadProgressEvent.addEventListener(remaining=>{
+        maxPending=Math.max(maxPending,remaining);
+        if(remaining>0){
+          const fraction=1-(remaining/maxPending);
+          publish(30+fraction*62,"Loading satellite imagery… "+remaining+" map tiles remaining");
+        }else{
+          publish(94,"Finishing the Earth display…");
+        }
+      });
+    }
+    let firstRender=false;
+    const afterRender=()=>{
+      firstRender=true;
+      if(globe.tilesLoaded&&heroViewer.imageryLayers.length>0)stableFrames++;
+      else stableFrames=0;
+      if(stableFrames>=3)finish(true);
+    };
+    removeFrame=scene.postRender.addEventListener(afterRender);
+    timeoutId=setTimeout(()=>{
+      finish(false);
+    },timeoutMs);
+    // A few frames may be required before Cesium starts requesting visible tiles.
+    scene.requestRender();
+  });
+}
+
 export async function createGlobe(containerId, features, onSelect){
   if(!window.Cesium) throw new Error("CesiumJS did not load. Check the CDN connection.");
   const C=window.Cesium;
@@ -128,9 +182,9 @@ export async function createGlobe(containerId, features, onSelect){
   },C.ScreenSpaceEventType.LEFT_CLICK);
   // Keep a consistent India-scale view; boundary lines are added before the loader closes.
   viewer.camera.changed.addEventListener(updateStateLabelVisibility);
-  await loadAdministrativeBoundaries();
   flyTo(22.5,79);
   updateStateLabelVisibility();
+  loadAdministrativeBoundaries().catch(error=>console.warn("Boundary loading did not complete:",error));
   return viewer;
 }
 
