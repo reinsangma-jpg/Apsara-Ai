@@ -43,7 +43,11 @@ export async function createHeroGlobe(containerId){
       skyBox:false,
       skyAtmosphere:false
     });
-    heroViewer.scene.renderError?.addEventListener((scene,error)=>{\n      console.error("Hero Earth render error; keeping the page usable:",error);\n      scene.requestRender?.();\n    });\n    heroViewer.scene.globe.baseColor=C.Color.fromCssColorString("#08233a");
+    heroViewer.scene.renderError?.addEventListener((scene,error)=>{
+      console.error("Hero Earth render error; keeping the page usable:",error);
+      scene.requestRender?.();
+    });
+    heroViewer.scene.globe.baseColor=C.Color.fromCssColorString("#08233a");
     heroViewer.scene.globe.enableLighting=false;
     heroViewer.scene.backgroundColor=C.Color.TRANSPARENT;
     const controller=heroViewer.scene.screenSpaceCameraController;
@@ -143,7 +147,11 @@ export async function createGlobe(containerId, features, onSelect){
     requestRenderMode:false,shadows:false,shouldAnimate:false,
     skyAtmosphere:false,showRenderLoopErrors:false
   });
-  viewer.scene.renderError?.addEventListener((scene,error)=>{\n    console.error("Geography globe render error; keeping the magazine usable:",error);\n    scene.requestRender?.();\n  });\n  viewer.scene.globe.baseColor=C.Color.fromCssColorString("#071b2e");
+  viewer.scene.renderError?.addEventListener((scene,error)=>{
+    console.error("Geography globe render error; keeping the magazine usable:",error);
+    scene.requestRender?.();
+  });
+  viewer.scene.globe.baseColor=C.Color.fromCssColorString("#071b2e");
   viewer.scene.globe.enableLighting=false;
   viewer.scene.skyAtmosphere=false;
   viewer.scene.backgroundColor=C.Color.fromCssColorString("#04101d");
