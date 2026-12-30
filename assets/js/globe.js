@@ -137,12 +137,14 @@ export async function createGlobe(containerId, features, onSelect){
     skyAtmosphere:false,showRenderLoopErrors:false
   });
   viewer.scene.renderError?.addEventListener((scene,error)=>{
-    console.error("Geography globe render error; keeping the magazine usable:",error);
-    scene.requestRender?.();
+    console.error("Geography globe render error:",error);
+    const status=document.getElementById("mapStatus");
+    if(status)status.textContent="MAP RENDER ERROR · "+(error?.message||"check browser graphics support").slice(0,100);
   });
   viewer.scene.globe.baseColor=C.Color.fromCssColorString("#071b2e");
   viewer.scene.globe.enableLighting=false;
-  viewer.scene.skyAtmosphere=false;
+  viewer.scene.globe.show=true;
+  // The Viewer already disabled skyAtmosphere in its constructor. Do not assign false here: Cesium expects a SkyAtmosphere instance or undefined.
   viewer.scene.backgroundColor=C.Color.fromCssColorString("#04101d");
   const cameraControls=viewer.scene.screenSpaceCameraController;
   cameraControls.enableRotate=true;
@@ -286,14 +288,53 @@ export async function setImagery(kind){
   const option=imageryOptions[kind];
   if(!option) throw new Error("That imagery layer is not supported.");
   viewer.imageryLayers.removeAll(true);
-  const provider=new C.UrlTemplateImageryProvider({
-    url:option.url,credit:option.credit,
-    maximumLevel:kind==="topographic"?17:19
-  });
+  let provider;
+  let activeLabel=option.label;
+  try{
+    if(kind==="satellite"&&C.ArcGisMapServerImageryProvider?.fromUrl){
+      provider=await C.ArcGisMapServerImageryProvider.fromUrl(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        {enablePickFeatures:false}
+      );
+    }else{
+      provider=new C.UrlTemplateImageryProvider({
+        url:option.url,credit:option.credit,
+        maximumLevel:kind==="topographic"?17:19
+      });
+    }
+  }catch(error){
+    console.warn("Primary "+kind+" imagery provider failed; falling back to OpenStreetMap.",error);
+    provider=new C.UrlTemplateImageryProvider({
+      url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      credit:"© OpenStreetMap contributors",
+      maximumLevel:19
+    });
+    activeLabel="Imagery fallback: © OpenStreetMap contributors";
+  }
   const layer=viewer.imageryLayers.addImageryProvider(provider);
-  layer.alpha=1;
+  layer.alpha=1;layer.show=true;
+  let failedTiles=0;
+  provider.errorEvent?.addEventListener(()=>{
+    failedTiles++;
+    if(kind==="satellite"&&failedTiles>=6&&!layer._fallbackApplied){
+      layer._fallbackApplied=true;
+      console.warn("Satellite tile service is failing repeatedly; switching to OpenStreetMap.");
+      viewer.imageryLayers.remove(layer,false);
+      const fallback=new C.UrlTemplateImageryProvider({
+        url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        credit:"© OpenStreetMap contributors",
+        maximumLevel:19
+      });
+      viewer.imageryLayers.addImageryProvider(fallback);
+      activeLabel="Imagery fallback: © OpenStreetMap contributors";
+      const status=document.getElementById("mapStatus");
+      if(status)status.textContent="SATELLITE TILES UNAVAILABLE · USING OPENSTREETMAP";
+      viewer.scene.requestRender();
+    }
+  });
+  viewer.scene.globe.show=true;
   viewer.scene.requestRender();
-  return option.label;
+  return activeLabel;
 }
 
 const LOCKED_GLOBE_HEIGHT=4000000;
