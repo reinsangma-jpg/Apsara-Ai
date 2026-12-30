@@ -61,9 +61,6 @@ export async function createGlobe(containerId, features, onSelect){
     entity.featureData=feature;
     markerEntities.set(feature.id,entity);
   });
-  viewer.selectedEntityChanged.addEventListener(entity=>{
-    if(entity&&entity.featureData) onSelect(entity.featureData);
-  });
   viewer.screenSpaceEventHandler.setInputAction(event=>{
     const picked=viewer.scene.pick(event.position);
     if(picked&&picked.id&&picked.id.featureData){
