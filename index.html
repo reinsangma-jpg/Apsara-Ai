@@ -27,8 +27,32 @@
       <strong>RAHA COLLEGE</strong>
       <span>GEOGRAPHY DEPARTMENT · WALL MAGAZINE</span>
       <small id="loaderStage">Preparing the geography explorer…</small>
+      <div class="loader-recovery-actions">
+        <button type="button" id="loaderRetry" hidden>Retry Earth loading</button>
+        <button type="button" id="loaderContinue" hidden>Enter in low-bandwidth mode</button>
+      </div>
     </div>
   </div>
+  <script>
+    (function(){
+      var ring,percent,stage;
+      function elements(){ring=document.getElementById("loaderProgressRing");percent=document.getElementById("loaderPercent");stage=document.getElementById("loaderStage");}
+      function setProgress(value,message){
+        elements();var n=Math.max(1,Math.min(100,Math.round(value)));
+        if(ring)ring.style.strokeDashoffset=String(307.876*(1-n/100));
+        if(percent)percent.textContent=n+"%";
+        if(message&&stage)stage.textContent=message;
+      }
+      window.RahaBoot={setProgress:setProgress};
+      document.addEventListener("DOMContentLoaded",function(){setProgress(2,"Starting the interactive Earth…");});
+      window.addEventListener("error",function(event){
+        if(!event.message)return;
+        setProgress(100,"A startup script failed: "+event.message+". Reload the page or use the low-bandwidth entry option.");
+        var retry=document.getElementById("loaderRetry"),enter=document.getElementById("loaderContinue");
+        if(retry)retry.hidden=false;if(enter){enter.hidden=false;enter.onclick=function(){document.getElementById("siteLoader")?.classList.add("loaded");};}
+      });
+    })();
+  </script>
   <header class="site-header" id="top">
     <a class="brand" href="#home" aria-label="Raha College Geography Department home">
       <span class="brand-mark" aria-hidden="true"><span></span><i></i></span>
@@ -149,7 +173,7 @@
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script>
   <script src="./assets/js/config.js"></script>
-  <script type="module" src="./assets/js/main.js"></script>
+  <script type="module" src="./assets/js/main.js" onerror="window.RahaBoot&&window.RahaBoot.setProgress(100,'The main application failed to load. Check the connection and reload.')"></script>
   <script>
     function googleTranslateElementInit() {
       if (!window.google || !google.translate) return;
