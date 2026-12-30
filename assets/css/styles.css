@@ -254,3 +254,19 @@ body{top:0!important}
  .feature-photo-pair.no-google-key{gap:9px;padding:12px}
  .loader-card{width:min(330px,calc(100% - 28px))}
 }
+
+/* Interactive hero Earth: fixed camera distance, drag-to-rotate only. */
+.hero{background-image:none;background-color:#04101d}
+.hero-globe-wrap{position:absolute;z-index:1;right:2.5%;top:50%;width:min(49vw,690px);height:min(49vw,690px);min-width:430px;min-height:430px;transform:translateY(-49%);border-radius:50%;overflow:hidden;pointer-events:auto;filter:drop-shadow(0 24px 65px #0009)}
+.hero-globe-wrap:before{content:"";position:absolute;z-index:2;inset:0;border:1px solid #7be5f577;border-radius:50%;box-shadow:inset 0 0 45px #61d9f52b,0 0 50px #4bbbd333;pointer-events:none}
+.hero-globe{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;overflow:hidden;cursor:grab;touch-action:pan-y}
+.hero-globe:active{cursor:grabbing}
+.hero-globe .cesium-viewer,.hero-globe .cesium-widget,.hero-globe canvas{width:100%;height:100%}
+.hero-globe .cesium-viewer-bottom,.hero-globe .cesium-viewer-toolbar,.hero-globe .cesium-widget-credits{display:none!important}
+.hero-globe-caption{position:absolute;z-index:3;right:12%;bottom:11%;padding:7px 10px;border:1px solid #8ce7f45c;border-radius:999px;background:#03101dbd;color:#c9f5fa;font-size:8px;letter-spacing:1.4px;pointer-events:none}
+.hero-content{z-index:3;max-width:1120px;margin-left:max(24px,calc((100% - 1180px)/2));margin-right:auto}
+.hero:after{z-index:2;background:linear-gradient(90deg,#020a14f5 0%,#061321e8 35%,#061321a8 57%,#06132120 100%),linear-gradient(0deg,#04101d 0%,transparent 24%,transparent 82%,#04101d88)}
+.hero-grid{z-index:2;pointer-events:none}
+@media(max-width:1000px){.hero-globe-wrap{right:-5%;width:55vw;height:55vw;min-width:380px;min-height:380px;opacity:.83}.hero-content{max-width:790px}.hero h1{max-width:800px}}
+@media(max-width:760px){.hero-globe-wrap{right:-18%;top:37%;width:88vw;height:88vw;min-width:300px;min-height:300px;opacity:.48}.hero-globe-caption{display:none}.hero-content{z-index:3;margin:88px auto 30px}.hero:after{background:linear-gradient(90deg,#020a14eF,#061321b5 72%,#06132160),linear-gradient(0deg,#04101d 0%,transparent 30%,#04101d40 100%)}}
+@media(max-width:480px){.hero-globe-wrap{right:-27%;top:35%;width:100vw;height:100vw;min-width:280px;min-height:280px;opacity:.4}.hero h1{max-width:100%}}
