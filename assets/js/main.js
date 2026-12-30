@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -14,6 +14,9 @@ let currentGalleryImages=[];
 let googlePlacesPromise=null;
 let loaderProgress=0;
 let photoObserver=null;
+let photosAllowed=false;
+let enteredSite=false;
+let startupPromise=null;
 
 const slides=[
  ["GEOGRAPHICAL INTELLIGENCE · 01","Explore India's diverse mountain ecosystems.","From Himalayan ranges to the highlands of Northeast India."],
@@ -194,19 +197,29 @@ async function ensureFeaturePhotos(feature){
  })().finally(()=>{delete feature._googlePhotosPromise});
  return feature._googlePhotosPromise;
 }
+function beginPhotoSlotLoading(button){
+ button.hidden=false;button.replaceChildren();button.classList.remove("image-ready","image-failed");
+ const ring=document.createElement("span");ring.className="photo-loading-ring";ring.setAttribute("aria-label","Loading photograph");
+ button.append(ring);
+}
 function paintPhotoPair(pair,feature,photos){
  const buttons=[...pair.querySelectorAll(".feature-photo-choice")];
  buttons.forEach((button,index)=>{
   const photo=photos[index];
-  button.replaceChildren();
+  button.replaceChildren();button.classList.remove("image-ready","image-failed");
   if(!photo){button.hidden=true;return}
   button.hidden=false;
   const image=document.createElement("img");
-  image.loading="lazy";image.decoding="async";image.src=photo.url;
+  image.loading="eager";image.decoding="async";image.src=photo.url;
   image.alt="Google Maps photo of "+(photo.displayName||feature.name);
-  image.addEventListener("error",()=>{button.classList.add("photo-unavailable");image.remove()},{once:true});
+  const ring=document.createElement("span");ring.className="photo-loading-ring";ring.setAttribute("aria-label","Loading photograph");
   const cue=document.createElement("span");cue.className="image-cue";cue.textContent="GOOGLE MAPS PHOTO ↗";
-  button.append(image,cue);
+  button.append(image,ring,cue);
+  const loaded=()=>{button.classList.add("image-ready");ring.remove()};
+  const failed=()=>{button.classList.add("image-failed");ring.remove();image.remove();const badge=document.createElement("span");badge.className="photo-image-error";badge.textContent="PHOTO UNAVAILABLE";button.append(badge)};
+  image.addEventListener("load",loaded,{once:true});
+  image.addEventListener("error",failed,{once:true});
+  if(image.complete&&image.naturalWidth>0)loaded();
   button.setAttribute("aria-label","Open Google Maps photo "+(index+1)+" for "+feature.name);
   button.onclick=()=>openImageViewer(feature,index);
  });
@@ -214,30 +227,51 @@ function paintPhotoPair(pair,feature,photos){
  const keyReady=Boolean(String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim());
  status.textContent=photos.length
   ? photos.length+" Google Maps photo"+(photos.length===1?"":"s")
-  : keyReady?"No Google Maps photos found for this place":"Google Maps API key required to show photos";
+  : keyReady?"No Google Maps photos found for this place":"Google Maps photo access needs an API key";
  pair.classList.toggle("has-photos",photos.length>0);
  pair.classList.toggle("single-photo",photos.length===1);
- pair.classList.toggle("no-google-key",!keyReady);
+ pair.classList.toggle("no-google-key",!keyReady&&!photos.length);
+ pair.classList.remove("is-loading");
  pair.querySelector(".google-maps-photos-link").href=googleMapsSearchUrl(feature);
 }
 function observePhotoPair(pair,feature){
- const loadPhotos=()=>ensureFeaturePhotos(feature)
-  .then(photos=>paintPhotoPair(pair,feature,photos))
-  .catch(error=>{
-   pair.querySelector(".photo-pair-status").textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()
-    ?"Google Maps photos unavailable · open Maps"
-    :"Add a restricted Google Maps API key to assets/js/config.js";
-   pair.classList.add("no-google-key");
-   console.info("Google Maps photos not loaded for "+feature.name+":",error.message);
-  });
- if(!photoObserver){loadPhotos();return}
- pair._loadPhotos=loadPhotos;pair._feature=feature;photoObserver.observe(pair);
+ const loadPhotos=()=>{
+  if(!photosAllowed||pair.dataset.photoRequest==="running")return;
+  pair.dataset.photoRequest="running";
+  pair.classList.add("is-loading");
+  const buttons=[...pair.querySelectorAll(".feature-photo-choice")];
+  buttons.forEach(beginPhotoSlotLoading);
+  ensureFeaturePhotos(feature)
+   .then(photos=>paintPhotoPair(pair,feature,photos))
+   .catch(error=>{
+    pair.dataset.photoRequest="failed";
+    pair.classList.remove("is-loading");
+    buttons.forEach(button=>{button.replaceChildren();button.hidden=true});
+    pair.querySelector(".photo-pair-status").textContent=String(window.RAHA_GOOGLE_MAPS_API_KEY||"").trim()
+     ?"Google Maps photos unavailable · open Maps"
+     :"Google Maps key required · open Maps";
+    pair.classList.add("no-google-key");
+    console.info("Google Maps photos not loaded for "+feature.name+":",error.message);
+   });
+ };
+ pair._loadPhotos=loadPhotos;pair._feature=feature;
+ if(photoObserver)photoObserver.observe(pair);
+}
+function enableBackgroundPhotoLoading(){
+ photosAllowed=true;
+ document.querySelectorAll(".feature-photo-pair").forEach(pair=>{
+  const rect=pair.getBoundingClientRect();
+  if(rect.top<window.innerHeight+300&&rect.bottom>-300){
+   if(photoObserver)photoObserver.unobserve(pair);
+   pair._loadPhotos?.();
+  }else if(photoObserver)photoObserver.observe(pair);
+ });
 }
 function setupPhotoObserver(){
  if(!("IntersectionObserver" in window))return;
  photoObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
-   if(!entry.isIntersecting)return;
+   if(!entry.isIntersecting||!photosAllowed)return;
    photoObserver.unobserve(entry.target);
    entry.target._loadPhotos?.();
   });
@@ -455,11 +489,28 @@ function setLoaderProgress(value,message){
  if(ring)ring.style.strokeDashoffset=String(307.876*(1-loaderProgress/100));
  if(label)label.textContent=loaderProgress+"%";
  if(message&&$("loaderStage"))$("loaderStage").textContent=message;
+ window.RahaBoot?.setProgress?.(loaderProgress,message);
 }
-function hideSiteLoader(message="Your geography explorer is ready."){
+function showLoaderRecovery(message){
+ const loader=$("siteLoader");
+ if(!loader)return;
+ $("loaderStage").textContent=message;
+ $("loaderRetry").hidden=false;
+ $("loaderContinue").hidden=false;
+ $("loaderRetry").onclick=()=>location.reload();
+ $("loaderContinue").onclick=()=>{
+  if(enteredSite)return;
+  enteredSite=true;
+  hideSiteLoader("Entered in low-bandwidth mode. The Earth may continue loading in the background.");
+  enableBackgroundPhotoLoading();
+  startExplorerMap();
+ };
+}
+function hideSiteLoader(message="The Earth is ready. Welcome to the wall magazine."){
  setLoaderProgress(100,message);
  const loader=$("siteLoader");
- if(loader){loader.classList.add("loaded");setTimeout(()=>loader.remove(),900)}
+ if(loader){loader.classList.add("loaded");setTimeout(()=>loader.remove(),850)}
+ enteredSite=true;
 }
 function setupNavigation(){
  const menu=$("mobileNav"),button=$("menuButton");
@@ -544,27 +595,63 @@ async function toggleFullscreen(){
  try{if(!document.fullscreenElement)await element.requestFullscreen();else await document.exitFullscreen()}
  catch(error){setStatus("FULLSCREEN NOT SUPPORTED ON THIS DEVICE")}
 }
-async function load(){
+async function startExplorerMap(){
  try{
-  setLoaderProgress(12,"Opening the wall magazine…");
-  const response=await fetch("./data/locations.json",{cache:"no-cache"});
-  if(!response.ok)throw new Error("Location data could not be loaded ("+response.status+").");
-  const payload=await response.json();
-  if(!Array.isArray(payload.features)||!payload.features.length)throw new Error("The location directory is empty.");
-  features=payload.features;
-  setLoaderProgress(32,"Loading the geography directory…");
-  renderStates();renderCards();filterStateOptions();renderLocationList();updateRegionButtonState();
-  setLoaderProgress(52,"Preparing the interactive Earth…");
-  await createHeroGlobe("heroGlobe");
+  setStatus("LOADING THE GEOGRAPHY EXPLORER…");
   await createGlobe("cesiumContainer",features,updatePanel);
   setVisibleFeatures(regionFeatures().map(x=>x.id));
-  setLoaderProgress(88,"Drawing state and national outlines…");
-  $("globeLoading").classList.add("hidden");setStatus("GLOBE READY · FIXED SCALE · ROTATION ENABLED");
-  hideSiteLoader("The wall magazine is ready.");
+  $("globeLoading").classList.add("hidden");
+  setStatus("GLOBE READY · FIXED SCALE · ROTATION ENABLED");
  }catch(error){
-  console.error(error);$("globeLoading").classList.add("hidden");$("globeError").hidden=false;setStatus("GLOBE UNAVAILABLE");hideSiteLoader("Some map services did not load.");
-  $("globeError").querySelector("p").textContent=error.message+" Please refresh after checking your connection.";
+  console.error("Explorer map failed:",error);
+  $("globeLoading").classList.add("hidden");
+  $("globeError").hidden=false;
+  $("globeError").querySelector("p").textContent=error.message+" The rest of the wall magazine remains available.";
+  setStatus("MAP UNAVAILABLE · CONTENT IS STILL AVAILABLE");
  }
 }
-setLoaderProgress(4,"Loading Raha College Geography…");
-setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();startCarousel();load();
+async function load(){
+ if(startupPromise)return startupPromise;
+ startupPromise=(async()=>{
+  try{
+   setLoaderProgress(6,"Opening the Raha College wall magazine…");
+   const response=await fetch("./data/locations.json",{cache:"no-cache"});
+   if(!response.ok)throw new Error("Location data could not be loaded ("+response.status+").");
+   const payload=await response.json();
+   if(!Array.isArray(payload.features)||!payload.features.length)throw new Error("The location directory is empty.");
+   features=payload.features;
+   setLoaderProgress(18,"Preparing the geographical directory…");
+   renderStates();renderCards();filterStateOptions();renderLocationList();updateRegionButtonState();
+   setLoaderProgress(26,"Building the interactive Earth…");
+   const hero=await createHeroGlobe("heroGlobe");
+   if(!hero)throw new Error("The 3D Earth could not be started. Check the satellite imagery connection.");
+   const earthReady=await waitForEarthReady(hero,(progress,message)=>setLoaderProgress(progress,message),28000);
+   if(!earthReady){
+    setLoaderProgress(94,"Satellite imagery is taking longer than expected.");
+    showLoaderRecovery("The Earth imagery is still loading. Check your connection, retry, or enter in low-bandwidth mode.");
+    return;
+   }
+   setLoaderProgress(98,"Earth imagery loaded. Opening the wall magazine…");
+   hideSiteLoader("The Earth is ready. Welcome to the wall magazine.");
+   enableBackgroundPhotoLoading();
+   // The detailed explorer starts after entry so its boundaries and tiles do not delay the homepage.
+   startExplorerMap();
+  }catch(error){
+   console.error("Website startup failed:",error);
+   showLoaderRecovery(error.message+" Check your internet connection and retry, or enter in low-bandwidth mode.");
+  }
+ })();
+ return startupPromise;
+}
+setLoaderProgress(3,"Starting the Raha College Geography Department wall magazine…");
+try{
+ setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();startCarousel();
+ load();
+}catch(error){
+ console.error("Website boot failed:",error);
+ showLoaderRecovery("The website encountered a startup error: "+error.message);
+}
+window.addEventListener("unhandledrejection",event=>{
+ console.error("Unhandled startup error:",event.reason);
+ if(!enteredSite)showLoaderRecovery("Startup error: "+(event.reason?.message||"The Earth could not finish loading."));
+});
