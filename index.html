@@ -35,15 +35,22 @@
   </div>
   <script>
     (function(){
-      var ring,percent,stage;
+      var ring,percent,stage,current=0;
       function elements(){ring=document.getElementById("loaderProgressRing");percent=document.getElementById("loaderPercent");stage=document.getElementById("loaderStage");}
       function setProgress(value,message){
-        elements();var n=Math.max(1,Math.min(100,Math.round(value)));
+        elements();current=Math.max(current,Math.max(1,Math.min(100,Math.round(value))));var n=current;
         if(ring)ring.style.strokeDashoffset=String(307.876*(1-n/100));
         if(percent)percent.textContent=n+"%";
         if(message&&stage)stage.textContent=message;
       }
-      window.RahaBoot={setProgress:setProgress};
+      function recover(message){
+        setProgress(100,message);
+        elements();
+        var retry=document.getElementById("loaderRetry"),enter=document.getElementById("loaderContinue");
+        if(retry)retry.hidden=false;
+        if(enter){enter.hidden=false;enter.onclick=function(){document.getElementById("siteLoader")?.classList.add("loaded");};}
+      }
+      window.RahaBoot={setProgress:setProgress,recover:recover};
       document.addEventListener("DOMContentLoaded",function(){setProgress(2,"Starting the interactive Earth…");});
       window.addEventListener("error",function(event){
         if(!event.message)return;
@@ -173,7 +180,7 @@
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script>
   <script src="./assets/js/config.js"></script>
-  <script type="module" src="./assets/js/main.js" onerror="window.RahaBoot&&window.RahaBoot.setProgress(100,'The main application failed to load. Check the connection and reload.')"></script>
+  <script type="module" src="./assets/js/main.js" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
   <script>
     function googleTranslateElementInit() {
       if (!window.google || !google.translate) return;
