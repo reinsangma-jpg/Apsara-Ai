@@ -154,40 +154,45 @@ async function ensureFeaturePhotos(feature){
  if(saved.length>=2){feature._photos=saved;return saved}
  if(feature._photosPromise)return feature._photosPromise;
  feature._photosPromise=(async()=>{
-  const terms=feature.type==="State"&&feature.culture?.photoSearchTerms?.length?feature.culture.photoSearchTerms:[feature.name+" "+feature.state+" India",feature.name+" India"];
-  let pages=[];
+  const terms=feature.type==="State"&&feature.culture?.photoSearchTerms?.length
+   ?feature.culture.photoSearchTerms
+   :[feature.name+" "+feature.state+" India",feature.name+" India"];
+  const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").trim();
+  const collected=[...saved];
+  const seen=new Set(collected.map(photo=>photo.url));
   for(const term of terms){
    const params=new URLSearchParams({
-    action:"query",generator:"search",gsrsearch:term,gsrnamespace:"6",gsrlimit:"18",
+    action:"query",generator:"search",gsrsearch:term,gsrnamespace:"6",gsrlimit:"30",
     prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1200",format:"json",origin:"*"
    });
-   const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString(),{headers:{"Accept":"application/json"}});
+   const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString(),{
+    headers:{"Accept":"application/json"}
+   });
    if(!response.ok)throw new Error("Wikimedia Commons image search returned HTTP "+response.status);
    const result=await response.json();
-   pages=Object.values(result.query?.pages||{});
-   if(pages.length)break;
+   const pages=Object.values(result.query?.pages||{});
+   for(const page of pages){
+    const info=page.imageinfo?.[0];if(!info)continue;
+    const mime=String(info.mime||"");
+    const url=info.thumburl||info.url;
+    if(!url||(!/^image\//i.test(mime)&&! /\.(jpe?g|png|webp)(\?|$)/i.test(url)))continue;
+    if(seen.has(url))continue;
+    const meta=info.extmetadata||{};
+    const license=clean(meta.LicenseShortName?.value||"License details on source page");
+    const photo={
+     url,thumb:url,title:page.title||feature.name,displayName:page.title||feature.name,
+     sourceUrl:info.descriptionurl||info.url||"https://commons.wikimedia.org/",
+     author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),
+     license,licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+     credit:clean(meta.Credit?.value||"Wikimedia Commons contributor"),
+     description:clean(meta.ImageDescription?.value||page.title||feature.name),
+     scope:"location-search"
+    };
+    seen.add(url);collected.push(photo);
+   }
+   if(collected.length>=8)break;
   }
-  const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").trim();
-  const photos=pages.map(page=>{
-   const info=page.imageinfo?.[0];if(!info)return null;
-   const meta=info.extmetadata||{};
-   const license=clean(meta.LicenseShortName?.value||"");
-   const allowed=/^(CC BY(-SA)?|CC0|Public domain|PDM|PD)/i.test(license);
-   const mime=String(info.mime||"");
-   if(!allowed||!/^image\/(jpeg|png|webp)$/i.test(mime))return null;
-   const url=info.thumburl||info.url;if(!url)return null;
-   return {
-    url,thumb:url,title:page.title||feature.name,displayName:page.title||feature.name,
-    sourceUrl:info.descriptionurl||info.url,
-    author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),
-    license,licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
-    credit:clean(meta.Credit?.value||"Wikimedia Commons contributor"),
-    description:clean(meta.ImageDescription?.value||page.title||feature.name),
-    scope:"location-search"
-   };
-  }).filter(Boolean);
-  const all=[...saved,...photos];
-  feature._photos=[...new Map(all.map(photo=>[photo.url,photo])).values()].slice(0,8);
+  feature._photos=collected.slice(0,8);
   return feature._photos;
  })().finally(()=>{delete feature._photosPromise});
  return feature._photosPromise;
