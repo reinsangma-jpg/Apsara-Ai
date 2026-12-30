@@ -67,7 +67,7 @@ export async function createGlobe(containerId, features, onSelect){
       selectFeature(picked.id.featureData.id,onSelect);
     }
   },C.ScreenSpaceEventType.LEFT_CLICK);
-  flyTo(22.5,79,23000000);
+  flyTo(22.5,79,4300000);
   return viewer;
 }
 
@@ -112,11 +112,22 @@ export function selectFeature(id,onSelect){
   flyTo(p.lat,p.lon,altitude);
 }
 
+export function setVisibleFeatures(ids){
+  if(!viewer) return;
+  const visible=new Set(ids);
+  markerEntities.forEach((entity,id)=>{
+    entity.show=visible.has(id);
+    if(!entity.show && selectedId===id){
+      selectedId=null;
+      viewer.selectedEntity=undefined;
+    }
+  });
+}
 export function resetGlobe(){
   if(!viewer) return;
   selectedId=null;
   viewer.selectedEntity=undefined;
-  viewer.camera.flyHome(1.8);
+  flyTo(22.5,79,4300000);
 }
 export function zoomIn(){if(viewer)viewer.camera.zoomIn(180000)}
 export function zoomOut(){if(viewer)viewer.camera.zoomOut(180000)}
