@@ -1,4 +1,4 @@
-import {createGlobe,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js";
+import {createGlobe,createHeroGlobe,setImagery,selectFeature,setVisibleFeatures,resetGlobe,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -555,6 +555,7 @@ async function load(){
   setLoaderProgress(32,"Loading the geography directory…");
   renderStates();renderCards();filterStateOptions();renderLocationList();updateRegionButtonState();
   setLoaderProgress(52,"Preparing the interactive Earth…");
+  await createHeroGlobe("heroGlobe");
   await createGlobe("cesiumContainer",features,updatePanel);
   setVisibleFeatures(regionFeatures().map(x=>x.id));
   setLoaderProgress(88,"Drawing state and national outlines…");
