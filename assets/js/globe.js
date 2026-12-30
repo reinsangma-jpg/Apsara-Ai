@@ -30,11 +30,9 @@ export async function createHeroGlobe(containerId){
   const element=document.getElementById(containerId);
   if(!C||!element)return null;
   try{
-    // Cesium Viewer expects a SkyAtmosphere instance (or false), never boolean true.
-    // Passing true makes the render loop call setDynamicLighting() on a Boolean.
-    const skyAtmosphere = typeof C.SkyAtmosphere === "function"
-      ? new C.SkyAtmosphere()
-      : false;
+    // The hero Earth deliberately uses no Cesium atmosphere/dynamic lighting.
+    // This avoids the setDynamicLighting render-loop crash seen on some cached builds.
+    const skyAtmosphere = false;
     const heroViewer=new C.Viewer(containerId,{
       animation:false,timeline:false,baseLayerPicker:false,geocoder:false,
       homeButton:false,sceneModePicker:false,navigationHelpButton:false,
@@ -43,10 +41,10 @@ export async function createHeroGlobe(containerId){
       requestRenderMode:false,shadows:false,shouldAnimate:false,
       showRenderLoopErrors:false,
       skyBox:false,
-      skyAtmosphere
+      skyAtmosphere:false
     });
     heroViewer.scene.globe.baseColor=C.Color.fromCssColorString("#08233a");
-    heroViewer.scene.globe.enableLighting=true;
+    heroViewer.scene.globe.enableLighting=false;
     heroViewer.scene.backgroundColor=C.Color.TRANSPARENT;
     const controller=heroViewer.scene.screenSpaceCameraController;
     controller.enableRotate=true;
@@ -142,10 +140,12 @@ export async function createGlobe(containerId, features, onSelect){
     homeButton:false,sceneModePicker:false,navigationHelpButton:false,
     fullscreenButton:false,infoBox:false,selectionIndicator:false,
     baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),
-    requestRenderMode:false,shadows:false,shouldAnimate:false
+    requestRenderMode:false,shadows:false,shouldAnimate:false,
+    skyAtmosphere:false,showRenderLoopErrors:false
   });
   viewer.scene.globe.baseColor=C.Color.fromCssColorString("#071b2e");
-  viewer.scene.globe.enableLighting=true;
+  viewer.scene.globe.enableLighting=false;
+  viewer.scene.skyAtmosphere=false;
   viewer.scene.backgroundColor=C.Color.fromCssColorString("#04101d");
   const cameraControls=viewer.scene.screenSpaceCameraController;
   cameraControls.enableRotate=true;
