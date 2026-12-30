@@ -172,7 +172,35 @@
       "lon": 92.27,
       "district": "Darrang and Sonitpur",
       "summary": "A protected floodplain landscape on the north bank of the Brahmaputra.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Orang_National_Park.jpg",
+          "author": "Dhiraj Nath",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "description": "Photograph of Orang National Park, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bengal%20Florican%20(Houbaropsis%20bengalensis%20bengalensis).jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Bengal%20Florican%20(Houbaropsis%20bengalensis%20bengalensis).jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Bengal_Florican_(Houbaropsis_bengalensis_bengalensis).jpg",
+          "author": "Nejib Ahmed",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Bengal florican photographed at Orang Tiger Reserve, Assam.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Orang%20National%20Park.jpg?width=1200",
+      "imageAuthor": "Dhiraj Nath",
+      "imageLicense": "CC0 1.0",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:The_Orang_National_Park.jpg",
+      "imageCaption": "Photograph of Orang National Park, Assam."
     },
     {
       "id": "dibru-saikhowa",
@@ -202,7 +230,35 @@
       "lon": 90.25,
       "district": "Kokrajhar",
       "summary": "A forested protected landscape in western Assam adjoining the transboundary forest region of Bhutan.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Singi%20stream%20in%20Raimona%20NP.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Singi%20stream%20in%20Raimona%20NP.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Singi_stream_in_Raimona_NP.jpg",
+          "author": "Panjit basumatary",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "A stream in Raimona National Park.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild%20elephant%20Raimona%20National%20Park.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Wild%20elephant%20Raimona%20National%20Park.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Wild_elephant_Raimona_National_Park.jpg",
+          "author": "Panjit basumatary",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Asian elephants photographed in Raimona National Park.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Singi%20stream%20in%20Raimona%20NP.jpg?width=1200",
+      "imageAuthor": "Panjit basumatary",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Singi_stream_in_Raimona_NP.jpg",
+      "imageCaption": "A stream in Raimona National Park."
     },
     {
       "id": "dehing-patkai",
@@ -340,7 +396,35 @@
       "lon": 91.655,
       "district": "Kamrup Metropolitan",
       "summary": "A freshwater wetland near Guwahati, listed as a Ramsar Site.",
-      "officialUrl": "https://rsis.ramsar.org/ris/1207"
+      "officialUrl": "https://rsis.ramsar.org/ris/1207",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Deepor%20beel.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Deepor%20beel.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Deepor_beel.jpg",
+          "author": "Renzut",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "View of Deepor Beel, an avian wetland in Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fisherman%20at%20Dipor%20Beel%2C%20Guwahati.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fisherman%20at%20Dipor%20Beel%2C%20Guwahati.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Fisherman_at_Dipor_Beel,_Guwahati.jpg",
+          "author": "Ishanjyotibora",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Fisherman at Dipor Beel, Guwahati.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Deepor%20beel.jpg?width=1200",
+      "imageAuthor": "Renzut",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Deepor_beel.jpg",
+      "imageCaption": "View of Deepor Beel, an avian wetland in Assam."
     },
     {
       "id": "namdapha",
@@ -1099,5 +1183,6 @@
       "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots"
     }
   ],
-  "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration."
+  "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
+  "imagePolicy": "Wikimedia Commons photos are displayed with per-file author, source and licence. Other locations are looked up dynamically through the Commons API. If only regional habitat photographs are available, the UI marks them as context photographs rather than claiming they depict the exact protected area."
 }
