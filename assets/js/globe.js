@@ -4,6 +4,7 @@ let selectedId=null;
 let stateLabelsEnabled=true;
 let boundariesEnabled=true;
 let boundarySources=[];
+let boundaryEntities=[];
 
 const imageryOptions={
   satellite:{
@@ -47,17 +48,22 @@ export async function createGlobe(containerId, features, onSelect){
       name:feature.name,
       position:C.Cartesian3.fromDegrees(feature.lon,feature.lat),
       point:{
-        pixelSize:feature.type==="State"?7:10,
+        pixelSize:feature.type==="State"?1:10,
         color:C.Color.fromCssColorString(feature.type==="State"?"#68c6e8":feature.state==="Assam"?"#78dfa7":"#f0ca75"),
         outlineColor:C.Color.WHITE,outlineWidth:2,
-        heightReference:C.HeightReference.CLAMP_TO_GROUND
+        heightReference:C.HeightReference.CLAMP_TO_GROUND,
+        show:feature.type!=="State"
       },
       label:{
         text:feature.name,font:"11px Inter, sans-serif",
-        fillColor:C.Color.WHITE,outlineColor:C.Color.BLACK,outlineWidth:3,
+        fillColor:C.Color.WHITE,outlineColor:C.Color.fromCssColorString("#071522"),outlineWidth:4,
         style:C.LabelStyle.FILL_AND_OUTLINE,
-        show:feature.type==="State",verticalOrigin:C.VerticalOrigin.BOTTOM,
-        pixelOffset:new C.Cartesian2(0,-13),
+        show:feature.type==="State",showBackground:feature.type==="State",
+        backgroundColor:C.Color.fromCssColorString("#061624").withAlpha(.78),
+        backgroundPadding:new C.Cartesian2(6,4),
+        verticalOrigin:C.VerticalOrigin.CENTER,
+        pixelOffset:new C.Cartesian2(0,0),
+        scaleByDistance:new C.NearFarScalar(1500000,1.15,10000000,.82),
         disableDepthTestDistance:Number.POSITIVE_INFINITY
       }
     });
@@ -75,13 +81,45 @@ export async function createGlobe(containerId, features, onSelect){
   viewer.camera.changed.addEventListener(updateStateLabelVisibility);
   await loadAdministrativeBoundaries();
   flyTo(22.5,79,4000000,-90);
+  updateStateLabelVisibility();
   return viewer;
 }
 
 function updateStateLabelVisibility(){
   if(!viewer)return;
-  const show=stateLabelsEnabled&&viewer.camera.positionCartographic.height<9000000;
-  markerEntities.forEach(entity=>{if(entity.featureData.type==="State")entity.label.show=show});
+  const height=viewer.camera.positionCartographic.height;
+  const show=stateLabelsEnabled&&height<14000000;
+  markerEntities.forEach(entity=>{
+    if(entity.featureData.type==="State")entity.label.show=show&&entity.show;
+  });
+}
+function featureProperty(entity,keys,C){
+  const props=entity.properties;
+  for(const key of keys){
+    const value=props?.[key];
+    if(value===undefined||value===null)continue;
+    const resolved=typeof value.getValue==="function"?value.getValue(C.JulianDate.now()):value;
+    if(resolved!==undefined&&resolved!==null&&String(resolved).trim())return String(resolved).trim();
+  }
+  return "";
+}
+function addBoundaryHierarchy(hierarchy,color,width,C){
+  if(!hierarchy)return;
+  if(Array.isArray(hierarchy.positions)&&hierarchy.positions.length>1){
+    const line=viewer.entities.add({
+      polyline:{
+        positions:hierarchy.positions,
+        clampToGround:true,
+        arcType:C.ArcType.GEODESIC,
+        width,
+        material:color,
+        zIndex:100
+      }
+    });
+    line.show=boundariesEnabled;
+    boundaryEntities.push(line);
+  }
+  (hierarchy.holes||[]).forEach(hole=>addBoundaryHierarchy(hole,color,width,C));
 }
 async function loadAdministrativeBoundaries(){
   if(!viewer)return;
@@ -94,29 +132,33 @@ async function loadAdministrativeBoundaries(){
     try{
       const ds=await C.GeoJsonDataSource.load(source.url,{
         clampToGround:true,
-        stroke:C.Color.fromCssColorString(source.kind==="states"?"#68d8ef":"#f1c979"),
-        strokeWidth:source.kind==="states"?1.8:2.8,
+        stroke:C.Color.WHITE,
+        strokeWidth:1,
         fill:C.Color.TRANSPARENT
       });
-      if(source.kind==="countries"){
-        ds.entities.values.forEach(entity=>{
-          const props=entity.properties;
-          const name=props?.ADMIN?.getValue?.()||props?.NAME?.getValue?.()||props?.name?.getValue?.()||"";
-          if(name!=="India")entity.show=false;
-          if(entity.polygon){entity.polygon.material=C.Color.TRANSPARENT;entity.polygon.outline=true;entity.polygon.outlineColor=C.Color.fromCssColorString("#f1c979");}
-        });
-      }else{
-        ds.entities.values.forEach(entity=>{
-          if(entity.polygon){entity.polygon.material=C.Color.TRANSPARENT;entity.polygon.outline=true;entity.polygon.outlineColor=C.Color.fromCssColorString("#68d8ef");}
-        });
+      const lineColor=C.Color.fromCssColorString(source.kind==="states"?"#79e6f2":"#ffd77a");
+      for(const entity of ds.entities.values){
+        if(!entity.polygon)continue;
+        if(source.kind==="countries"){
+          const country=featureProperty(entity,["ADMIN","NAME","NAME_EN","name"],C);
+          if(country.toLowerCase()!=="india")continue;
+        }
+        const hierarchy=entity.polygon.hierarchy?.getValue?.(C.JulianDate.now());
+        addBoundaryHierarchy(hierarchy,lineColor,source.kind==="states"?2:4,C);
       }
-      await viewer.dataSources.add(ds);ds.show=boundariesEnabled;boundarySources.push(ds);
-    }catch(error){console.warn("Boundary overlay unavailable:",source.kind,error)}
+      if(!boundaryEntities.length&&source.kind==="states")throw new Error("No state polygon boundaries were returned.");
+      console.info("Loaded "+source.kind+" boundary lines.");
+    }catch(error){
+      console.warn("Boundary overlay unavailable:",source.kind,error);
+    }
   }
+  viewer.scene.requestRender();
 }
 export async function setBoundaries(enabled){
   boundariesEnabled=Boolean(enabled);
   boundarySources.forEach(source=>source.show=boundariesEnabled);
+  boundaryEntities.forEach(entity=>entity.show=boundariesEnabled);
+  if(viewer)viewer.scene.requestRender();
   return boundariesEnabled;
 }
 export function setStateLabels(enabled){
