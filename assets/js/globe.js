@@ -30,13 +30,20 @@ export async function createHeroGlobe(containerId){
   const element=document.getElementById(containerId);
   if(!C||!element)return null;
   try{
+    // Cesium Viewer expects a SkyAtmosphere instance (or false), never boolean true.
+    // Passing true makes the render loop call setDynamicLighting() on a Boolean.
+    const skyAtmosphere = typeof C.SkyAtmosphere === "function"
+      ? new C.SkyAtmosphere()
+      : false;
     const heroViewer=new C.Viewer(containerId,{
       animation:false,timeline:false,baseLayerPicker:false,geocoder:false,
       homeButton:false,sceneModePicker:false,navigationHelpButton:false,
       fullscreenButton:false,infoBox:false,selectionIndicator:false,
       baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),
       requestRenderMode:false,shadows:false,shouldAnimate:false,
-      skyBox:false,skyAtmosphere:true
+      showRenderLoopErrors:false,
+      skyBox:false,
+      skyAtmosphere
     });
     heroViewer.scene.globe.baseColor=C.Color.fromCssColorString("#08233a");
     heroViewer.scene.globe.enableLighting=true;
