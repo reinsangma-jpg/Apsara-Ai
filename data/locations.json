@@ -1310,6 +1310,32 @@
       "district": "Western Ghats",
       "summary": "A globally significant hotspot of tropical forests, high endemism and exceptional freshwater and montane biodiversity.",
       "officialUrl": "https://www.cepf.net/our-work/biodiversity-hotspots"
+    },
+    {
+      "id": "gujarat-state",
+      "name": "Gujarat",
+      "state": "Gujarat",
+      "type": "State",
+      "region": "India",
+      "abbreviation": "GJ",
+      "lat": 22.3,
+      "lon": 71.7,
+      "district": "Western India",
+      "summary": "A western Indian state spanning the Rann of Kutch, the Kathiawar peninsula, coastal plains and the Aravalli and Satpura regions.",
+      "officialUrl": "https://gujaratindia.gov.in/"
+    },
+    {
+      "id": "himachal-pradesh",
+      "name": "Himachal Pradesh",
+      "state": "Himachal Pradesh",
+      "type": "State",
+      "region": "India",
+      "abbreviation": "HP",
+      "lat": 31.1,
+      "lon": 77.2,
+      "district": "Western Himalaya",
+      "summary": "A Himalayan state with high mountain ranges, alpine meadows, river valleys, temperate forests and major headwater catchments.",
+      "officialUrl": "https://himachal.nic.in/"
     }
   ],
   "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
