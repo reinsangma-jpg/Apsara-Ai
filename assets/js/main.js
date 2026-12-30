@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-9";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-10";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -112,14 +112,33 @@ function renderLocationList(){
  $("locationList").replaceChildren();
  shown.forEach(feature=>$("locationList").append(makeLocationButton(feature)));
 }
+function normaliseStoredPhoto(photo){
+ return {
+  url:photo.url||photo.thumb,
+  thumb:photo.thumb||photo.url,
+  title:photo.title||photo.displayName||photo.source||"",
+  displayName:photo.displayName||photo.title||photo.description||"Location photograph",
+  sourceUrl:photo.sourceUrl||photo.source||"https://commons.wikimedia.org/",
+  author:photo.author||"Author listed on source page",
+  license:photo.license||"See source page",
+  licenseUrl:photo.licenseUrl||photo.source||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+  credit:photo.credit||photo.author||"Wikimedia Commons contributor",
+  description:photo.description||"",
+  scope:photo.scope||"exact-location"
+ };
+}
 function featurePhotos(feature){
- return Array.isArray(feature._photos)?feature._photos:[];
+ if(Array.isArray(feature._photos)&&feature._photos.length)return feature._photos;
+ if(Array.isArray(feature.images)&&feature.images.length)return feature.images.map(normaliseStoredPhoto);
+ if(feature.image)return [normaliseStoredPhoto({url:feature.image,source:feature.imageSource,author:feature.imageAuthor,license:feature.imageLicense,licenseUrl:feature.imageLicenseUrl,description:feature.imageCaption})];
+ return [];
 }
 function commonsSearchUrl(feature){
  return "https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(feature.name+" "+feature.state+" India")+"&title=Special:MediaSearch&type=image";
 }
 async function ensureFeaturePhotos(feature){
- if(feature._photos?.length)return feature._photos;
+ const saved=featurePhotos(feature);
+ if(saved.length>=2){feature._photos=saved;return saved}
  if(feature._photosPromise)return feature._photosPromise;
  feature._photosPromise=(async()=>{
   const terms=[feature.name+" "+feature.state+" India",feature.name+" India"];
@@ -131,8 +150,8 @@ async function ensureFeaturePhotos(feature){
    });
    const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString(),{headers:{"Accept":"application/json"}});
    if(!response.ok)throw new Error("Wikimedia Commons image search returned HTTP "+response.status);
-   const data=await response.json();
-   pages=Object.values(data.query?.pages||{});
+   const result=await response.json();
+   pages=Object.values(result.query?.pages||{});
    if(pages.length)break;
   }
   const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").trim();
@@ -145,18 +164,17 @@ async function ensureFeaturePhotos(feature){
    if(!allowed||!/^image\/(jpeg|png|webp)$/i.test(mime))return null;
    const url=info.thumburl||info.url;if(!url)return null;
    return {
-    url,
-    title:page.title||feature.name,
-    displayName:page.title||feature.name,
+    url,thumb:url,title:page.title||feature.name,displayName:page.title||feature.name,
     sourceUrl:info.descriptionurl||info.url,
     author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),
-    license,
-    licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
-    credit:clean(meta.Credit?.value||"Wikimedia Commons contributor")
+    license,licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+    credit:clean(meta.Credit?.value||"Wikimedia Commons contributor"),
+    description:clean(meta.ImageDescription?.value||page.title||feature.name),
+    scope:"location-search"
    };
   }).filter(Boolean);
-  const unique=[...new Map(photos.map(photo=>[photo.url,photo])).values()];
-  feature._photos=unique.slice(0,8);
+  const all=[...saved,...photos];
+  feature._photos=[...new Map(all.map(photo=>[photo.url,photo])).values()].slice(0,8);
   return feature._photos;
  })().finally(()=>{delete feature._photosPromise});
  return feature._photosPromise;
@@ -384,12 +402,13 @@ async function fetchGoogleMapsGallery(feature,requestId){
  try{
   const photos=await ensureFeaturePhotos(feature);
   if(requestId!==galleryRequestId)return;
-  currentGalleryImages=photos;
-  if(photos.length){
+  const existing=currentGalleryImages;
+  currentGalleryImages=photos.length?photos:existing;
+  if(currentGalleryImages.length){
    setGalleryPhoto(photos[0],0);renderGalleryThumbnails();
    $("galleryStatus").textContent=photos.length+" reusable photographs available. Select a thumbnail to view.";
   }else{
-   $("galleryStatus").textContent="No openly licensed photographs were found for this place.";
+   $("galleryStatus").textContent="No verified Commons photographs are available for this place yet.";
   }
  }catch(error){
   if(requestId!==galleryRequestId)return;
@@ -424,7 +443,7 @@ function openImageViewer(feature,index=0){
  }
  $("imageViewer").classList.add("open");$("imageViewer").setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";$("closeImageViewer").focus();
- if(!currentGalleryImages.length)fetchGoogleMapsGallery(feature,requestId);
+ if(currentGalleryImages.length<2)fetchGoogleMapsGallery(feature,requestId);
 }
 function closeImageViewer(){
  $("imageViewer").classList.remove("open");$("imageViewer").setAttribute("aria-hidden","true");
