@@ -52,9 +52,15 @@
         <div class="map-topbar"><div class="map-status"><span class="live-dot"></span><span id="mapStatus">INITIALISING GLOBE</span></div><div class="map-top-actions"><button id="resetView" class="map-utility">Reset view</button><button id="mapFullscreen" class="map-utility">⛶ Fullscreen</button></div></div>
         <div class="map-layout">
           <aside class="map-sidebar">
+            <div class="region-mode-switch" role="group" aria-label="Choose map region">
+              <button type="button" data-region-mode="assam">Assam</button>
+              <button type="button" data-region-mode="northeast">Northeast</button>
+              <button type="button" data-region-mode="india">India</button>
+              <button type="button" data-region-mode="all" class="active">All India</button>
+            </div>
             <div class="search-wrap"><label for="locationSearch">FIND A PLACE</label><div class="search-box"><span>⌕</span><input id="locationSearch" type="search" placeholder="Park, sanctuary, state…" autocomplete="off"><button id="clearSearch" aria-label="Clear search">×</button></div><div class="search-results" id="searchResults" role="listbox"></div></div>
-            <div class="filter-block"><label for="stateFilter">REGION</label><select id="stateFilter"><option value="all">All India highlights</option><option value="Assam">Assam</option><option value="Arunachal Pradesh">Arunachal Pradesh</option><option value="Meghalaya">Meghalaya</option><option value="Manipur">Manipur</option><option value="Mizoram">Mizoram</option><option value="Nagaland">Nagaland</option><option value="Tripura">Tripura</option><option value="Sikkim">Sikkim</option><option value="West Bengal">West Bengal</option></select></div>
-            <div class="filter-block"><label for="typeFilter">FEATURE TYPE</label><select id="typeFilter"><option value="all">All feature types</option><option value="National Park">National Parks</option><option value="Wildlife Sanctuary">Wildlife Sanctuaries</option><option value="Wetland">Wetlands</option><option value="State">States</option></select></div>
+            <div class="filter-block"><label for="stateFilter">REGION</label><select id="stateFilter"><option value="all">All India highlights</option><option value="Assam">Assam</option><option value="Arunachal Pradesh">Arunachal Pradesh</option><option value="Meghalaya">Meghalaya</option><option value="Manipur">Manipur</option><option value="Mizoram">Mizoram</option><option value="Nagaland">Nagaland</option><option value="Tripura">Tripura</option><option value="Sikkim">Sikkim</option><option value="West Bengal">West Bengal</option><option value="Uttarakhand">Uttarakhand</option><option value="Rajasthan">Rajasthan</option><option value="Gujarat">Gujarat</option><option value="Kerala">Kerala</option><option value="Madhya Pradesh">Madhya Pradesh</option><option value="Ladakh">Ladakh</option><option value="Karnataka">Karnataka</option><option value="India">India</option></select></div>
+            <div class="filter-block"><label for="typeFilter">FEATURE TYPE</label><select id="typeFilter"><option value="all">All feature types</option><option value="National Park">National Parks</option><option value="Wildlife Sanctuary">Wildlife Sanctuaries</option><option value="Wetland">Wetlands</option><option value="State">States</option><option value="Country">Country</option></select></div>
             <div class="quick-heading"><span>FEATURED LOCATIONS</span><span id="featureCount">—</span></div>
             <div class="location-list" id="locationList"></div>
             <div class="sidebar-note"><span>ⓘ</span><p>Markers show approximate reference points, not official protected-area boundaries.</p></div>
@@ -76,6 +82,7 @@
     </section>
     <section class="region-section" id="assam"><div class="section-heading section-heading-light"><div><div class="section-kicker section-kicker-green">02 / Assam explorer</div><h2>Where the Brahmaputra breathes.</h2></div><p>Explore Assam's national parks, wildlife sanctuaries and wetlands. Select a place to fly to its approximate map point.</p></div><div class="feature-grid" id="assamGrid"></div></section>
     <section class="northeast-section" id="northeast"><div class="section-heading section-heading-dark"><div><div class="section-kicker">03 / Northeast India</div><h2>Eight states. Many worlds.</h2></div><p>From Eastern Himalayan landscapes to the floodplains and forests of the Indo-Burma region, explore selected protected areas across the Northeast.</p></div><div class="state-grid" id="stateGrid"></div><div class="feature-grid feature-grid-northeast" id="northeastGrid"></div></section>
+    <section class="india-section" id="india"><div class="section-heading section-heading-light"><div><div class="section-kicker section-kicker-green">04 / India explorer</div><h2>Beyond the Northeast.</h2></div><p>Explore selected protected landscapes from the Himalayas, central Indian forests, the Western Ghats and the Sundarbans delta. Select any image to view it larger with its description and attribution.</p></div><div class="feature-grid" id="indiaGrid"></div></section>
     <section class="intelligence-section" id="biodiversity">
       <div class="section-heading section-heading-dark"><div><div class="section-kicker section-kicker-green">04 / Geospatial knowledge</div><h2>Read the landscape.</h2></div><p>Remote sensing and geographic information systems help researchers observe land, water, vegetation and environmental change.</p></div>
       <div class="intelligence-grid">
@@ -92,9 +99,23 @@
       <article class="strip-panel strip-earth"><div class="strip-kicker">PROTECTED LANDSCAPES / 03</div><h3>Explore the natural heritage of India.</h3><p>National Parks, Wildlife Sanctuaries and wetlands.</p><a href="#explorer">Begin exploration ↗</a></article>
     </section>
   </main>
+  <div class="image-viewer" id="imageViewer" aria-hidden="true">
+    <div class="image-viewer-backdrop" data-close-image></div>
+    <section class="image-viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="imageViewerTitle">
+      <button class="image-viewer-close" id="closeImageViewer" aria-label="Close image viewer">×</button>
+      <img id="imageViewerImage" alt="">
+      <div class="image-viewer-caption">
+        <div class="section-kicker" id="imageViewerRegion">PLACE IMAGE</div>
+        <h2 id="imageViewerTitle">Location</h2>
+        <p id="imageViewerDescription"></p>
+        <div class="image-credit" id="imageViewerCredit"></div>
+        <div class="image-viewer-actions"><a id="imageViewerSource" target="_blank" rel="noopener">Image source ↗</a><a id="imageViewerLicense" target="_blank" rel="noopener">Licence ↗</a></div>
+      </div>
+    </section>
+  </div>
   <footer class="site-footer">
     <div class="footer-brand"><span class="brand-mark"><span></span><i></i></span><div><strong>BHARAT GEOINTELLIGENCE</strong><p>Explore the living landscapes of India.</p></div></div>
-    <div class="footer-links"><a href="#explorer">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast India</a><a href="#biodiversity">Geospatial knowledge</a></div>
+    <div class="footer-links"><a href="#explorer">Explore Earth</a><a href="#assam">Assam</a><a href="#northeast">Northeast India</a><a href="#india">India</a><a href="#biodiversity">Geospatial knowledge</a></div>
     <div class="footer-note">An independent educational geography project. Not an official government mapping or wildlife authority. Location markers are indicative and are not legal boundaries.</div>
     <div class="footer-bottom"><span>© 2026 Bharat Geointelligence</span><a href="#top">Back to top ↑</a><span>Built for geographical learning</span></div>
   </footer>
