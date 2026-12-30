@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#061a2b"/><stop offset="1" stop-color="#0d4160"/></linearGradient><linearGradient id="beam" x2="0" y2="1"><stop stop-color="#72E1F5" stop-opacity=".55"/><stop offset="1" stop-color="#72E1F5" stop-opacity="0"/></linearGradient><clipPath id="mapclip"><path d="M190 260 700 170 790 455 280 550Z"/></clipPath></defs>
+<rect width="900" height="650" rx="22" fill="url(#bg)"/>
+<g opacity=".25" stroke="#75C6DD"><path d="M0 100H900M0 200H900M0 300H900M0 400H900M0 500H900"/><path d="M100 0V650M200 0V650M300 0V650M400 0V650M500 0V650M600 0V650M700 0V650M800 0V650"/></g>
+<g transform="translate(395 70)"><path d="M0 26 85 0 83 49 0 74Z" fill="#225B80" stroke="#80DFF1" stroke-width="2"/><path d="m120 0 83 26-2 49-85-26z" fill="#225B80" stroke="#80DFF1" stroke-width="2"/><path d="m82 25 39-7 6 66-48 0z" fill="#D5E9EC"/><path d="m91 25 18-36 20 32" stroke="#D5E9EC" stroke-width="5"/><path d="M104 85 65 206 170 206 124 85Z" fill="url(#beam)"/></g>
+<path d="M190 260 700 170 790 455 280 550Z" fill="#1B5B4D" stroke="#9CE8F5" stroke-width="3"/>
+<g clip-path="url(#mapclip)">
+ <path d="M160 340 340 220 470 300 620 210 820 280V620H160Z" fill="#4A8C61"/>
+ <path d="M160 390 310 300 430 390 590 300 830 390V610H160Z" fill="#8FA35D"/>
+ <path d="M230 190 390 340 520 270 680 380 840 280" stroke="#E6D78C" stroke-width="18" fill="none"/>
+ <path d="M170 470Q330 350 470 410T810 330" stroke="#43A3D0" stroke-width="26" fill="none"/>
+ <path d="M170 470Q330 350 470 410T810 330" stroke="#9BE4F1" stroke-width="4" fill="none"/>
+ <g stroke="#D8F1D8" stroke-opacity=".45" stroke-width="2"><path d="M170 310H820M180 380H820M190 450H820M250 200V590M360 180V570M470 170V550M580 160V530M690 145V510"/></g>
+ <g fill="#E9A44F" opacity=".85"><circle cx="400" cy="350" r="18"/><circle cx="520" cy="290" r="13"/><circle cx="650" cy="410" r="21"/></g>
+</g>
+<g fill="#D8F8FF" font-family="Arial,sans-serif"><text x="60" y="590" font-size="17" letter-spacing="4">REMOTE SENSING</text><text x="60" y="620" font-size="10" letter-spacing="2" opacity=".65">ILLUSTRATIVE LAND-COVER VISUALISATION</text></g>
+</svg>
