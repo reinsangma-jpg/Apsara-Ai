@@ -198,3 +198,57 @@ body{top:0!important}
 
 .feature-photo-pair.single-photo .feature-photo-choice:first-child{grid-column:1/-1}
 .feature-photo-pair.single-photo .feature-photo-choice:nth-child(2){display:none}
+
+/* Fixed-scale globe; rotation only */
+.globe-stage{touch-action:pan-y}
+.cesium-container,.cesium-widget,.cesium-widget canvas{touch-action:pan-y}
+.globe-controls button#goIndia{width:38px;height:34px;font-size:9px;letter-spacing:.5px}
+.map-footer span:first-child{color:#bdd6e0}
+
+/* Google Maps Places photo cards */
+.feature-photo-pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;height:174px;overflow:hidden;background:linear-gradient(135deg,#0a2639,#142e40)}
+.feature-photo-pair.no-google-key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:radial-gradient(ellipse at 50% 0%,#17384d,#071827 74%)}
+.feature-photo-pair.no-google-key .photo-pair-status{position:static;max-width:100%;padding:0;border:0;background:transparent;color:#c2d5df;text-align:center;font-size:8px;line-height:1.6;letter-spacing:.7px}
+.google-maps-photos-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px solid #79d9ed77;border-radius:999px;background:#70d9f212;color:#b8f1fb;font-size:8px;font-weight:800;letter-spacing:1px;text-align:center;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.google-maps-photos-link:hover{transform:translateY(-2px);border-color:#91edff;background:#70d9f226}
+.feature-photo-pair:not(.no-google-key) .google-maps-photos-link{position:absolute;z-index:3;right:8px;top:8px;padding:6px 8px;background:#03101dcc;font-size:7px}
+.feature-photo-pair:not(.no-google-key) .photo-pair-status{position:absolute;left:7px;top:7px;max-width:75%;padding:5px 7px;border:1px solid #ffffff55;border-radius:4px;background:#04101dcc;color:#d7edf4;font-size:7px;pointer-events:none}
+.feature-photo-pair.has-photos .photo-pair-status{opacity:0;transition:opacity .2s}
+.feature-photo-pair.has-photos:hover .photo-pair-status{opacity:1}
+.feature-photo-choice[hidden]{display:none!important}
+.feature-photo-choice img{display:block;width:100%;height:100%;object-fit:cover}
+.feature-photo-choice .image-cue{position:absolute;right:6px;bottom:6px;padding:5px 6px;border:1px solid #ffffff72;border-radius:3px;background:#04101dcc;color:#fff;font-size:7px}
+.feature-photo-pair.single-photo .feature-photo-choice:first-child{grid-column:1/-1}
+.image-viewer-caption .image-viewer-actions a{border-color:#79d9ed66;color:#a9edfa}
+#imageViewerCredit a{color:#93e7f4;text-decoration:underline;text-underline-offset:2px}
+.panel-image img.no-photo{opacity:0}
+.panel-image:has(img.no-photo){background:linear-gradient(135deg,#102f46,#071827)}
+.panel-image:has(img.no-photo):after{content:"GOOGLE MAPS PHOTO PREVIEW";position:absolute;left:10px;bottom:12px;color:#bdd8e5;font-size:8px;letter-spacing:1.2px}
+
+/* Circular percentage loader */
+.loader-progress{display:none!important}
+.loader-progress-ring{position:relative;width:104px;height:104px;display:grid;place-items:center;margin:7px 0 4px}
+.loader-progress-ring svg{width:104px;height:104px;transform:rotate(-90deg);overflow:visible}
+.loader-ring-track,.loader-ring-value{fill:none;stroke-width:5}
+.loader-ring-track{stroke:#e3e9ef}
+.loader-ring-value{stroke:#129ca4;stroke-linecap:round;stroke-dasharray:307.876;stroke-dashoffset:307.876;transition:stroke-dashoffset .45s ease}
+.loader-progress-ring span{position:absolute;font-family:"DM Sans",sans-serif;font-size:24px;font-weight:800;letter-spacing:-1px;color:#1b236a;font-variant-numeric:tabular-nums}
+.loader-card{width:min(360px,calc(100% - 32px));gap:11px;padding:25px 23px 21px}
+.loader-logo{width:min(240px,82%)}
+.loader-card small{min-height:14px}
+.site-loader.loaded .loader-card{transform:translateY(-8px) scale(.985);transition:transform .65s ease}
+.about-magazine{grid-template-columns:minmax(0,1.6fr) minmax(170px,.7fr)}
+.about-magazine-mark{display:none!important}
+@media(max-width:1240px){
+ .desktop-nav a[href="./terms.html"],.desktop-nav a[href="./about.html"]{display:none}
+}
+@media(max-width:760px){
+ .feature-photo-pair,.feature-photo-pair.no-google-key{height:154px}
+ .feature-photo-pair.no-google-key{padding:10px}
+ .google-maps-photos-link{font-size:7px;padding:8px 9px}
+}
+@media(max-width:480px){
+ .feature-photo-pair,.feature-photo-pair.no-google-key{height:185px}
+ .feature-photo-pair.no-google-key{gap:9px;padding:12px}
+ .loader-card{width:min(330px,calc(100% - 28px))}
+}
