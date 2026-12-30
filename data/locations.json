@@ -15,7 +15,15 @@
       "lon": 92.9,
       "district": "Northeast India",
       "summary": "A Brahmaputra- and Barak-basin state with floodplains, wetlands, grasslands and forest landscapes.",
-      "officialUrl": "https://assam.gov.in/"
+      "officialUrl": "https://assam.gov.in/",
+      "culture": {
+        "festival": "Rongali (Bohag) Bihu welcomes the Assamese New Year with folk music, dancing, feasting and the sounds of the dhol and pepa.",
+        "dress": "Women traditionally wear the mekhela chador; men commonly wear dhoti-kurta or suria with a woven gamosa. Muga, pat and eri silk are valued Assamese textiles.",
+        "photoSearchTerms": [
+          "Bihu dance Assam mekhela chador traditional dress",
+          "Assamese traditional attire mekhela chador gamosa people"
+        ]
+      }
     },
     {
       "id": "arunachal-pradesh",
@@ -28,7 +36,15 @@
       "lon": 94.5,
       "district": "Eastern Himalaya",
       "summary": "A mountainous state spanning foothill forests, river valleys and high-elevation Himalayan ecosystems.",
-      "officialUrl": "https://arunachalpradesh.gov.in/"
+      "officialUrl": "https://arunachalpradesh.gov.in/",
+      "culture": {
+        "festival": "Losar, Solung, Nyokum and Dree are among the festivals celebrated by the state’s many communities, marking the New Year, harvest and community life.",
+        "dress": "Traditional clothing varies among tribes and includes woven jackets, wrap skirts, shawls, bead ornaments and distinctive headgear.",
+        "photoSearchTerms": [
+          "Arunachal Pradesh tribal festival traditional dress people",
+          "Arunachal Pradesh traditional tribal attire women men"
+        ]
+      }
     },
     {
       "id": "meghalaya",
@@ -41,7 +57,15 @@
       "lon": 91.3,
       "district": "Meghalaya Plateau",
       "summary": "A plateau landscape known for high-rainfall regions, forested hills, caves and river systems.",
-      "officialUrl": "https://meghalaya.gov.in/"
+      "officialUrl": "https://meghalaya.gov.in/",
+      "culture": {
+        "festival": "Wangala, the Garo harvest festival, features rhythmic drumming and the famous hundred-drums dance. Khasi and Jaintia communities have their own festivals too.",
+        "dress": "Khasi women wear the jainsem and jymphong; Garo traditional attire includes the dakmanda. Textiles and ornaments vary across communities.",
+        "photoSearchTerms": [
+          "Meghalaya Wangala festival Garo traditional dress",
+          "Khasi jainsem Garo dakmanda traditional attire"
+        ]
+      }
     },
     {
       "id": "manipur",
@@ -54,7 +78,15 @@
       "lon": 93.9,
       "district": "Manipur Valley and surrounding hills",
       "summary": "A valley-and-hill state with wetlands, freshwater ecosystems and forested uplands.",
-      "officialUrl": "https://manipur.gov.in/"
+      "officialUrl": "https://manipur.gov.in/",
+      "culture": {
+        "festival": "Yaoshang is a five-day spring festival celebrated with sports, gatherings and the Thabal Chongba dance. Lai Haraoba is another important traditional festival.",
+        "dress": "Women wear the phanek and innaphi; men commonly wear dhoti with a jacket or kurta. Manipuri Raslila costumes are also distinctive.",
+        "photoSearchTerms": [
+          "Manipur Yaoshang festival traditional dress",
+          "Manipuri phanek innaphi traditional attire people"
+        ]
+      }
     },
     {
       "id": "mizoram",
@@ -67,7 +99,15 @@
       "lon": 92.8,
       "district": "Mizo Hills",
       "summary": "A hilly state with forested ridges, river valleys and high-rainfall ecosystems.",
-      "officialUrl": "https://mizoram.gov.in/"
+      "officialUrl": "https://mizoram.gov.in/",
+      "culture": {
+        "festival": "Chapchar Kut marks the end of the jhum-clearing season and is celebrated with music and the Cheraw bamboo dance.",
+        "dress": "The puanchei is a colourful traditional wrap, while puan textiles and their patterns are central to Mizo identity.",
+        "photoSearchTerms": [
+          "Mizoram Chapchar Kut Cheraw traditional dress",
+          "Mizo puanchei puan traditional clothing people"
+        ]
+      }
     },
     {
       "id": "nagaland",
@@ -80,7 +120,15 @@
       "lon": 94.5,
       "district": "Naga Hills",
       "summary": "A hill state with diverse elevations, forest habitats and community-managed landscapes.",
-      "officialUrl": "https://nagaland.gov.in/"
+      "officialUrl": "https://nagaland.gov.in/",
+      "culture": {
+        "festival": "The Hornbill Festival showcases the music, dance, crafts, food and heritage of Nagaland’s many Naga communities.",
+        "dress": "Traditional clothing varies by tribe and includes woven shawls with distinctive motifs, wrap skirts, bead necklaces and ceremonial ornaments.",
+        "photoSearchTerms": [
+          "Nagaland Hornbill Festival Naga traditional dress",
+          "Naga traditional shawl attire people"
+        ]
+      }
     },
     {
       "id": "tripura",
@@ -93,7 +141,15 @@
       "lon": 91.6,
       "district": "Tripura Hills and plains",
       "summary": "A landscape of low hills, valleys, rivers and tropical forest remnants.",
-      "officialUrl": "https://tripura.gov.in/"
+      "officialUrl": "https://tripura.gov.in/",
+      "culture": {
+        "festival": "Kharchi Puja and Garia Puja are important celebrations, with Garia Puja associated with prayers for prosperity and a good harvest.",
+        "dress": "The risa, rignai and rikutu are traditional garments among Tripuri communities, known for colourful woven patterns.",
+        "photoSearchTerms": [
+          "Tripura Garia festival traditional dress",
+          "Tripuri Risa Rignai traditional attire people"
+        ]
+      }
     },
     {
       "id": "sikkim",
@@ -106,7 +162,15 @@
       "lon": 88.5,
       "district": "Eastern Himalaya",
       "summary": "A Himalayan state with subtropical valleys, temperate forests, alpine zones and glaciers.",
-      "officialUrl": "https://sikkim.gov.in/"
+      "officialUrl": "https://sikkim.gov.in/",
+      "culture": {
+        "festival": "Losar marks the Tibetan New Year, while Pang Lhabsol honours Mount Khangchendzonga and its cultural significance.",
+        "dress": "The Bakhu or Kho is a traditional garment worn by men and women. Lepcha and other communities also have distinctive woven clothing.",
+        "photoSearchTerms": [
+          "Sikkim Losar festival traditional dress",
+          "Sikkim Bhutia Lepcha traditional attire people"
+        ]
+      }
     },
     {
       "id": "kaziranga",
@@ -1822,7 +1886,15 @@
       "lon": 79.7,
       "district": "Andhra Pradesh",
       "summary": "A state spanning the Eastern Ghats, Deccan plateau, river deltas and long coastal ecosystems.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Sankranti is a major harvest festival, celebrated with rangoli, traditional foods, decorated homes and community gatherings.",
+        "dress": "Women wear sarees including Mangalagiri and Dharmavaram styles; men commonly wear dhoti or pancha with a shirt or kurta.",
+        "photoSearchTerms": [
+          "Andhra Pradesh Sankranti traditional dress people",
+          "Andhra Pradesh traditional saree dhoti attire"
+        ]
+      }
     },
     {
       "id": "bihar",
@@ -1834,7 +1906,15 @@
       "lon": 85.1,
       "district": "Bihar",
       "summary": "A Gangetic plain state shaped by major rivers, wetlands and fertile alluvial landscapes.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Chhath Puja is one of Bihar’s best-known festivals, with prayers offered to the Sun beside rivers and water bodies.",
+        "dress": "Traditional clothing includes Bhagalpuri and Tussar silk sarees for women and dhoti-kurta for men.",
+        "photoSearchTerms": [
+          "Bihar Chhath Puja traditional dress people",
+          "Bihar Bhagalpuri silk traditional attire"
+        ]
+      }
     },
     {
       "id": "chhattisgarh",
@@ -1846,7 +1926,15 @@
       "lon": 81.8,
       "district": "Chhattisgarh",
       "summary": "A central Indian state with extensive forest landscapes, plateaus and river basins.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Bastar Dussehra is a distinctive festival rooted in the traditions of Bastar’s communities; Hareli is another important agricultural celebration.",
+        "dress": "Traditional clothing includes handwoven sarees and garments, with tribal communities wearing distinctive textiles, ornaments and accessories.",
+        "photoSearchTerms": [
+          "Chhattisgarh Bastar Dussehra traditional dress",
+          "Chhattisgarh tribal traditional attire people"
+        ]
+      }
     },
     {
       "id": "goa",
@@ -1858,7 +1946,15 @@
       "lon": 74,
       "district": "Goa",
       "summary": "A western coastal state with the Western Ghats, estuaries, beaches and tropical forests.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Carnival features music, dance and colourful processions, while Shigmo is a major spring festival with folk performances.",
+        "dress": "The Kunbi saree and Pano Bhaju are traditional garments. Goan clothing also reflects its diverse Konkani and other community histories.",
+        "photoSearchTerms": [
+          "Goa Shigmo festival Kunbi saree traditional dress",
+          "Goan traditional attire Kunbi saree people"
+        ]
+      }
     },
     {
       "id": "haryana",
@@ -1870,7 +1966,15 @@
       "lon": 76.1,
       "district": "Haryana",
       "summary": "A north Indian state of plains, semi-arid landscapes and the Aravalli foothills.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Teej is celebrated during the monsoon with swings, folk songs and gatherings; Baisakhi is another important seasonal festival.",
+        "dress": "Women traditionally wear ghagra, kurti and odhni; men may wear dhoti, kurta and turban. Phulkari embroidery is valued.",
+        "photoSearchTerms": [
+          "Haryana Teej festival traditional dress",
+          "Haryanvi traditional attire men women"
+        ]
+      }
     },
     {
       "id": "jharkhand",
@@ -1882,7 +1986,15 @@
       "lon": 85.3,
       "district": "Jharkhand",
       "summary": "A plateau state with forested hills, mineral landscapes and river valleys.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Sarhul celebrates spring and the sal tree, while Karma is an important festival associated with harvest and community life.",
+        "dress": "Traditional clothing includes handwoven sarees, dhoti and gamchha, with distinctive ornaments and styles among Santhal, Munda and Oraon communities.",
+        "photoSearchTerms": [
+          "Jharkhand Sarhul festival traditional dress",
+          "Jharkhand tribal traditional attire people"
+        ]
+      }
     },
     {
       "id": "karnataka-state",
@@ -1894,7 +2006,15 @@
       "lon": 75.7,
       "district": "Karnataka",
       "summary": "A state spanning the Deccan plateau, Western Ghats forests and coastal ecosystems.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Mysuru Dasara is known for cultural performances and processions; Ugadi marks the Kannada New Year.",
+        "dress": "Women wear Mysore silk and Ilkal sarees; men commonly wear panche (dhoti) with a shirt or angavastra.",
+        "photoSearchTerms": [
+          "Karnataka Mysore Dasara traditional dress",
+          "Karnataka Ilkal saree Mysore silk attire"
+        ]
+      }
     },
     {
       "id": "kerala-state",
@@ -1906,7 +2026,15 @@
       "lon": 76.3,
       "district": "Kerala",
       "summary": "A narrow coastal state with the Western Ghats, backwaters and tropical evergreen forests.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Onam is the major harvest festival, celebrated with pookalam, boat races, feasts and traditional performances.",
+        "dress": "The kasavu saree and settu mundu, often cream or white with gold borders, are iconic. Men commonly wear the mundu.",
+        "photoSearchTerms": [
+          "Kerala Onam festival traditional dress kasavu",
+          "Kerala traditional set mundu attire people"
+        ]
+      }
     },
     {
       "id": "madhya-pradesh-state",
@@ -1918,7 +2046,15 @@
       "lon": 78.5,
       "district": "Madhya Pradesh",
       "summary": "A central Indian state with plateau landscapes, river systems and large forest tracts.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Bhagoria is a well-known tribal fair in western Madhya Pradesh; the Khajuraho Dance Festival celebrates classical performance traditions.",
+        "dress": "Traditional attire includes regional sarees and lehengas, dhoti-kurta and distinctive textiles and ornaments among Bhil, Gond and other communities.",
+        "photoSearchTerms": [
+          "Madhya Pradesh Bhagoria festival traditional dress",
+          "Madhya Pradesh tribal traditional attire people"
+        ]
+      }
     },
     {
       "id": "maharashtra",
@@ -1930,7 +2066,15 @@
       "lon": 75.7,
       "district": "Maharashtra",
       "summary": "A large western state spanning the Sahyadris, Deccan plateau and coastal Konkan.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Ganesh Chaturthi is celebrated with devotional music, public festivities and community gatherings; Gudi Padwa marks the Marathi New Year.",
+        "dress": "Women traditionally wear the nauvari saree; men may wear dhoti-kurta and a pheta turban. Paithani silk is celebrated.",
+        "photoSearchTerms": [
+          "Maharashtra Ganesh Chaturthi traditional dress",
+          "Maharashtra nauvari saree pheta traditional attire"
+        ]
+      }
     },
     {
       "id": "odisha",
@@ -1942,7 +2086,15 @@
       "lon": 84.4,
       "district": "Odisha",
       "summary": "An eastern coastal state with mangroves, wetlands, hills and important turtle habitats.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Rath Yatra in Puri is a major festival centred on the chariots of Jagannath, Balabhadra and Subhadra; Raja Parba celebrates the monsoon.",
+        "dress": "Sambalpuri and Bomkai sarees are renowned handloom traditions. Men commonly wear dhoti and kurta.",
+        "photoSearchTerms": [
+          "Odisha Rath Yatra traditional dress people",
+          "Odisha Sambalpuri saree traditional attire"
+        ]
+      }
     },
     {
       "id": "punjab",
@@ -1954,7 +2106,15 @@
       "lon": 75.3,
       "district": "Punjab",
       "summary": "A northwestern alluvial plain state shaped by the Indus tributary river system.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Baisakhi is a major harvest festival and has special importance in Sikh tradition; Bhangra and Giddha are popular folk performances.",
+        "dress": "Women commonly wear salwar kameez with dupatta; men wear kurta-pajama and turban. Phulkari embroidery is distinctive.",
+        "photoSearchTerms": [
+          "Punjab Baisakhi bhangra traditional dress",
+          "Punjabi traditional salwar kameez turban attire"
+        ]
+      }
     },
     {
       "id": "rajasthan-state",
@@ -1966,7 +2126,15 @@
       "lon": 73.8,
       "district": "Rajasthan",
       "summary": "A northwestern state spanning the Thar Desert, Aravalli range and semi-arid ecosystems.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Gangaur celebrates spring and marital devotion, while the Pushkar Fair is known for crafts, cultural gatherings and livestock traditions.",
+        "dress": "Women wear colourful ghagra-choli and odhni; men wear dhoti or angarkha with a safa or pagri. Bandhani and leheriya are well-known textiles.",
+        "photoSearchTerms": [
+          "Rajasthan Gangaur festival traditional dress",
+          "Rajasthani traditional ghagra pagri attire people"
+        ]
+      }
     },
     {
       "id": "tamil-nadu",
@@ -1978,7 +2146,15 @@
       "lon": 78.3,
       "district": "Tamil Nadu",
       "summary": "A southern state with the Eastern and Western Ghats, dry forests and long coastlines.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Pongal is a major harvest festival celebrating gratitude to the Sun, nature and cattle, with sweet pongal and decorated homes.",
+        "dress": "Women traditionally wear sarees including Kanchipuram silk; men wear veshti with an angavastram.",
+        "photoSearchTerms": [
+          "Tamil Nadu Pongal festival traditional dress",
+          "Tamil Nadu Kanchipuram saree veshti attire"
+        ]
+      }
     },
     {
       "id": "telangana",
@@ -1990,7 +2166,15 @@
       "lon": 79,
       "district": "Telangana",
       "summary": "A Deccan plateau state with rocky uplands, river valleys and dry deciduous forests.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Bathukamma is a floral festival celebrated with songs and dances around flower arrangements; Bonalu is another major celebration.",
+        "dress": "Women commonly wear sarees and langa voni; men wear dhoti or kurta. Pochampally ikat and Gadwal textiles are notable.",
+        "photoSearchTerms": [
+          "Telangana Bathukamma festival traditional dress",
+          "Telangana traditional attire Pochampally saree people"
+        ]
+      }
     },
     {
       "id": "uttar-pradesh",
@@ -2002,7 +2186,15 @@
       "lon": 80.9,
       "district": "Uttar Pradesh",
       "summary": "A large Gangetic plain state with major river corridors and diverse wetlands.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Holi is celebrated widely, especially in the Braj region; fairs and festivals along the Ganga are also culturally important.",
+        "dress": "Traditional attire includes sarees, lehengas and salwar kameez; men wear dhoti-kurta or kurta-pajama. Banarasi silk is renowned.",
+        "photoSearchTerms": [
+          "Uttar Pradesh Holi Braj traditional dress",
+          "Uttar Pradesh Banarasi saree traditional attire"
+        ]
+      }
     },
     {
       "id": "uttarakhand-state",
@@ -2014,7 +2206,15 @@
       "lon": 79.1,
       "district": "Uttarakhand",
       "summary": "A Himalayan state with alpine habitats, glaciers, forests and headwater river systems.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Harela celebrates greenery and the monsoon, while Nanda Devi Raj Jat is a major pilgrimage and cultural tradition.",
+        "dress": "Women may wear ghagra and pichora; men wear kurta-pajama or dhoti. Kumaoni pichora is recognised for red and yellow motifs.",
+        "photoSearchTerms": [
+          "Uttarakhand Harela festival traditional dress",
+          "Uttarakhand Kumaoni pichora traditional attire"
+        ]
+      }
     },
     {
       "id": "west-bengal-state",
@@ -2026,7 +2226,15 @@
       "lon": 87.8,
       "district": "West Bengal",
       "summary": "An eastern state from Himalayan foothills to the Ganges delta and Sundarbans.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Durga Puja is celebrated with elaborate pandals, art, music and community gatherings; Poila Boishakh marks the Bengali New Year.",
+        "dress": "Women wear Tant and Baluchari sarees, including red-bordered white sarees; men commonly wear dhoti and kurta or panjabi.",
+        "photoSearchTerms": [
+          "West Bengal Durga Puja traditional dress",
+          "Bengali traditional saree dhoti attire people"
+        ]
+      }
     },
     {
       "id": "delhi",
@@ -2038,7 +2246,15 @@
       "lon": 77.2,
       "district": "Delhi",
       "summary": "A national capital territory with the Yamuna floodplain and the northern Aravalli ridge.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Delhi’s festivals reflect its many communities; Diwali, Eid, Holi and Phool Walon Ki Sair are among its notable celebrations.",
+        "dress": "There is no single Delhi-specific dress. Sarees, salwar kameez, kurta-pajama and regional garments are commonly seen.",
+        "photoSearchTerms": [
+          "Delhi Phool Walon Ki Sair traditional dress",
+          "Delhi traditional attire people India"
+        ]
+      }
     },
     {
       "id": "jammu-kashmir",
@@ -2050,7 +2266,15 @@
       "lon": 75.1,
       "district": "Jammu and Kashmir",
       "summary": "A Himalayan region with mountain valleys, alpine meadows and high-altitude wetlands.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "The Tulip Festival and Baisakhi are seasonal celebrations alongside rich Sufi, folk and harvest traditions.",
+        "dress": "The pheran is a well-known long garment worn by men and women, often with regional embroidery. Styles vary across Jammu and Kashmir.",
+        "photoSearchTerms": [
+          "Kashmir traditional dress pheran people festival",
+          "Jammu Kashmir traditional attire people"
+        ]
+      }
     },
     {
       "id": "ladakh-state",
@@ -2062,7 +2286,15 @@
       "lon": 77.6,
       "district": "Ladakh",
       "summary": "A high-altitude cold desert with trans-Himalayan ecosystems and glacial lakes.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Losar marks the Ladakhi New Year; Hemis Festival is another major cultural event with traditional music and performances.",
+        "dress": "Traditional clothing includes the warm goncha robe and distinctive headwear such as the perak in some communities.",
+        "photoSearchTerms": [
+          "Ladakh Hemis festival traditional dress",
+          "Ladakhi goncha perak traditional attire people"
+        ]
+      }
     },
     {
       "id": "puducherry",
@@ -2074,7 +2306,15 @@
       "lon": 79.8,
       "district": "Puducherry",
       "summary": "A coastal union territory with beaches, estuaries and tropical dry evergreen remnants.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Pongal is widely celebrated, reflecting Tamil harvest traditions; the region also has a distinctive French-influenced heritage.",
+        "dress": "Traditional attire includes Tamil sarees and veshti, alongside garments from the region’s diverse communities.",
+        "photoSearchTerms": [
+          "Puducherry Pongal traditional dress people",
+          "Puducherry Tamil traditional saree veshti"
+        ]
+      }
     },
     {
       "id": "chandigarh",
@@ -2086,7 +2326,15 @@
       "lon": 76.8,
       "district": "Chandigarh",
       "summary": "A planned city territory at the Shivalik foothills.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Baisakhi, Lohri and Teej are celebrated with Punjabi folk music, dance and seasonal gatherings.",
+        "dress": "Traditional attire commonly includes Punjabi salwar kameez and dupatta for women, and kurta-pajama with turban for men.",
+        "photoSearchTerms": [
+          "Chandigarh Baisakhi traditional dress",
+          "Punjabi traditional attire Chandigarh people"
+        ]
+      }
     },
     {
       "id": "andaman-nicobar",
@@ -2098,7 +2346,15 @@
       "lon": 92.7,
       "district": "Andaman and Nicobar Islands",
       "summary": "An island territory with coral reefs, tropical rainforests and coastal biodiversity.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Island festivals reflect Bengali, Tamil, Telugu, Nicobarese and other community traditions. The Island Tourism Festival showcases local arts and culture.",
+        "dress": "There is no single island-wide dress. Community clothing ranges from sarees and dhoti to distinctive Nicobarese ceremonial garments and ornaments.",
+        "photoSearchTerms": [
+          "Nicobar island traditional dress people",
+          "Andaman Nicobar cultural festival traditional attire"
+        ]
+      }
     },
     {
       "id": "lakshadweep",
@@ -2110,7 +2366,15 @@
       "lon": 72.6,
       "district": "Lakshadweep",
       "summary": "A coral atoll territory in the Arabian Sea with reef and lagoon ecosystems.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Eid celebrations are important, alongside folk performances such as Kolkali and Parichakali.",
+        "dress": "Traditional attire includes regional forms of the mundu and saree, with styles shaped by the islands’ cultural and maritime history.",
+        "photoSearchTerms": [
+          "Lakshadweep traditional dress people",
+          "Lakshadweep folk dance traditional attire"
+        ]
+      }
     },
     {
       "id": "daman-diu",
@@ -2122,7 +2386,15 @@
       "lon": 73,
       "district": "Dadra and Nagar Haveli and Daman and Diu",
       "summary": "A western coastal and forested union territory with estuarine and dry deciduous habitats.",
-      "officialUrl": "https://knowindia.india.gov.in/states-uts/"
+      "officialUrl": "https://knowindia.india.gov.in/states-uts/",
+      "culture": {
+        "festival": "Tarpa dance and Adivasi celebrations are important in Dadra and Nagar Haveli, while Daman and Diu reflect Gujarati and coastal festival traditions.",
+        "dress": "Traditional attire includes tribal woven garments and ornaments, alongside Gujarati chaniya choli, sarees and kediyu.",
+        "photoSearchTerms": [
+          "Dadra Nagar Haveli tribal traditional dress",
+          "Daman Diu Gujarati traditional attire people"
+        ]
+      }
     },
     {
       "id": "manas-biosphere",
@@ -2699,7 +2971,15 @@
       "lon": 71.7,
       "district": "Western India",
       "summary": "A western Indian state spanning the Rann of Kutch, the Kathiawar peninsula, coastal plains and the Aravalli and Satpura regions.",
-      "officialUrl": "https://gujaratindia.gov.in/"
+      "officialUrl": "https://gujaratindia.gov.in/",
+      "culture": {
+        "festival": "Navratri is celebrated with Garba, Dandiya Raas and devotional music; Uttarayan is the famous kite festival.",
+        "dress": "Women wear chaniya choli with mirror work; men wear kediyu and dhoti or trousers. Patola and bandhani are celebrated textiles.",
+        "photoSearchTerms": [
+          "Gujarat Navratri garba traditional dress",
+          "Gujarati chaniya choli kediyu traditional attire"
+        ]
+      }
     },
     {
       "id": "himachal-pradesh",
@@ -2712,7 +2992,15 @@
       "lon": 77.2,
       "district": "Western Himalaya",
       "summary": "A Himalayan state with high mountain ranges, alpine meadows, river valleys, temperate forests and major headwater catchments.",
-      "officialUrl": "https://himachal.nic.in/"
+      "officialUrl": "https://himachal.nic.in/",
+      "culture": {
+        "festival": "Kullu Dussehra brings together local deities, processions, music and community gatherings.",
+        "dress": "Traditional clothing includes woollen shawls, the Himachali cap, chola and regional garments, with styles varying across districts.",
+        "photoSearchTerms": [
+          "Himachal Pradesh Kullu Dussehra traditional dress",
+          "Himachali traditional attire cap shawl people"
+        ]
+      }
     }
   ],
   "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
