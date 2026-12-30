@@ -72,6 +72,7 @@ export async function createHeroGlobe(containerId){
     controls.autoRotate=true;
     controls.autoRotateSpeed=0.32;
     element._heroGlobe=world;
+    world.__earthElement=element;
     const resize=()=>{
       const rect=element.getBoundingClientRect();
       if(rect.width>0&&rect.height>0)world.width(Math.round(rect.width)).height(Math.round(rect.height));
@@ -99,13 +100,29 @@ export function waitForEarthReady(hero,onProgress=()=>{},timeoutMs=24000){
   if(hero.__earthReady)return Promise.resolve(true);
   if(!hero.__earthReadyPromise)return Promise.resolve(false);
   onProgress(32,"Rendering the 3D Earth…");
+  const showTextureFallback=()=>{
+    const element=hero.__earthElement;
+    if(!element||element.querySelector(".hero-globe-fallback"))return;
+    console.warn("Homepage Earth texture did not finish loading; showing the local fallback artwork.");
+    const image=document.createElement("img");
+    image.className="hero-globe-fallback";
+    image.src="./assets/images/earth-orbit.svg";
+    image.alt="Earth illustration fallback";
+    element.classList.add("globe-unavailable");
+    element.replaceChildren(image);
+  };
   return Promise.race([
-    hero.__earthReadyPromise.then(ready=>{
-      if(ready)onProgress(96,"3D Earth is ready. Opening the wall magazine…");
-      return Boolean(ready);
-    }),
+    hero.__earthReadyPromise.then(Boolean),
     new Promise(resolve=>setTimeout(()=>resolve(false),timeoutMs))
-  ]);
+  ]).then(ready=>{
+    if(!ready){
+      showTextureFallback();
+      onProgress(96,"Using the local Earth fallback. Opening the wall magazine…");
+      return true;
+    }
+    onProgress(96,"3D Earth is ready. Opening the wall magazine…");
+    return true;
+  });
 }
 
 export async function createGlobe(containerId, features, onSelect){
