@@ -85,7 +85,7 @@ Orang, Raimona and Deepor Beel have two saved Commons photographs each. Other pa
 
 ## Boundaries and labels
 
-State outlines are drawn as ground-clamped Cesium polylines above the imagery layer; India's national outline is drawn separately. State names are displayed as high-contrast Cesium labels at India-scale zoom. The 2019 state reference data is not a current legal boundary source.
+State outlines are drawn as ground-clamped Cesium polylines above the imagery layer; India's national outline is drawn separately. State names are displayed as high-contrast Cesium labels at India-scale zoom. State and UT boundary data is a simplified GADM-derived reference, not an official Survey of India legal boundary source.
 
 
 ### Verified Assam photo additions
@@ -96,3 +96,14 @@ Additional two-photo sets are now saved for:
 - Bornadi Wildlife Sanctuary — emerald dove and great hornbill (Lakhinandan herper, CC BY-SA 4.0).
 
 Panidihing searches Commons with sanctuary and Sivasagar wetland terms. If Commons returns only regional wetlands imagery, the gallery labels it as context rather than claiming it is a site photograph.
+
+
+## Current boundary layers
+
+- **National outline:** Natural Earth Admin-0 country polygons, filtered to India.
+- **State/UT outlines:** A locally hosted, simplified 36-feature GeoJSON generated from the GADM-derived India-administered GeoJSON in `india-in-data/india_maps`.
+- The stored state/UT geometry is simplified for browser rendering (about 90% fewer vertices than the source).
+- The source repository notes GADM-derived map data is for non-commercial use. This student-facing educational wall magazine is non-commercial; retain the source attribution and licence conditions if reusing this dataset.
+- The lines are educational reference overlays, not legal, cadastral or survey-grade boundaries. For official work use Survey of India data.
+
+The state and UT polygons are stored in `data/india-state-ut-boundaries.geojson` so the map does not need to download the large upstream boundary file on every visit.
