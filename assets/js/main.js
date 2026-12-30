@@ -294,10 +294,10 @@ function setupNavigation(){
 function setupSound(){
  const ambient=$("ambientBirds"),ambientButton=$("ambientToggle"),effectsButton=$("effectsToggle");
  ambient.volume=.14;
- soundEffectsEnabled=localStorage.getItem("bg-sound-effects")!=="off";
+ try{soundEffectsEnabled=localStorage.getItem("bg-sound-effects")!=="off"}catch(error){soundEffectsEnabled=true}
  effectsButton.setAttribute("aria-pressed",String(soundEffectsEnabled));
  effectsButton.addEventListener("click",()=>{
-  soundEffectsEnabled=!soundEffectsEnabled;localStorage.setItem("bg-sound-effects",soundEffectsEnabled?"on":"off");
+  soundEffectsEnabled=!soundEffectsEnabled;try{localStorage.setItem("bg-sound-effects",soundEffectsEnabled?"on":"off")}catch(error){}
   effectsButton.setAttribute("aria-pressed",String(soundEffectsEnabled));
   effectsButton.title=soundEffectsEnabled?"Interface sound effects on":"Interface sound effects off";
  });
