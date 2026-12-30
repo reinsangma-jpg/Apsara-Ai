@@ -7,7 +7,9 @@ A GitHub Pages-compatible static educational geography explorer focused on Assam
 - `index.html` — semantic page structure.
 - `assets/css/styles.css` — responsive design system and layout.
 - `assets/js/main.js` — search, filters, cards, navigation and information panels.
-- `assets/js/globe.js` — CesiumJS globe, imagery switching and camera navigation.
+- `assets/js/globe.js` — CesiumJS globe, imagery switching, marker visibility and camera navigation.
+- Image cards open a large modal with a place description, author credit and licence/source links when photo metadata is available.
+- The map region switcher has four modes: Assam, Northeast, India and All India.
 - `data/locations.json` — curated point-reference directory.
 - `assets/images/` — local SVG illustrations.
 - `tools/validate_data.py` — local data validation helper.
@@ -41,6 +43,10 @@ Python is used for local validation only. GitHub Pages serves static files and d
 - DM Sans and Inter are loaded from Google Fonts.
 
 An internet connection is required for these services. Provider attribution is shown by the map interface / Cesium credit display.
+
+## Explore modes
+
+The explorer includes four map filters: Assam, Northeast (all eight Northeastern states), India (selected protected areas outside the Northeast), and All India (all indexed locations). Each mode controls map markers, search results and the location directory.
 
 ## Data limitations
 
