@@ -74,6 +74,7 @@ export async function createGlobe(containerId, features, onSelect){
     entity.featureData=feature;
     markerEntities.set(feature.id,entity);
   });
+  viewer.screenSpaceEventHandler.removeInputAction(C.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
   viewer.screenSpaceEventHandler.setInputAction(event=>{
     const picked=viewer.scene.pick(event.position);
     if(picked&&picked.id&&picked.id.featureData){
