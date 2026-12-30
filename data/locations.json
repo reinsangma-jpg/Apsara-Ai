@@ -1177,7 +1177,35 @@
       "lon": 91,
       "district": "Western Assam",
       "summary": "A UNESCO biosphere reserve spanning riverine grasslands, tropical forests and the Himalayan foothills, with exceptional wildlife diversity.",
-      "officialUrl": "https://www.unesco.org/en/mab"
+      "officialUrl": "https://www.unesco.org/en/mab",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
+          "author": "Sougata Sinha Roy",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "description": "Landscape and biodiversity of Manas National Park, within the Manas Biosphere Reserve.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/River%20landscape%20IMG%2020210306%20100925.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/River%20landscape%20IMG%2020210306%20100925.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:River_landscape_IMG_20210306_100925.jpg",
+          "author": "Bishalsonar47",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Manas River landscape inside Manas National Park, part of the wider biosphere reserve.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Manas%20National%20Park.jpg?width=1200",
+      "imageAuthor": "Sougata Sinha Roy",
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
+      "imageCaption": "Landscape and biodiversity of Manas National Park, within the Manas Biosphere Reserve."
     },
     {
       "id": "nokrek-biosphere",
@@ -1189,7 +1217,35 @@
       "lon": 90.3,
       "district": "Garo Hills",
       "summary": "A biosphere reserve in the Garo Hills, known for evergreen forests, rich biodiversity and the wild citrus gene pool.",
-      "officialUrl": "https://www.unesco.org/en/mab"
+      "officialUrl": "https://www.unesco.org/en/mab",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fungus%20Dead%20Log%20Nokrek%20Daribokgre%20Oct24%20A7CR%2003596.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fungus%20Dead%20Log%20Nokrek%20Daribokgre%20Oct24%20A7CR%2003596.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Fungus_Dead_Log_Nokrek_Daribokgre_Oct24_A7CR_03596.jpg",
+          "author": "Timothy A. Gonsalves",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Fungi on a fallen tree trunk in Nokrek Biosphere Reserve, Daribokgre, Meghalaya.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/C.%20indica%20T%20Nokrek%20West%20Garo%20Hills.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/C.%20indica%20T%20Nokrek%20West%20Garo%20Hills.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:C._indica_T_Nokrek_West_Garo_Hills.jpg",
+          "author": "Dinesh Kumar, Milind Shivratan Ladaniya, Manju Gurjar, Sunil Kumar and Sachin Mendke",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Citrus indica associated with Nokrek Biosphere Reserve, West Garo Hills.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fungus%20Dead%20Log%20Nokrek%20Daribokgre%20Oct24%20A7CR%2003596.jpg?width=1200",
+      "imageAuthor": "Timothy A. Gonsalves",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Fungus_Dead_Log_Nokrek_Daribokgre_Oct24_A7CR_03596.jpg",
+      "imageCaption": "Fungi on a fallen tree trunk in Nokrek Biosphere Reserve, Daribokgre, Meghalaya."
     },
     {
       "id": "nilgiri-biosphere",
@@ -1201,7 +1257,35 @@
       "lon": 76.7,
       "district": "Western Ghats",
       "summary": "India's first biosphere reserve, linking forests across Tamil Nadu, Kerala and Karnataka in the Western Ghats.",
-      "officialUrl": "https://www.unesco.org/en/mab"
+      "officialUrl": "https://www.unesco.org/en/mab",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20biosphere%20reserve.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20biosphere%20reserve.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Nilgiri_biosphere_reserve.jpg",
+          "author": "Akhil p chandra",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Forest landscape of the Nilgiri Biosphere Reserve.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20Biosphere%20Reserve.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Nilgiri_Biosphere_Reserve.jpg",
+          "author": "Anoop K",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Dense forest landscape near Gopinatham within the Nilgiri Biosphere Reserve.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nilgiri%20biosphere%20reserve.jpg?width=1200",
+      "imageAuthor": "Akhil p chandra",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Nilgiri_biosphere_reserve.jpg",
+      "imageCaption": "Forest landscape of the Nilgiri Biosphere Reserve."
     },
     {
       "id": "sundarbans-biosphere",
@@ -1213,7 +1297,35 @@
       "lon": 88.9,
       "district": "Ganges-Brahmaputra delta",
       "summary": "A vast tidal mangrove landscape of creeks, mudflats and estuarine habitats in the lower Ganges delta.",
-      "officialUrl": "https://www.unesco.org/en/mab"
+      "officialUrl": "https://www.unesco.org/en/mab",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20Matla%20River%20at%20Sundarbans%20Biosphere%20Reserve.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20Matla%20River%20at%20Sundarbans%20Biosphere%20Reserve.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Matla_River_at_Sundarbans_Biosphere_Reserve.jpg",
+          "author": "Sudipta sadhukhan",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Matla River in the Sundarbans Biosphere Reserve.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Bengal%20Tiger%20in%20Sundarbans%20National%20Park.jpg?width=1200",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Bengal%20Tiger%20in%20Sundarbans%20National%20Park.jpg?width=700",
+          "source": "https://commons.wikimedia.org/wiki/File:Royal_Bengal_Tiger_in_Sundarbans_National_Park.jpg",
+          "author": "Jayne Stockdale",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Royal Bengal tiger in Sundarbans National Park, within the Sundarbans Biosphere Reserve.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20Matla%20River%20at%20Sundarbans%20Biosphere%20Reserve.jpg?width=1200",
+      "imageAuthor": "Sudipta sadhukhan",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Beautiful_Matla_River_at_Sundarbans_Biosphere_Reserve.jpg",
+      "imageCaption": "Matla River in the Sundarbans Biosphere Reserve."
     },
     {
       "id": "pachmarhi-biosphere",
