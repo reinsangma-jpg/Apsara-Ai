@@ -178,7 +178,8 @@ function paintPhotoPair(pair,feature,photos){
   button.hidden=false;
   const image=document.createElement("img");image.loading="lazy";image.decoding="async";image.src=photo.thumb||photo.url;image.alt=photo.description||feature.name;
   image.onerror=()=>{button.classList.add("photo-unavailable");image.remove()};
-  const cue=document.createElement("span");cue.className="image-cue";cue.textContent="PHOTO "+(index+1)+" ↗";
+  const cue=document.createElement("span");cue.className="image-cue";
+  cue.textContent=photo.scope==="regional-context"?"REGIONAL CONTEXT ↗":photo.scope==="exact-location"?"PLACE PHOTO "+(index+1)+" ↗":"COMMONS MATCH ↗";
   button.append(image,cue);
   button.setAttribute("aria-label","Open photograph "+(index+1)+" for "+feature.name);
   button.onclick=()=>openImageViewer(feature,index);
@@ -306,7 +307,10 @@ function setGalleryPhoto(photo,index){
  if(!photo)return;
  const image=$("imageViewerImage");image.src=photo.url;image.alt=photo.description||currentGalleryFeature.name;
  image.onerror=()=>{image.onerror=null;image.alt="Photograph failed to load"};
- $("imageViewerCredit").textContent="Photo: "+(photo.author||"Author not provided")+" · "+(photo.license||"Check source page for licence")+". "+(photo.description||"")+(photo.scope==="regional-context"?" Regional habitat context; this image is not confirmed inside the protected-area boundary.":"");
+ const scopeNote=photo.scope==="regional-context"
+  ? "Regional context only; this photograph is not confirmed inside the protected-area boundary."
+  : photo.scope==="exact-location"?"Location-specific image record.":"Commons search match; the exact capture location has not been independently confirmed.";
+ $("imageViewerCredit").textContent="Photo: "+(photo.author||"Author not provided")+" · "+(photo.license||"Check source page for licence")+". "+(photo.description||"")+" "+scopeNote;
  $("imageViewerSource").href=photo.source||"https://commons.wikimedia.org/";
  $("imageViewerSource").style.display=photo.source?"inline-flex":"none";
  $("imageViewerLicense").href=photo.licenseUrl||photo.source||"https://commons.wikimedia.org/";
