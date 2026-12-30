@@ -42,3 +42,8 @@ GitHub Pages is static hosting. Python is used only for local/CI validation; it 
 The homepage uses Globe.gl (Three.js) to render the Blue Marble Earth texture independently of the Cesium explorer. This avoids the previous homepage Cesium render-loop failure. The home globe rotates by drag and slow idle rotation, with zoom disabled so its visual size remains fixed.
 
 The main Cesium map supports wheel zoom, trackpad/touch pinch zoom and the visible +/− controls. Right-drag pans and tilts the map. The initial India view is only a starting camera position; users can zoom in and out after the map opens.
+
+
+## Detailed map rendering
+
+The detailed explorer uses Leaflet 1.9.4 with standard browser image tiles rather than Cesium/WebGL. This avoids a blank black map on browsers that have Cesium render-loop or graphics-driver issues. The homepage still uses the separate Globe.gl 3D Earth. The detailed map supports wheel/pinch zoom, drag-to-pan, map markers, local state/UT GeoJSON outlines and a local India national outline. Satellite imagery uses Esri World Imagery, with OpenStreetMap tiles as an automatic fallback if the satellite tile server fails.
