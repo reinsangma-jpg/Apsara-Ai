@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-10";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261230-12";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -578,7 +578,7 @@ function setupControls(){
  $("headerFullscreenBtn").addEventListener("click",()=>{$("explorer").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});setTimeout(toggleFullscreen,350)});
  document.querySelectorAll("[data-imagery]").forEach(button=>button.addEventListener("click",async()=>{
   document.querySelectorAll("[data-imagery]").forEach(x=>x.classList.remove("active"));button.classList.add("active");button.disabled=true;
-  try{$("mapAttribution").textContent=await setImagery(button.dataset.imagery);setStatus("GLOBE READY · "+button.dataset.imagery.toUpperCase())}
+  try{$("mapAttribution").textContent=await setImagery(button.dataset.imagery);setStatus("MAP READY · "+button.dataset.imagery.toUpperCase())}
   catch(error){setStatus("IMAGERY ERROR");$("mapAttribution").textContent=error.message}
   finally{button.disabled=false}
  }));
