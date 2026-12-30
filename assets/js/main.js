@@ -215,8 +215,11 @@ function paintPhotoPair(pair,feature,photos){
   const ring=document.createElement("span");ring.className="photo-loading-ring";ring.setAttribute("aria-label","Loading photograph");
   const cue=document.createElement("span");cue.className="image-cue";cue.textContent="GOOGLE MAPS PHOTO ↗";
   button.append(image,ring,cue);
-  const loaded=()=>{button.classList.add("image-ready");ring.remove()};
-  const failed=()=>{button.classList.add("image-failed");ring.remove();image.remove();const badge=document.createElement("span");badge.className="photo-image-error";badge.textContent="PHOTO UNAVAILABLE";button.append(badge)};
+  let imageTimeout=setTimeout(()=>{
+   if(!button.classList.contains("image-ready")&&!button.classList.contains("image-failed"))failed();
+  },30000);
+  const loaded=()=>{clearTimeout(imageTimeout);button.classList.add("image-ready");ring.remove()};
+  const failed=()=>{clearTimeout(imageTimeout);button.classList.add("image-failed");ring.remove();image.remove();const badge=document.createElement("span");badge.className="photo-image-error";badge.textContent="PHOTO UNAVAILABLE";button.append(badge)};
   image.addEventListener("load",loaded,{once:true});
   image.addEventListener("error",failed,{once:true});
   if(image.complete&&image.naturalWidth>0)loaded();
