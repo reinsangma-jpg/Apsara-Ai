@@ -39,12 +39,6 @@ GitHub Pages is static hosting. Python is used only for local/CI validation; it 
 
 ## Globe controls
 
-The CesiumJS globe is fixed at a single camera height. Drag to rotate the Earth. Zoom, pinch zoom, pan, tilt, zoom buttons and double-click zoom are disabled so the globe keeps a consistent size.
+The homepage uses Globe.gl (Three.js) to render the Blue Marble Earth texture independently of the Cesium explorer. This avoids the previous homepage Cesium render-loop failure. The home globe rotates by drag and slow idle rotation, with zoom disabled so its visual size remains fixed.
 
-State/UT boundaries are drawn from the locally hosted `data/india-state-ut-boundaries.geojson`; the national outline is loaded from Natural Earth. State names are shown as map labels. These layers are educational reference data, not legal or Survey of India boundary records.
-
-## Photographs and image licences
-
-Place photographs are retrieved from the public Wikimedia Commons API directly in the browser. No Google Maps API key, server, or paid image API is required. The site requests two or more reusable photographs per place when available, filters for Creative Commons / public-domain licence metadata, and displays the author, source file and licence in the image viewer. Results load as each card enters the viewport, so the full gallery does not download at once.
-
-Google Images is a search engine, not a blanket image licence. If you find an image through Google, verify its original source and licence before copying it into the site. See [Google's image reuse guidance](https://support.google.com/websearch/answer/29508).
+The main Cesium map supports wheel zoom, trackpad/touch pinch zoom and the visible +/− controls. Right-drag pans and tilts the map. The initial India view is only a starting camera position; users can zoom in and out after the map opens.
