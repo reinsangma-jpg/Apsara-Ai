@@ -200,7 +200,12 @@
       "imageLicense": "CC0 1.0",
       "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "imageSource": "https://commons.wikimedia.org/wiki/File:The_Orang_National_Park.jpg",
-      "imageCaption": "Photograph of Orang National Park, Assam."
+      "imageCaption": "Photograph of Orang National Park, Assam.",
+      "photoSearchTerms": [
+        "Orang National Park Assam",
+        "Orang Tiger Reserve rhinoceros",
+        "Orang National Park birds grassland"
+      ]
     },
     {
       "id": "dibru-saikhowa",
@@ -258,7 +263,12 @@
       "imageLicense": "CC BY-SA 4.0",
       "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "imageSource": "https://commons.wikimedia.org/wiki/File:Singi_stream_in_Raimona_NP.jpg",
-      "imageCaption": "A stream in Raimona National Park."
+      "imageCaption": "A stream in Raimona National Park.",
+      "photoSearchTerms": [
+        "Raimona National Park Assam",
+        "Raimona National Park wildlife",
+        "Kokrajhar Assam forest wildlife"
+      ]
     },
     {
       "id": "dehing-patkai",
@@ -324,7 +334,12 @@
       "lon": 90.28,
       "district": "Kokrajhar and Dhubri region",
       "summary": "A protected hill-forest landscape in western Assam.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "photoSearchTerms": [
+        "Chakrashila Wildlife Sanctuary golden langur",
+        "Chakrashila Assam forest wildlife",
+        "Kokrajhar Assam forest golden langur"
+      ]
     },
     {
       "id": "bornadi",
@@ -336,7 +351,12 @@
       "lon": 91.73,
       "district": "Udalguri",
       "summary": "A foothill sanctuary along the Bhutan border, with forest and grassland habitats.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "photoSearchTerms": [
+        "Bornadi Wildlife Sanctuary Assam",
+        "Bornadi forest Udalguri Assam",
+        "Bhutan foothills Assam forest"
+      ]
     },
     {
       "id": "sonai-rupai",
@@ -348,7 +368,12 @@
       "lon": 92.5,
       "district": "Sonitpur",
       "summary": "A foothill protected landscape in northern Assam.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "photoSearchTerms": [
+        "Sonai Rupai Wildlife Sanctuary Assam",
+        "Sonai Rupai forest Sonitpur",
+        "Sonitpur Assam foothill forest"
+      ]
     },
     {
       "id": "garampani",
@@ -360,7 +385,12 @@
       "lon": 93.98,
       "district": "Karbi Anglong",
       "summary": "A forested protected area in the Karbi Anglong hill region.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "photoSearchTerms": [
+        "Garampani Wildlife Sanctuary Karbi Anglong",
+        "Karbi Anglong forest wildlife",
+        "Karbi Anglong Assam evergreen forest"
+      ]
     },
     {
       "id": "amchang",
@@ -372,7 +402,12 @@
       "lon": 91.84,
       "district": "Kamrup Metropolitan",
       "summary": "A forested hill landscape on the eastern edge of the Guwahati urban region.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "photoSearchTerms": [
+        "Amchang Wildlife Sanctuary Assam",
+        "Amchang forest Guwahati",
+        "Guwahati Assam hill forest wildlife"
+      ]
     },
     {
       "id": "panidihing",
@@ -384,7 +419,12 @@
       "lon": 94.47,
       "district": "Sivasagar",
       "summary": "A wetland and floodplain sanctuary in the Brahmaputra valley.",
-      "officialUrl": "https://forest.assam.gov.in/"
+      "officialUrl": "https://forest.assam.gov.in/",
+      "photoSearchTerms": [
+        "Panidihing Bird Sanctuary Assam",
+        "Pani Dihing Sivasagar wetland",
+        "Sivasagar Assam migratory birds wetland"
+      ]
     },
     {
       "id": "deepor-beel",
@@ -424,7 +464,12 @@
       "imageLicense": "CC BY-SA 4.0",
       "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "imageSource": "https://commons.wikimedia.org/wiki/File:Deepor_beel.jpg",
-      "imageCaption": "View of Deepor Beel, an avian wetland in Assam."
+      "imageCaption": "View of Deepor Beel, an avian wetland in Assam.",
+      "photoSearchTerms": [
+        "Deepor Beel Assam",
+        "Dipor Bil Guwahati birds",
+        "Deepor Beel Ramsar wetland"
+      ]
     },
     {
       "id": "namdapha",
