@@ -119,7 +119,41 @@
       "district": "Golaghat, Nagaon, Sonitpur and Biswanath",
       "summary": "A protected floodplain landscape in the Brahmaputra valley, internationally recognised for its conservation importance.",
       "officialUrl": "https://whc.unesco.org/en/list/337/",
-      "googleMapsQuery": "Kaziranga National Park, Assam, India"
+      "googleMapsQuery": "Kaziranga National Park, Assam, India",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Kaziranga-National-Park-in-Assam.webp",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Kaziranga-National-Park-in-Assam.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Kaziranga-National-Park-in-Assam.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaziranga-National-Park-in-Assam.webp",
+          "author": "Assam Higher Secondary Council",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Assam Higher Secondary Council",
+          "displayName": "Kaziranga-National-Park-in-Assam.webp",
+          "description": "Indian rhinoceroses grazing in Kaziranga National Park, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Sunrise_in_Kaziranga_National_Park%2C_Assam.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Sunrise_in_Kaziranga_National_Park%2C_Assam.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Sunrise_in_Kaziranga_National_Park,_Assam.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunrise_in_Kaziranga_National_Park,_Assam.jpg",
+          "author": "Prashantb wiki",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Prashantb wiki",
+          "displayName": "Sunrise in Kaziranga National Park, Assam.jpg",
+          "description": "Sunrise over the grasslands of Kaziranga National Park.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Kaziranga-National-Park-in-Assam.webp",
+      "imageAuthor": "Assam Higher Secondary Council",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Kaziranga-National-Park-in-Assam.webp",
+      "imageCaption": "Indian rhinoceroses grazing in Kaziranga National Park, Assam."
     },
     {
       "id": "manas",
@@ -132,7 +166,41 @@
       "district": "Western Assam, along the Bhutan border",
       "summary": "A Himalayan foothill landscape of forests, grasslands and river systems. Manas is also a UNESCO World Heritage property.",
       "officialUrl": "https://whc.unesco.org/en/list/338/",
-      "googleMapsQuery": "Manas National Park, Assam, India"
+      "googleMapsQuery": "Manas National Park, Assam, India",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Manas_National_Park.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Manas_National_Park.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
+          "author": "Sougata Sinha Roy",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "Sougata Sinha Roy",
+          "displayName": "Manas National Park.jpg",
+          "description": "Entrance to Manas National Park, Baksa, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Elephant_in_manas.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/31/Elephant_in_manas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Elephant_in_manas.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_in_manas.jpg",
+          "author": "AnanyaDolly",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "AnanyaDolly",
+          "displayName": "Elephant in manas.jpg",
+          "description": "An elephant photographed inside Manas National Park, Assam.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Manas_National_Park.jpg",
+      "imageAuthor": "Sougata Sinha Roy",
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Manas_National_Park.jpg",
+      "imageCaption": "Entrance to Manas National Park, Baksa, Assam."
     },
     {
       "id": "nameri",
@@ -145,7 +213,41 @@
       "district": "Sonitpur",
       "summary": "A protected forest and river landscape in the Eastern Himalayan foothills.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Nameri National Park, Assam, India"
+      "googleMapsQuery": "Nameri National Park, Assam, India",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Nameri_river.jpg/1280px-Nameri_river.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Nameri_river.jpg/1280px-Nameri_river.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Nameri_river.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nameri_river.jpg",
+          "author": "Diganta Talukdar",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Diganta Talukdar",
+          "displayName": "Nameri river.jpg",
+          "description": "River patrolling by forest guards at Nameri National Park.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Jia_Bhoroli_river_at_Nameri.jpg/1280px-Jia_Bhoroli_river_at_Nameri.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Jia_Bhoroli_river_at_Nameri.jpg/1280px-Jia_Bhoroli_river_at_Nameri.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Jia_Bhoroli_river_at_Nameri.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jia_Bhoroli_river_at_Nameri.jpg",
+          "author": "Drashokk",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Drashokk",
+          "displayName": "Jia Bhoroli river at Nameri.jpg",
+          "description": "A view of the Jia Bhoroli River in Nameri National Park.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Nameri_river.jpg/1280px-Nameri_river.jpg",
+      "imageAuthor": "Diganta Talukdar",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Nameri_river.jpg",
+      "imageCaption": "River patrolling by forest guards at Nameri National Park."
     },
     {
       "id": "orang",
@@ -158,7 +260,41 @@
       "district": "Darrang and Sonitpur",
       "summary": "A protected floodplain landscape on the north bank of the Brahmaputra.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Orang National Park, Assam, India"
+      "googleMapsQuery": "Orang National Park, Assam, India",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Greater_one-horned_rhinoceros.jpg/1280px-Greater_one-horned_rhinoceros.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Greater_one-horned_rhinoceros.jpg/1280px-Greater_one-horned_rhinoceros.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Greater_one-horned_rhinoceros.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greater_one-horned_rhinoceros.jpg",
+          "author": "Nejib Ahmed",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Nejib Ahmed",
+          "displayName": "Greater one-horned rhinoceros.jpg",
+          "description": "A greater one-horned rhinoceros in Orang Tiger Reserve, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Bengal_Florican_wiki.jpg/640px-Bengal_Florican_wiki.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Bengal_Florican_wiki.jpg/640px-Bengal_Florican_wiki.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Bengal_Florican_wiki.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bengal_Florican_wiki.jpg",
+          "author": "Nejib Ahmed",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Nejib Ahmed",
+          "displayName": "Bengal Florican wiki.jpg",
+          "description": "Bengal florican recorded at Orang National Park, Assam.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Greater_one-horned_rhinoceros.jpg/1280px-Greater_one-horned_rhinoceros.jpg",
+      "imageAuthor": "Nejib Ahmed",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Greater_one-horned_rhinoceros.jpg",
+      "imageCaption": "A greater one-horned rhinoceros in Orang Tiger Reserve, Assam."
     },
     {
       "id": "dibru-saikhowa",
@@ -171,7 +307,41 @@
       "district": "Dibrugarh and Tinsukia",
       "summary": "A riverine and wetland landscape associated with the Brahmaputra and its tributary systems.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Dibru-Saikhowa National Park, Assam, India"
+      "googleMapsQuery": "Dibru-Saikhowa National Park, Assam, India",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/DIBRU_SAIKHOWA.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/97/DIBRU_SAIKHOWA.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:DIBRU_SAIKHOWA.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:DIBRU_SAIKHOWA.jpg",
+          "author": "Hiranmoy Boruah",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Hiranmoy Boruah",
+          "displayName": "DIBRU SAIKHOWA.jpg",
+          "description": "A landscape view of Dibru-Saikhowa National Park.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dibru-Saikhowa_National_Park_%282%29.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Dibru-Saikhowa_National_Park_%282%29.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:Dibru-Saikhowa_National_Park_(2).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dibru-Saikhowa_National_Park_(2).jpg",
+          "author": "Flickr contributor dibrusoikhuwa",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "Flickr contributor dibrusoikhuwa",
+          "displayName": "Dibru-Saikhowa National Park (2).jpg",
+          "description": "A landscape photograph from Dibru-Saikhowa National Park.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/97/DIBRU_SAIKHOWA.jpg",
+      "imageAuthor": "Hiranmoy Boruah",
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:DIBRU_SAIKHOWA.jpg",
+      "imageCaption": "A landscape view of Dibru-Saikhowa National Park."
     },
     {
       "id": "raimona",
@@ -184,7 +354,41 @@
       "district": "Kokrajhar",
       "summary": "A forested protected landscape in western Assam adjoining the transboundary forest region of Bhutan.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Raimona National Park, Assam, India"
+      "googleMapsQuery": "Raimona National Park, Assam, India",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Wild_elephant_Raimona_National_Park.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Wild_elephant_Raimona_National_Park.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Wild_elephant_Raimona_National_Park.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wild_elephant_Raimona_National_Park.jpg",
+          "author": "Panjit basumatary",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Panjit basumatary",
+          "displayName": "Wild elephant Raimona National Park.jpg",
+          "description": "An Asian elephant herd in Raimona National Park.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Singi_stream_in_Raimona_NP.jpg/1280px-Singi_stream_in_Raimona_NP.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Singi_stream_in_Raimona_NP.jpg/1280px-Singi_stream_in_Raimona_NP.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Singi_stream_in_Raimona_NP.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Singi_stream_in_Raimona_NP.jpg",
+          "author": "Panjit basumatary",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Panjit basumatary",
+          "displayName": "Singi stream in Raimona NP.jpg",
+          "description": "The Singi stream in Raimona National Park.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Wild_elephant_Raimona_National_Park.jpg",
+      "imageAuthor": "Panjit basumatary",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Wild_elephant_Raimona_National_Park.jpg",
+      "imageCaption": "An Asian elephant herd in Raimona National Park."
     },
     {
       "id": "dehing-patkai",
@@ -197,7 +401,41 @@
       "district": "Dibrugarh and Tinsukia",
       "summary": "A lowland rainforest landscape in eastern Assam, part of the wider Dehing-Patkai forest region.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Dehing Patkai National Park, Assam, India"
+      "googleMapsQuery": "Dehing Patkai National Park, Assam, India",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dehing_Patkai.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Dehing_Patkai.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:Dehing_Patkai.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dehing_Patkai.jpg",
+          "author": "Trideep Dutta Photography",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Trideep Dutta Photography",
+          "displayName": "Dehing Patkai.jpg",
+          "description": "A rainforest landscape in Dehing Patkai, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Silver_Breasted_Broadbill_DSCN9380_01.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Silver_Breasted_Broadbill_DSCN9380_01.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:Silver_Breasted_Broadbill_DSCN9380_01.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silver_Breasted_Broadbill_DSCN9380_01.jpg",
+          "author": "Rohit Naniwadekar",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Rohit Naniwadekar",
+          "displayName": "Silver Breasted Broadbill DSCN9380 01.jpg",
+          "description": "A silver-breasted broadbill photographed near Kotholguri in Dehing Patkai Wildlife Sanctuary.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dehing_Patkai.jpg?width=1280",
+      "imageAuthor": "Trideep Dutta Photography",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Dehing_Patkai.jpg",
+      "imageCaption": "A rainforest landscape in Dehing Patkai, Assam."
     },
     {
       "id": "pobitora",
@@ -210,7 +448,41 @@
       "district": "Morigaon",
       "summary": "A small Brahmaputra floodplain sanctuary containing grassland and wetland habitats.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Pobitora Wildlife Sanctuary, Assam, India"
+      "googleMapsQuery": "Pobitora Wildlife Sanctuary, Assam, India",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pobitora_Wildlife_Sanctuary%2C_Assam.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Pobitora_Wildlife_Sanctuary%2C_Assam.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary,_Assam.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary,_Assam.jpg",
+          "author": "BhuyanBhaskar",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "BhuyanBhaskar",
+          "displayName": "Pobitora Wildlife Sanctuary, Assam.jpg",
+          "description": "Pobitora Wildlife Sanctuary in Morigaon district, Assam.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pobitora_Wildlife_Sanctuary%2C_Assam_%281%29.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Pobitora_Wildlife_Sanctuary%2C_Assam_%281%29.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary,_Assam_(1).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary,_Assam_(1).jpg",
+          "author": "BhuyanBhaskar",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "BhuyanBhaskar",
+          "displayName": "Pobitora Wildlife Sanctuary, Assam (1).jpg",
+          "description": "A second view of Pobitora Wildlife Sanctuary.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pobitora_Wildlife_Sanctuary%2C_Assam.jpg?width=1280",
+      "imageAuthor": "BhuyanBhaskar",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary,_Assam.jpg",
+      "imageCaption": "Pobitora Wildlife Sanctuary in Morigaon district, Assam."
     },
     {
       "id": "hoollongapar",
@@ -223,7 +495,41 @@
       "district": "Jorhat",
       "summary": "An isolated evergreen forest sanctuary in Upper Assam, known for its primate habitat.",
       "officialUrl": "https://forest.assam.gov.in/",
-      "googleMapsQuery": "Hoollongapar Gibbon Wildlife Sanctuary, Assam, India"
+      "googleMapsQuery": "Hoollongapar Gibbon Wildlife Sanctuary, Assam, India",
+      "images": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary%2C_Jorhat_-_Assam.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary%2C_Jorhat_-_Assam.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary,_Jorhat_-_Assam.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary,_Jorhat_-_Assam.jpg",
+          "author": "কুমুদ ঘোষ",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "কুমুদ ঘোষ",
+          "displayName": "A male Western Hoolock Gibbon from Hoollongapar Gibbon Sanctuary, Jorhat - Assam.jpg",
+          "description": "A male Western hoolock gibbon in Hoollongapar Gibbon Sanctuary, Jorhat.",
+          "scope": "exact-location"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Northern_Pig-tailed_Macaque_%28Macaca_leonina%29.jpg?width=1280",
+          "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Northern_Pig-tailed_Macaque_%28Macaca_leonina%29.jpg?width=1280",
+          "source": "https://commons.wikimedia.org/wiki/File:Northern_Pig-tailed_Macaque_(Macaca_leonina).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Pig-tailed_Macaque_(Macaca_leonina).jpg",
+          "author": "Wikimedia Commons contributor",
+          "license": "Check source file",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Northern_Pig-tailed_Macaque_(Macaca_leonina).jpg",
+          "credit": "Wikimedia Commons contributor",
+          "displayName": "Northern Pig-tailed Macaque (Macaca leonina).jpg",
+          "description": "A northern pig-tailed macaque recorded in Hoollongapar Gibbon Sanctuary.",
+          "scope": "exact-location"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary%2C_Jorhat_-_Assam.jpg?width=1280",
+      "imageAuthor": "কুমুদ ঘোষ",
+      "imageLicense": "CC BY 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary,_Jorhat_-_Assam.jpg",
+      "imageCaption": "A male Western hoolock gibbon in Hoollongapar Gibbon Sanctuary, Jorhat."
     },
     {
       "id": "chakrashila",
@@ -1086,5 +1392,5 @@
   "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
   "imagePolicy": "Wikimedia Commons photos are displayed with per-file author, source and licence. Other locations are looked up dynamically through the Commons API. If only regional habitat photographs are available, the UI marks them as context photographs rather than claiming they depict the exact protected area.",
   "photoPolicy": "Google Maps photos are displayed only from live Places API responses and with author attributions. No Google Maps photos are scraped, copied, or stored in this repository.",
-  "photoProvider": "Google Maps Places API (New), loaded live when a restricted Google Maps Platform API key is configured. Photo URLs and photo objects are not persisted."
+  "photoProvider": "Static, directly hosted Wikimedia Commons media URLs; no client-side image search API or key is required. Each preloaded photo retains its source page, author and licence. Do not imply that a regional wildlife image was taken at a protected area unless the source page says so."
 }
