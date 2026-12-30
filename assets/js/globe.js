@@ -67,7 +67,9 @@ export async function createGlobe(containerId, features, onSelect){
       selectFeature(picked.id.featureData.id,onSelect);
     }
   },C.ScreenSpaceEventType.LEFT_CLICK);
-  flyTo(22.5,79,4300000);
+  // Start with a straight-down view over central India. A shallow pitch at this altitude
+  // points the camera towards the horizon, which leaves the Earth cropped at the bottom.
+  flyTo(22.5,79,4000000,-90);
   return viewer;
 }
 
@@ -87,12 +89,12 @@ export async function setImagery(kind){
   return option.label;
 }
 
-export function flyTo(lat,lon,height=500000){
+export function flyTo(lat,lon,height=500000,pitch=-88){
   if(!viewer) return;
   const C=window.Cesium;
   viewer.camera.flyTo({
     destination:C.Cartesian3.fromDegrees(lon,lat,height),
-    orientation:{heading:0,pitch:C.Math.toRadians(-52),roll:0},
+    orientation:{heading:0,pitch:C.Math.toRadians(pitch),roll:0},
     duration:1.8
   });
 }
@@ -109,7 +111,7 @@ export function selectFeature(id,onSelect){
   onSelect(entity.featureData);
   const p=entity.featureData;
   const altitude=p.type==="Country"?4300000:p.type==="State"?1100000:Math.max(85000,p.state==="Assam"?125000:180000);
-  flyTo(p.lat,p.lon,altitude);
+  flyTo(p.lat,p.lon,altitude,-88);
 }
 
 export function setVisibleFeatures(ids){
@@ -127,11 +129,11 @@ export function resetGlobe(){
   if(!viewer) return;
   selectedId=null;
   viewer.selectedEntity=undefined;
-  flyTo(22.5,79,4300000);
+  flyTo(22.5,79,4000000,-90);
 }
 export function zoomIn(){if(viewer)viewer.camera.zoomIn(180000)}
 export function zoomOut(){if(viewer)viewer.camera.zoomOut(180000)}
-export function flyToIndia(){flyTo(22.5,79,4300000)}
-export function flyToAssam(){flyTo(26.2,92.8,700000)}
-export function flyToNortheast(){flyTo(26.4,93.2,1750000)}
+export function flyToIndia(){flyTo(22.5,79,4000000,-90)}
+export function flyToAssam(){flyTo(26.2,92.8,700000,-88)}
+export function flyToNortheast(){flyTo(26.4,93.2,1750000,-90)}
 export function getViewer(){return viewer}
