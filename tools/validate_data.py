@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "locations.json"
+BOUNDARIES_FILE = ROOT / "data" / "india-state-ut-boundaries.geojson"
 
 
 def main() -> int:
@@ -55,24 +56,34 @@ def main() -> int:
         if not isinstance(feature.get("summary"), str) or not feature.get("summary", "").strip():
             errors.append(f"{label}: summary must be non-empty text")
 
-        if feature.get("image"):
-            for key in ("imageAuthor", "imageLicense", "imageLicenseUrl", "imageSource"):
-                if not feature.get(key):
-                    errors.append(f"{label}: image is missing '{key}' attribution metadata")
+        protected_types = {"National Park", "Wildlife Sanctuary", "Wetland", "Biosphere Reserve", "Biodiversity Hotspot"}
+        if feature.get("type") in protected_types and not feature.get("googleMapsQuery"):
+            errors.append(f"{label}: missing Google Maps photo search query")
 
-        images = feature.get("images", [])
-        if not isinstance(images, list):
-            errors.append(f"{label}: 'images' must be a list")
-        else:
-            for image_index, image in enumerate(images, start=1):
-                if not isinstance(image, dict):
-                    errors.append(f"{label}: image {image_index} must be an object")
-                    continue
-                for key in ("url", "thumb", "source", "author", "license", "licenseUrl", "description", "scope"):
-                    if not image.get(key):
-                        errors.append(f"{label}: image {image_index} is missing '{key}'")
-                if image.get("scope") not in ("exact-location", "regional-context", "location-search"):
-                    errors.append(f"{label}: image {image_index} has an unknown scope")
+    try:
+        boundary_payload = json.loads(BOUNDARIES_FILE.read_text(encoding="utf-8"))
+        boundary_features = boundary_payload.get("features", [])
+    except (OSError, json.JSONDecodeError) as exc:
+        boundary_features = []
+        errors.append(f"cannot read state/UT boundary file: {exc}")
+
+    boundary_names = [
+        item.get("properties", {}).get("name")
+        for item in boundary_features
+        if isinstance(item, dict)
+    ]
+    if len(boundary_features) != 36:
+        errors.append(f"state/UT boundary file must contain 36 features; found {len(boundary_features)}")
+    if len(set(boundary_names)) != len(boundary_names):
+        errors.append("state/UT boundary file contains duplicate names")
+
+    def normalise(value):
+        return "".join(ch.lower() for ch in str(value or "") if ch.isalnum())
+
+    state_names = [feature.get("name") for feature in features if isinstance(feature, dict) and feature.get("type") == "State"]
+    unmatched = [name for name in state_names if normalise(name) not in {normalise(item) for item in boundary_names}]
+    if unmatched:
+        errors.append("state/UT names missing from boundary file: " + ", ".join(unmatched))
 
     if errors:
         print("DATA VALIDATION FAILED")
@@ -82,7 +93,8 @@ def main() -> int:
 
     print(f"OK: validated {len(features)} location records.")
     print(f"OK: {len(seen_ids)} unique location IDs.")
-    print("Reminder: coordinates are indicative points; official boundary polygons are not included.")
+    print(f"OK: {len(boundary_features)} state/UT boundary features.")
+    print("Reminder: point coordinates and boundary overlays are educational references, not legal survey records.")
     return 0
 
 
