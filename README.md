@@ -51,3 +51,19 @@ The explorer includes four map filters: Assam, Northeast (all eight Northeastern
 ## Data limitations
 
 The included coordinates are approximate point references for educational exploration. They are not official surveyed coordinates or protected-area boundary polygons. Photographs sourced from Wikimedia Commons are credited with author names, source pages and licence links in the image viewer. Locations without a selected photograph use a clearly labelled habitat illustration instead. No live satellite monitoring, AI image analysis, elevation terrain provider, or legal boundary dataset is connected in this version. Add verified official datasets before presenting boundary, area, species inventory or conservation claims as authoritative.
+
+## Extended explorer features
+
+- The location index includes Indian states and union territories, national parks, wildlife sanctuaries, wetlands, biosphere reserves and biodiversity-hotspot reference points.
+- The image viewer queries Wikimedia Commons for additional location photographs when a place is opened. Individual source and licence metadata are displayed when supplied by Commons. Image availability depends on the external Commons API and network access.
+- Administrative boundary overlays use Natural Earth country outlines and the India States 2019 GeoJSON dataset. These are educational map overlays, not legal survey records. The state dataset predates some administrative changes; check authoritative Survey of India data for current legal boundaries.
+- State labels appear when the globe is zoomed into the Indian region.
+- Morning bird ambience is user-initiated because modern browsers block unsolicited autoplay. Once started, it loops while the page remains open. Interface click tones can be switched off separately.
+- Python is used for local/CI data validation. GitHub Pages remains a static hosting platform and does not execute Python as a server.
+
+### External data and media references
+
+- Country boundaries: Natural Earth, public-domain cartographic data.
+- State boundaries: [India States 2019 GeoJSON](https://github.com/india-in-data/india-states-2019).
+- Morning ambience: “Birdsong morning 01” by Matutinho, CC BY-SA 4.0, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Birdsong_morning_01.ogg).
+- Location photographs: Wikimedia Commons API, with author and licence metadata shown per result where available.
