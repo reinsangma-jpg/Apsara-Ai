@@ -1,4 +1,4 @@
-import {createGlobe,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast} from "./globe.js";
+import {createGlobe,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -7,6 +7,10 @@ let regionMode="all";
 let slideIndex=0;
 let slideTimer=null;
 let lastFocusedElement=null;
+let soundEffectsEnabled=true;
+let galleryRequestId=0;
+let currentGalleryFeature=null;
+let currentGalleryImages=[];
 
 const slides=[
  ["GEOGRAPHICAL INTELLIGENCE · 01","Explore India's diverse mountain ecosystems.","From Himalayan ranges to the highlands of Northeast India."],
@@ -67,11 +71,16 @@ function updatePanel(feature){
  document.querySelectorAll(".location-item").forEach(b=>b.classList.toggle("active",b.dataset.id===feature.id));
 }
 function filterStateOptions(){
+ const select=$("stateFilter");
+ const known=new Set([...select.options].map(option=>option.value));
+ [...new Set(features.filter(x=>x.type==="State").map(x=>x.state))].sort((a,b)=>a.localeCompare(b)).forEach(state=>{
+  if(!known.has(state)){const option=document.createElement("option");option.value=state;option.textContent=state;select.append(option)}
+ });
  const available=new Set(regionFeatures().map(x=>x.state));
- [...$("stateFilter").options].forEach(option=>{
+ [...select.options].forEach(option=>{
   option.hidden=option.value!=="all"&&!available.has(option.value);
  });
- if($("stateFilter").value!=="all"&&!available.has($("stateFilter").value))$("stateFilter").value="all";
+ if(select.value!=="all"&&!available.has(select.value))select.value="all";
 }
 function makeLocationButton(feature){
  const button=document.createElement("button");
@@ -194,25 +203,71 @@ function renderSearch(){
  });
  box.classList.add("open");
 }
-function openImageViewer(feature){
- lastFocusedElement=document.activeElement;
- const hasPhoto=Boolean(feature.image);
- const image=$("imageViewerImage");
- image.src=featureImage(feature);
- image.alt=hasPhoto?(feature.imageCaption||feature.name):"Illustrative habitat artwork for "+feature.name;
+function cleanCommonsText(value){
+ const node=document.createElement("div");node.innerHTML=value||"";return (node.textContent||node.innerText||"").trim();
+}
+function setGalleryPhoto(photo,index){
+ const image=$("imageViewerImage");image.src=photo.url;image.alt=photo.description||currentGalleryFeature.name;
  image.onerror=()=>{image.onerror=null;image.src=placeholderImage};
+ $("imageViewerCredit").textContent="Photo: "+(photo.author||"Author not specified")+" · "+(photo.license||"See source page for licence")+". "+(photo.description||"");
+ $("imageViewerSource").href=photo.source||"https://commons.wikimedia.org/";
+ $("imageViewerSource").style.display=photo.source?"inline-flex":"none";
+ $("imageViewerLicense").href=photo.licenseUrl||photo.source||"https://commons.wikimedia.org/";
+ $("imageViewerLicense").textContent=(photo.license||"Licence details")+" ↗";
+ $("galleryThumbnails").querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===index));
+}
+async function fetchCommonsGallery(feature,requestId){
+ const query=feature.name+" "+(feature.state||"India");
+ const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(query)+"&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1200&format=json&origin=*";
+ try{
+  const response=await fetch(endpoint,{headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("Wikimedia Commons returned "+response.status);
+  const payload=await response.json();
+  if(requestId!==galleryRequestId)return;
+  const pages=Object.values(payload.query?.pages||{});
+  const photos=pages.map(page=>{
+   const info=page.imageinfo?.[0];if(!info)return null;
+   const meta=info.extmetadata||{};
+   return {url:info.thumburl||info.url,thumb:info.thumburl||info.url,source:info.descriptionurl||"https://commons.wikimedia.org/",author:cleanCommonsText(meta.Artist?.value||meta.Credit?.value||""),license:cleanCommonsText(meta.LicenseShortName?.value||"See source page"),licenseUrl:meta.LicenseUrl?.value||info.descriptionurl||"",description:cleanCommonsText(meta.ImageDescription?.value||page.title||feature.name)};
+  }).filter(photo=>photo.url);
+  const seen=new Set(currentGalleryImages.map(photo=>photo.url));
+  photos.forEach(photo=>{if(!seen.has(photo.url)){seen.add(photo.url);currentGalleryImages.push(photo)}});
+  if(requestId!==galleryRequestId)return;
+  renderGalleryThumbnails();
+  $("galleryStatus").textContent=currentGalleryImages.length>=2
+   ? currentGalleryImages.length+" photographs available · select a thumbnail to view."
+   : "Only "+currentGalleryImages.length+" usable photograph(s) were found for this search. Try another place name.";
+ }catch(error){
+  if(requestId!==galleryRequestId)return;
+  $("galleryStatus").textContent="Additional photographs could not load. Check your connection; the saved location image remains available.";
+ }
+}
+function renderGalleryThumbnails(){
+ const tray=$("galleryThumbnails");tray.replaceChildren();
+ currentGalleryImages.forEach((photo,index)=>{
+  const button=document.createElement("button");button.type="button";button.className=index===0?"active":"";
+  button.setAttribute("aria-label","View photograph "+(index+1));
+  const img=document.createElement("img");img.loading="lazy";img.src=photo.thumb;img.alt=photo.description||"Location photograph";
+  img.onerror=()=>button.remove();button.append(img);
+  button.addEventListener("click",()=>setGalleryPhoto(photo,index));tray.append(button);
+ });
+}
+function openImageViewer(feature){
+ lastFocusedElement=document.activeElement;currentGalleryFeature=feature;currentGalleryImages=[];galleryRequestId++;
+ const requestId=galleryRequestId;
+ const hasPhoto=Boolean(feature.image);
+ if(hasPhoto)currentGalleryImages.push({url:feature.image,thumb:feature.image,source:feature.imageSource||"",author:feature.imageAuthor||"Wikimedia Commons contributor",license:feature.imageLicense||"See source page",licenseUrl:feature.imageLicenseUrl||feature.imageSource||"",description:feature.imageCaption||feature.summary});
+ else currentGalleryImages.push({url:placeholderImage,thumb:placeholderImage,source:"",author:"",license:"Illustration",licenseUrl:"",description:"Illustrative habitat artwork only; not a site photograph."});
  $("imageViewerRegion").textContent=(feature.type+" · "+feature.state).toUpperCase();
  $("imageViewerTitle").textContent=feature.name;
  $("imageViewerDescription").textContent=feature.summary;
- $("imageViewerCredit").textContent=hasPhoto
-  ? "Photo: "+(feature.imageAuthor||"Wikimedia Commons contributor")+" · "+(feature.imageLicense||"Licence details on source page")+". "+(feature.imageCaption||"")
-  : "Illustrative habitat artwork only. This is not a site photograph of "+feature.name+". A verified location photograph has not yet been added.";
- $("imageViewerSource").href=feature.imageSource||"https://commons.wikimedia.org/";
- $("imageViewerSource").style.display=hasPhoto?"inline-flex":"none";
- $("imageViewerLicense").href=feature.imageLicenseUrl||"https://commons.wikimedia.org/";
- $("imageViewerLicense").textContent=hasPhoto?feature.imageLicense+" licence ↗":"About image sources ↗";
+ $("galleryThumbnails").replaceChildren();
+ $("galleryStatus").textContent="Searching Wikimedia Commons for additional photographs…";
+ setGalleryPhoto(currentGalleryImages[0],0);
+ renderGalleryThumbnails();
  $("imageViewer").classList.add("open");$("imageViewer").setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";$("closeImageViewer").focus();
+ fetchCommonsGallery(feature,requestId);
 }
 function closeImageViewer(){
  $("imageViewer").classList.remove("open");$("imageViewer").setAttribute("aria-hidden","true");
@@ -235,6 +290,39 @@ function setupNavigation(){
  $("closeMenu").addEventListener("click",close);menu.querySelectorAll("a").forEach(link=>link.addEventListener("click",close));
  $("headerSearchBtn").addEventListener("click",()=>{$("explorer").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});setTimeout(()=>$("locationSearch").focus(),350)});
 }
+function setupSound(){
+ const ambient=$("ambientBirds"),ambientButton=$("ambientToggle"),effectsButton=$("effectsToggle");
+ ambient.volume=.14;
+ soundEffectsEnabled=localStorage.getItem("bg-sound-effects")!=="off";
+ effectsButton.setAttribute("aria-pressed",String(soundEffectsEnabled));
+ effectsButton.addEventListener("click",()=>{
+  soundEffectsEnabled=!soundEffectsEnabled;localStorage.setItem("bg-sound-effects",soundEffectsEnabled?"on":"off");
+  effectsButton.setAttribute("aria-pressed",String(soundEffectsEnabled));
+  effectsButton.title=soundEffectsEnabled?"Interface sound effects on":"Interface sound effects off";
+ });
+ ambientButton.addEventListener("click",async()=>{
+  if(ambient.paused){
+   try{await ambient.play();ambientButton.setAttribute("aria-pressed","true");ambientButton.setAttribute("aria-label","Pause morning birds ambience");ambientButton.title="Pause morning birds ambience"}
+   catch(error){setStatus("AMBIENCE COULD NOT PLAY · CHECK AUDIO SUPPORT")}
+  }else{
+   ambient.pause();ambientButton.setAttribute("aria-pressed","false");ambientButton.setAttribute("aria-label","Start morning birds ambience");ambientButton.title="Start morning birds ambience";
+  }
+ });
+ document.addEventListener("click",event=>{
+  if(!soundEffectsEnabled||!event.target.closest("button,a"))return;
+  if(!window.AudioContext&&!window.webkitAudioContext)return;
+  try{
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   const context=setupSound.audioContext||(setupSound.audioContext=new AudioContextClass());
+   if(context.state==="suspended")context.resume();
+   const oscillator=context.createOscillator(),gain=context.createGain();
+   oscillator.type="sine";oscillator.frequency.setValueAtTime(740,context.currentTime);
+   oscillator.frequency.exponentialRampToValueAtTime(510,context.currentTime+.045);
+   gain.gain.setValueAtTime(.018,context.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+.055);
+   oscillator.connect(gain);gain.connect(context.destination);oscillator.start();oscillator.stop(context.currentTime+.06);
+  }catch(error){/* Audio is optional; never block a control. */}
+ },true);
+}
 function setupControls(){
  document.querySelectorAll("[data-region-mode]").forEach(button=>button.addEventListener("click",()=>setRegionMode(button.dataset.regionMode)));
  $("stateFilter").addEventListener("change",()=>{renderLocationList();closePanel();setVisibleFeatures(filteredFeatures().map(x=>x.id))});
@@ -251,6 +339,16 @@ function setupControls(){
  $("resetView").addEventListener("click",()=>{resetGlobe();closePanel()});
  $("zoomIn").addEventListener("click",zoomIn);$("zoomOut").addEventListener("click",zoomOut);$("goIndia").addEventListener("click",flyToIndia);
  $("mapFullscreen").addEventListener("click",toggleFullscreen);
+ $("boundaryToggle").addEventListener("click",async()=>{
+  const enabled=$("boundaryToggle").getAttribute("aria-pressed")!=="true";
+  $("boundaryToggle").setAttribute("aria-pressed",String(enabled));$("boundaryToggle").textContent="Boundaries: "+(enabled?"ON":"OFF");
+  try{await setBoundaries(enabled);setStatus(enabled?"ADMINISTRATIVE BOUNDARIES ON":"BOUNDARIES HIDDEN")}
+  catch(error){$("boundaryToggle").setAttribute("aria-pressed","false");$("boundaryToggle").textContent="Boundaries: OFF";setStatus("BOUNDARY DATA UNAVAILABLE")}
+ });
+ $("labelsToggle").addEventListener("click",()=>{
+  const enabled=$("labelsToggle").getAttribute("aria-pressed")!=="true";
+  $("labelsToggle").setAttribute("aria-pressed",String(enabled));$("labelsToggle").textContent="State names: "+(enabled?"ON":"OFF");setStateLabels(enabled);
+ });
  $("headerFullscreenBtn").addEventListener("click",()=>{$("explorer").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});setTimeout(toggleFullscreen,350)});
  document.querySelectorAll("[data-imagery]").forEach(button=>button.addEventListener("click",async()=>{
   document.querySelectorAll("[data-imagery]").forEach(x=>x.classList.remove("active"));button.classList.add("active");button.disabled=true;
@@ -284,4 +382,4 @@ async function load(){
   $("globeError").querySelector("p").textContent=error.message+" Please refresh after checking your connection.";
  }
 }
-setupNavigation();setupControls();startCarousel();load();
+setupNavigation();setupSound();setupControls();startCarousel();load();
