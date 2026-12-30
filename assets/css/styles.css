@@ -61,3 +61,62 @@
 #explorerShell:fullscreen .globe-stage,#explorerShell:fullscreen .cesium-container{height:100%;min-height:0}
 #explorerShell:fullscreen .location-list{max-height:none;flex:1}
 #explorerShell:fullscreen .map-footer{flex:0 0 auto}
+
+/* Premium controls, map overlays and responsive photo gallery */
+.sound-toggle[aria-pressed="true"]{border-color:#79dcb3;color:#8de7c0;background:#79dcb318}
+.sound-toggle{font-size:16px}
+.map-utility[aria-pressed="true"]{border-color:#70d9f288;color:#9deaff;background:#70d9f218}
+.image-viewer-gallery{min-width:0;padding:16px;background:#020b14;display:flex;flex-direction:column;gap:10px}
+.image-viewer-gallery>img{width:100%;height:clamp(260px,55vh,590px);object-fit:contain;background:#02070c;border-radius:7px}
+.gallery-thumbnails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gallery-thumbnails button{height:76px;padding:0;overflow:hidden;border:1px solid #ffffff26;border-radius:5px;background:#071b2b;cursor:pointer;opacity:.72;transition:opacity .2s,border-color .2s,transform .2s}
+.gallery-thumbnails button:hover,.gallery-thumbnails button.active{opacity:1;border-color:var(--cyan);transform:translateY(-2px)}
+.gallery-thumbnails img{width:100%;height:100%;object-fit:cover}
+.gallery-status,.gallery-note{color:#8fa9ba;font-size:9px;line-height:1.6}
+.gallery-status:empty{display:none}
+.gallery-note{margin-top:14px}
+.map-legend{position:absolute;z-index:4;left:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;padding:7px 9px;border:1px solid #ffffff26;border-radius:6px;background:#04101dcc;color:#c1d5df;font-size:8px;backdrop-filter:blur(8px)}
+.map-legend span{display:flex;align-items:center;gap:5px}
+.map-legend i{width:13px;height:2px;display:inline-block;background:#78d9ee}
+.map-legend i.national{background:#f0ca75}
+.map-legend i.state{background:#78d9ee}
+.feature-tag[data-type="Biosphere Reserve"]{color:#b6a0ff}
+.feature-tag[data-type="Biodiversity Hotspot"]{color:#ffca82}
+@media(max-width:1000px){.desktop-nav{gap:12px}.map-layout{grid-template-columns:250px minmax(0,1fr)}}
+@media(max-width:760px){
+ .site-header{top:7px;width:calc(100% - 14px);height:56px;padding:0 12px}
+ .brand{font-size:8px;letter-spacing:1px;gap:7px}.brand-mark{width:27px;height:27px}
+ .desktop-nav{display:none}.header-actions{gap:4px}.icon-button{width:31px;height:31px;font-size:16px}.menu-button{display:flex;width:32px;height:32px}
+ .explorer-section{padding:68px 12px 34px}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}
+ .map-layout{display:flex;flex-direction:column;min-height:0}
+ .map-sidebar{min-height:0;max-height:none;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-right:0;border-bottom:1px solid #ffffff20}
+ .region-mode-switch{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .region-mode-switch button{min-width:0;padding:9px 3px;font-size:9px}
+ .search-wrap{grid-column:1/-1}
+ .filter-block{margin-top:0}.filter-block select{height:40px}
+ .quick-heading{grid-column:1/-1;margin:2px 0 -4px}
+ .location-list{grid-column:1/-1;max-height:150px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .location-item{min-width:0;padding:8px 5px;gap:6px}.location-item strong{font-size:8px}.location-item small{font-size:7px}
+ .sidebar-note{grid-column:1/-1;margin:0;padding:8px}
+ .globe-stage{min-height:55svh;height:55svh}
+ .cesium-container{min-height:0}
+ .globe-controls{top:10px;left:9px}.globe-controls button{width:30px;height:30px}
+ .imagery-switcher{top:auto;right:8px;bottom:42px}.imagery-switcher button{padding:7px 8px}
+ .map-attribution{bottom:8px;right:8px;font-size:7px}
+ .map-legend{left:8px;bottom:8px;max-width:58%;gap:5px;font-size:7px}
+ .place-panel{top:10px;bottom:10px;right:8px;width:min(290px,calc(100% - 16px));max-height:calc(100% - 20px)}
+ .map-footer{font-size:7px;flex-direction:column;gap:5px}
+ .image-viewer{padding:8px}.image-viewer-dialog{grid-template-columns:1fr;max-height:calc(100svh - 16px);overflow:auto}
+ .image-viewer-gallery{padding:9px}.image-viewer-gallery>img{height:38svh;min-height:190px}
+ .gallery-thumbnails{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.gallery-thumbnails button{height:58px}
+ .image-viewer-caption{padding:14px}.image-viewer-caption h2{font-size:27px}
+}
+@media(max-width:420px){
+ .brand{font-size:7px}.header-actions{gap:3px}.icon-button{width:28px;height:28px}
+ .region-mode-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .map-sidebar{grid-template-columns:1fr 1fr}
+ .location-list{max-height:130px}
+ .globe-stage{height:50svh;min-height:340px}
+ .map-legend{display:none}
+}
+@media(prefers-reduced-motion:reduce){.gallery-thumbnails button,.sound-toggle,.map-utility{transition:none!important}}
