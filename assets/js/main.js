@@ -1,4 +1,4 @@
-import {createGlobe,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia} from "./globe.js";
+import {createGlobe,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast} from "./globe.js";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -159,8 +159,8 @@ function setRegionMode(mode){
  filterStateOptions();renderLocationList();closePanel();
  setVisibleFeatures(regionFeatures().map(x=>x.id));
  updateRegionButtonState();
- if(mode==="assam")window.flyToRegion?.("assam");
- if(mode==="northeast")window.flyToRegion?.("northeast");
+ if(mode==="assam")flyToAssam();
+ if(mode==="northeast")flyToNortheast();
  if(mode==="india")flyToIndia();
  if(mode==="all")flyToIndia();
 }
