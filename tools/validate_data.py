@@ -60,6 +60,20 @@ def main() -> int:
                 if not feature.get(key):
                     errors.append(f"{label}: image is missing '{key}' attribution metadata")
 
+        images = feature.get("images", [])
+        if not isinstance(images, list):
+            errors.append(f"{label}: 'images' must be a list")
+        else:
+            for image_index, image in enumerate(images, start=1):
+                if not isinstance(image, dict):
+                    errors.append(f"{label}: image {image_index} must be an object")
+                    continue
+                for key in ("url", "thumb", "source", "author", "license", "licenseUrl", "description", "scope"):
+                    if not image.get(key):
+                        errors.append(f"{label}: image {image_index} is missing '{key}'")
+                if image.get("scope") not in ("exact-location", "regional-context", "location-search"):
+                    errors.append(f"{label}: image {image_index} has an unknown scope")
+
     if errors:
         print("DATA VALIDATION FAILED")
         for error in errors:
