@@ -67,3 +67,22 @@ The included coordinates are approximate point references for educational explor
 - State boundaries: [India States 2019 GeoJSON](https://github.com/india-in-data/india-states-2019).
 - Morning ambience: “Birdsong morning 01” by Matutinho, CC BY-SA 4.0, [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Birdsong_morning_01.ogg).
 - Location photographs: Wikimedia Commons API, with author and licence metadata shown per result where available.
+
+
+## Raha College Geography Department Wall Magazine
+
+The site identity is now **Raha College Geography Department Wall Magazine**. The opening screen displays the supplied Raha College logo. The front-page description introduces the digital wall magazine as a geography learning resource covering landscapes, people, protected areas and biodiversity.
+
+## Languages
+
+The language selector offers English, Hindi and Assamese through Google's website translation widget. This is machine translation, so names, specialist terms and place descriptions may need editorial review.
+
+## Photographs
+
+Location cards now progressively search Wikimedia Commons when they enter the viewport. Each card has two photo slots; the modal gallery displays the saved and discovered photos with source, author and licence metadata when supplied. Exact-location photos are distinguished from regional-context images. The site does not scrape Google Maps images or reuse Google Maps imagery outside Google's permitted services.
+
+Orang, Raimona and Deepor Beel have two saved Commons photographs each. Other parks, sanctuaries, biosphere reserves and hotspots use location-specific Commons searches, with regional-context fallback clearly labelled when exact photographs are unavailable.
+
+## Boundaries and labels
+
+State outlines are drawn as ground-clamped Cesium polylines above the imagery layer; India's national outline is drawn separately. State names are displayed as high-contrast Cesium labels at India-scale zoom. The 2019 state reference data is not a current legal boundary source.
