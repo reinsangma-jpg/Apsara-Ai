@@ -234,9 +234,7 @@ function paintPhotoPair(pair,feature,photos){
   button.hidden=false;
   const image=document.createElement("img");
   image.loading="eager";image.decoding="async";image.src=photo.url;
-  if(photo.fallbackUrl&&photo.fallbackUrl!==photo.url){
-   image.addEventListener("error",()=>{if(image.src!==photo.fallbackUrl)image.src=photo.fallbackUrl},{once:true});
-  }
+
   image.alt="Wikimedia Commons photograph of "+(photo.displayName||feature.name);
   const ring=document.createElement("span");ring.className="photo-loading-ring";ring.setAttribute("aria-label","Loading photograph");
   const cue=document.createElement("span");cue.className="image-cue";cue.textContent="WIKIMEDIA COMMONS PHOTO ↗";
@@ -245,7 +243,14 @@ function paintPhotoPair(pair,feature,photos){
    if(!button.classList.contains("image-ready")&&!button.classList.contains("image-failed"))failed();
   },30000);
   const loaded=()=>{clearTimeout(imageTimeout);button.classList.add("image-ready");ring.remove()};
-  const failed=()=>{clearTimeout(imageTimeout);button.classList.add("image-failed");ring.remove();image.remove();const badge=document.createElement("span");badge.className="photo-image-error";badge.textContent="PHOTO UNAVAILABLE";button.append(badge)};
+  let triedFallback=false;
+  const failed=()=>{
+   if(!triedFallback&&photo.fallbackUrl&&photo.fallbackUrl!==photo.url){
+    triedFallback=true;image.src=photo.fallbackUrl;return;
+   }
+   clearTimeout(imageTimeout);button.classList.add("image-failed");ring.remove();image.remove();
+   const badge=document.createElement("span");badge.className="photo-image-error";badge.textContent="PHOTO UNAVAILABLE";button.append(badge);
+  };
   image.addEventListener("load",loaded,{once:true});
   image.addEventListener("error",failed,{once:true});
   if(image.complete&&image.naturalWidth>0)loaded();
