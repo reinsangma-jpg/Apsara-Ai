@@ -368,3 +368,12 @@ body{top:0!important}
 .feature-photo-pair.photos-error{height:118px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:linear-gradient(135deg,#0b2639,#071522)}
 .feature-photo-pair.photos-error .photo-pair-status{position:static;max-width:90%;text-align:center;background:transparent;border:0;font-size:9px}
 .feature-photo-pair.photos-error .google-maps-photos-link{position:static;display:inline-flex;padding:7px 12px;border:1px solid #70d9f288;border-radius:999px;color:#c8f5fa;font-size:8px;letter-spacing:1px}
+
+/* Keep decorative hero layers from swallowing drag gestures on the 3D Earth. */
+.hero:after{pointer-events:none!important}
+.hero-grid{pointer-events:none!important}
+.hero-globe-wrap{z-index:2;isolation:isolate}
+.hero-globe{z-index:1;touch-action:pan-y;cursor:grab}
+.hero-globe canvas{display:block;width:100%!important;height:100%!important;outline:none}
+.hero-globe-fallback{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:saturate(1.12)}
+.hero-globe-wrap:has(.globe-unavailable):before{opacity:.7}
