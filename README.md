@@ -107,3 +107,48 @@ Panidihing searches Commons with sanctuary and Sivasagar wetland terms. If Commo
 - The lines are educational reference overlays, not legal, cadastral or survey-grade boundaries. For official work use Survey of India data.
 
 The state and UT polygons are stored in `data/india-state-ut-boundaries.geojson` so the map does not need to download the large upstream boundary file on every visit.
+
+
+## Raha College Geography Department Wall Magazine
+
+The published home page is titled **Raha College Geography Department Wall Magazine**. The supplied college emblem appears on the opening loading screen only. The loading screen uses a circular percentage indicator that advances as the page data and globe are initialised.
+
+Separate pages:
+- `about.html` — About Developer, written in the first person for Reinhardson Sangma.
+- `terms.html` — Terms & Conditions.
+- Both pages have their own navigation and English/Hindi/Assamese translation selector; they are not embedded in the home page.
+
+## Fixed-scale interactive globe
+
+The Cesium globe can be rotated by dragging. Zoom, pinch zoom, pan and tilt are disabled so its viewing scale remains consistent. Selecting a place recentres the view without changing the camera height.
+
+State and union-territory outlines are loaded from `data/india-state-ut-boundaries.geojson` (36 features, merged to current 36 state/UT names for this educational project). The country outline is loaded from Natural Earth. These are reference overlays, not legal or Survey of India boundary records.
+
+## Google Maps photos — key required
+
+The site now uses the official **Google Maps Platform Maps JavaScript API + Places API (New)** photo flow. It does not scrape Google Maps pages, copy Google Maps photos into this repository, or use Wikimedia Commons as a fallback. Place photos and their contributor attributions are requested live when a location card is viewed. Google photo URLs are kept only in page memory and are not saved to the data JSON or local storage.
+
+To activate the Google Maps photo gallery:
+
+1. Create or choose a Google Cloud project.
+2. Enable **Maps JavaScript API** and **Places API (New)**.
+3. Enable billing for the project; Places API usage may incur charges under Google's current pricing.
+4. Create an API key and apply **website HTTP-referrer restrictions**. Allow only your published site (for example, `https://reinsangma-jpg.github.io/*`) and any local development origin you actually use.
+5. Under API restrictions, allow only the Maps JavaScript API and Places API (New).
+6. Paste the restricted key into `assets/js/config.js`:
+
+```js
+window.RAHA_GOOGLE_MAPS_API_KEY = "YOUR_RESTRICTED_BROWSER_KEY";
+```
+
+The browser key is visible in the page source by design, so referrer and API restrictions are essential. Do not use an unrestricted key. Google requires the relevant author attributions to be displayed when a returned photo includes them. See the official [Place Photos guide](https://developers.google.com/maps/documentation/javascript/place-photos), [Text Search guide](https://developers.google.com/maps/documentation/javascript/place-search), and [API key guidance](https://developers.google.com/maps/documentation/javascript/get-api-key).
+
+Until a key is configured, photo cards show an **Open Google Maps Photos** link rather than displaying unrelated third-party or placeholder images. Google Maps search links work without this photo integration.
+
+## Terms and About pages
+
+The home navigation opens `terms.html` and `about.html` as separate pages. The Terms page describes educational use, map accuracy limitations, third-party services, photo attribution and translation. The About page contains only personal details and project interests supplied or established by the developer; it does not invent awards, credentials or life events.
+
+## Image and logo handling
+
+The supplied Raha College logo is stored as `assets/images/raha-college-logo.svg` and appears only in the home-page loading screen. Other logo copies have been removed from the main page body and footer.
