@@ -26,114 +26,86 @@ const imageryOptions={
 
 
 export async function createHeroGlobe(containerId){
-  const C=window.Cesium;
   const element=document.getElementById(containerId);
-  if(!C||!element)return null;
-  try{
-    // The hero Earth deliberately uses no Cesium atmosphere/dynamic lighting.
-    // This avoids the setDynamicLighting render-loop crash seen on some cached builds.
-    const skyAtmosphere = false;
-    const heroViewer=new C.Viewer(containerId,{
-      animation:false,timeline:false,baseLayerPicker:false,geocoder:false,
-      homeButton:false,sceneModePicker:false,navigationHelpButton:false,
-      fullscreenButton:false,infoBox:false,selectionIndicator:false,
-      baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),
-      requestRenderMode:false,shadows:false,shouldAnimate:false,
-      showRenderLoopErrors:false,
-      skyBox:false,
-      skyAtmosphere:false
-    });
-    heroViewer.scene.renderError?.addEventListener((scene,error)=>{
-      console.error("Hero Earth render error; keeping the page usable:",error);
-      scene.requestRender?.();
-    });
-    heroViewer.scene.globe.baseColor=C.Color.fromCssColorString("#08233a");
-    heroViewer.scene.globe.enableLighting=false;
-    heroViewer.scene.backgroundColor=C.Color.TRANSPARENT;
-    const controller=heroViewer.scene.screenSpaceCameraController;
-    controller.enableRotate=true;
-    controller.enableZoom=false;
-    controller.enableTranslate=false;
-    controller.enableTilt=false;
-    controller.enableLook=false;
-    controller.minimumZoomDistance=18500000;
-    controller.maximumZoomDistance=18500000;
-    const provider=new C.UrlTemplateImageryProvider({
-      url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      credit:"Esri World Imagery",maximumLevel:8
-    });
-    heroViewer.imageryLayers.addImageryProvider(provider);
-    heroViewer.camera.setView({
-      destination:C.Cartesian3.fromDegrees(78,22,22500000),
-      orientation:{heading:0,pitch:C.Math.toRadians(-90),roll:0}
-    });
-    heroViewer.scene.screenSpaceCameraController.inertiaSpin=0.88;
-    heroViewer.scene.requestRender();
-    element._cesiumViewer=heroViewer;
-    return heroViewer;
-  }catch(error){
-    console.warn("Hero Earth globe could not initialise:",error);
+  if(!element) return null;
+  if(typeof window.Globe!=="function"){
+    console.error("Globe.gl did not load from jsDelivr.");
     element.classList.add("globe-unavailable");
-    return null;
+    element.innerHTML='<img src="./assets/images/earth-orbit.svg" alt="Earth illustration" class="hero-globe-fallback">';
+    return {__earthReadyPromise:Promise.resolve(true),__fallback:true};
+  }
+  try{
+    element.replaceChildren();
+    const bounds=element.getBoundingClientRect();
+    const width=Math.max(320,Math.round(bounds.width||element.clientWidth||640));
+    const height=Math.max(320,Math.round(bounds.height||element.clientHeight||640));
+    const world=new window.Globe(element,{
+      rendererConfig:{alpha:true,antialias:true,powerPreference:"high-performance"},
+      waitForGlobeReady:true,
+      animateIn:true
+    });
+    let readyResolve;
+    world.__earthReadyPromise=new Promise(resolve=>{readyResolve=resolve});
+    let readyTimer=setTimeout(()=>readyResolve(false),22000);
+    world.onGlobeReady(()=>{
+      if(readyTimer){clearTimeout(readyTimer);readyTimer=null}
+      world.__earthReady=true;
+      readyResolve(true);
+    });
+    world
+      .width(width)
+      .height(height)
+      .backgroundColor("rgba(0,0,0,0)")
+      .globeImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg")
+      .bumpImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png")
+      .showAtmosphere(true)
+      .atmosphereColor("#65d9f3")
+      .atmosphereAltitude(0.16)
+      .showGraticules(true)
+      .pointOfView({lat:22,lng:78,altitude:2.35},0);
+    const controls=world.controls();
+    controls.enableRotate=true;
+    controls.enableZoom=false;
+    controls.enablePan=false;
+    controls.enableDamping=true;
+    controls.dampingFactor=0.075;
+    controls.autoRotate=true;
+    controls.autoRotateSpeed=0.32;
+    element._heroGlobe=world;
+    const resize=()=>{
+      const rect=element.getBoundingClientRect();
+      if(rect.width>0&&rect.height>0)world.width(Math.round(rect.width)).height(Math.round(rect.height));
+    };
+    if("ResizeObserver" in window){
+      const observer=new ResizeObserver(resize);
+      observer.observe(element);
+      element._heroGlobeResizeObserver=observer;
+    }else{
+      window.addEventListener("resize",resize,{passive:true});
+    }
+    resize();
+    return world;
+  }catch(error){
+    console.error("Homepage 3D Earth could not initialise:",error);
+    element.classList.add("globe-unavailable");
+    element.innerHTML='<img src="./assets/images/earth-orbit.svg" alt="Earth illustration" class="hero-globe-fallback">';
+    return {__earthReadyPromise:Promise.resolve(true),__fallback:true,error};
   }
 }
 
-export function waitForEarthReady(heroViewer,onProgress=()=>{},timeoutMs=28000){
-  if(!heroViewer||heroViewer.isDestroyed?.())return Promise.resolve(false);
-  const scene=heroViewer.scene;
-  const globe=scene.globe;
-  let maxPending=1;
-  let stableFrames=0;
-  let completed=false;
-  let timeoutId=null;
-  let removeProgress=null;
-  let removeFrame=null;
-  let lastProgress=26;
-  const startedAt=performance.now();
-  const imageryProvider=heroViewer.imageryLayers.length?heroViewer.imageryLayers.get(0).imageryProvider:null;
-  const publish=(value,message)=>{
-    const bounded=Math.max(lastProgress,Math.min(98,Math.round(value)));
-    lastProgress=bounded;
-    onProgress(bounded,message);
-  };
-  publish(30,"Waiting for the first satellite imagery tiles…");
-  return new Promise(resolve=>{
-    const finish=ready=>{
-      if(completed)return;
-      completed=true;
-      if(timeoutId)clearTimeout(timeoutId);
-      if(removeProgress)removeProgress();
-      if(removeFrame)removeFrame();
-      if(ready)publish(98,"Satellite imagery rendered. Opening the wall magazine…");
-      resolve(ready);
-    };
-    if(globe.tileLoadProgressEvent?.addEventListener){
-      removeProgress=globe.tileLoadProgressEvent.addEventListener(remaining=>{
-        maxPending=Math.max(maxPending,remaining);
-        if(remaining>0){
-          const fraction=1-(remaining/maxPending);
-          publish(30+fraction*62,"Loading satellite imagery… "+remaining+" map tiles remaining");
-        }else{
-          publish(94,"Finishing the Earth display…");
-        }
-      });
-    }
-    let firstRender=false;
-    const afterRender=()=>{
-      firstRender=true;
-      const providerReady=!imageryProvider||imageryProvider.ready!==false;
-      const minimumVisibleTime=performance.now()-startedAt>=1000;
-      if(globe.tilesLoaded&&providerReady&&heroViewer.imageryLayers.length>0&&minimumVisibleTime)stableFrames++;
-      else stableFrames=0;
-      if(stableFrames>=4)finish(true);
-    };
-    removeFrame=scene.postRender.addEventListener(afterRender);
-    timeoutId=setTimeout(()=>{
-      finish(false);
-    },timeoutMs);
-    // A few frames may be required before Cesium starts requesting visible tiles.
-    scene.requestRender();
-  });
+export function waitForEarthReady(hero,onProgress=()=>{},timeoutMs=24000){
+  if(!hero)return Promise.resolve(false);
+  if(hero.__fallback)return Promise.resolve(true);
+  if(hero.__earthReady)return Promise.resolve(true);
+  if(!hero.__earthReadyPromise)return Promise.resolve(false);
+  onProgress(32,"Rendering the 3D Earth…");
+  return Promise.race([
+    hero.__earthReadyPromise.then(ready=>{
+      if(ready)onProgress(96,"3D Earth is ready. Opening the wall magazine…");
+      return Boolean(ready);
+    }),
+    new Promise(resolve=>setTimeout(()=>resolve(false),timeoutMs))
+  ]);
 }
 
 export async function createGlobe(containerId, features, onSelect){
@@ -157,10 +129,15 @@ export async function createGlobe(containerId, features, onSelect){
   viewer.scene.backgroundColor=C.Color.fromCssColorString("#04101d");
   const cameraControls=viewer.scene.screenSpaceCameraController;
   cameraControls.enableRotate=true;
-  cameraControls.enableZoom=false;
-  cameraControls.enableTranslate=false;
-  cameraControls.enableTilt=false;
+  cameraControls.enableZoom=true;       // Mouse wheel and touch-pinch zoom.
+  cameraControls.enableTranslate=true;  // Right-drag / two-finger pan.
+  cameraControls.enableTilt=true;       // Right-drag tilt in 3D satellite mode.
   cameraControls.enableLook=false;
+  cameraControls.minimumZoomDistance=120000;
+  cameraControls.maximumZoomDistance=18000000;
+  cameraControls.zoomFactor=2.0;
+  cameraControls.inertiaZoom=0.78;
+  cameraControls.inertiaTranslate=0.82;
   await setImagery("satellite");
   markerEntities.clear();
   features.forEach(feature=>{
