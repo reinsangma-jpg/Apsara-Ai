@@ -125,273 +125,254 @@ export function waitForEarthReady(hero,onProgress=()=>{},timeoutMs=24000){
   });
 }
 
-export async function createGlobe(containerId, features, onSelect){
-  if(!window.Cesium) throw new Error("CesiumJS did not load. Check the CDN connection.");
-  const C=window.Cesium;
-  viewer=new C.Viewer(containerId,{
-    animation:false,timeline:false,baseLayerPicker:false,geocoder:false,
-    homeButton:false,sceneModePicker:false,navigationHelpButton:false,
-    fullscreenButton:false,infoBox:false,selectionIndicator:false,
-    baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),
-    requestRenderMode:false,shadows:false,shouldAnimate:false,
-    skyAtmosphere:false,showRenderLoopErrors:false
-  });
-  viewer.scene.renderError?.addEventListener((scene,error)=>{
-    console.error("Geography globe render error:",error);
-    const status=document.getElementById("mapStatus");
-    if(status)status.textContent="MAP RENDER ERROR · "+(error?.message||"check browser graphics support").slice(0,100);
-  });
-  viewer.scene.globe.baseColor=C.Color.fromCssColorString("#071b2e");
-  viewer.scene.globe.enableLighting=false;
-  viewer.scene.globe.show=true;
-  // The Viewer already disabled skyAtmosphere in its constructor. Do not assign false here: Cesium expects a SkyAtmosphere instance or undefined.
-  viewer.scene.backgroundColor=C.Color.fromCssColorString("#04101d");
-  const cameraControls=viewer.scene.screenSpaceCameraController;
-  cameraControls.enableRotate=true;
-  cameraControls.enableZoom=true;       // Mouse wheel and touch-pinch zoom.
-  cameraControls.enableTranslate=true;  // Right-drag / two-finger pan.
-  cameraControls.enableTilt=true;       // Right-drag tilt in 3D satellite mode.
-  cameraControls.enableLook=false;
-  cameraControls.minimumZoomDistance=120000;
-  cameraControls.maximumZoomDistance=18000000;
-  cameraControls.zoomFactor=2.0;
-  cameraControls.inertiaZoom=0.78;
-  cameraControls.inertiaTranslate=0.82;
-  await setImagery("satellite");
-  markerEntities.clear();
-  features.forEach(feature=>{
-    if(!Number.isFinite(feature.lat)||!Number.isFinite(feature.lon)) return;
-    const entity=viewer.entities.add({
-      id:feature.id,
-      name:feature.name,
-      position:C.Cartesian3.fromDegrees(feature.lon,feature.lat),
-      point:{
-        pixelSize:feature.type==="State"?1:10,
-        color:C.Color.fromCssColorString(feature.type==="State"?"#68c6e8":feature.state==="Assam"?"#78dfa7":"#f0ca75"),
-        outlineColor:C.Color.WHITE,outlineWidth:2,
-        heightReference:C.HeightReference.CLAMP_TO_GROUND,
-        show:feature.type!=="State"
-      },
-      label:{
-        text:feature.name,font:"11px Inter, sans-serif",
-        fillColor:C.Color.WHITE,outlineColor:C.Color.fromCssColorString("#071522"),outlineWidth:4,
-        style:C.LabelStyle.FILL_AND_OUTLINE,
-        show:feature.type==="State",showBackground:feature.type==="State",
-        backgroundColor:C.Color.fromCssColorString("#061624").withAlpha(.78),
-        backgroundPadding:new C.Cartesian2(6,4),
-        verticalOrigin:C.VerticalOrigin.CENTER,
-        pixelOffset:new C.Cartesian2(0,0),
-        scaleByDistance:new C.NearFarScalar(1500000,1.15,10000000,.82),
-        disableDepthTestDistance:Number.POSITIVE_INFINITY
-      }
-    });
-    entity.featureData=feature;
-    markerEntities.set(feature.id,entity);
-  });
-  viewer.screenSpaceEventHandler.removeInputAction(C.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
-  viewer.screenSpaceEventHandler.setInputAction(event=>{
-    const picked=viewer.scene.pick(event.position);
-    if(picked&&picked.id&&picked.id.featureData){
-      selectFeature(picked.id.featureData.id,onSelect);
-    }
-  },C.ScreenSpaceEventType.LEFT_CLICK);
-  // Keep a consistent India-scale view; boundary lines are added before the loader closes.
-  viewer.camera.changed.addEventListener(updateStateLabelVisibility);
-  flyTo(22.5,79);
-  updateStateLabelVisibility();
-  loadAdministrativeBoundaries().catch(error=>console.warn("Boundary loading did not complete:",error));
-  return viewer;
-}
 
+let viewer=null;
+let mapFeatures=[];
+let mapOnSelect=null;
+let markerEntities=new Map();
+let selectedId=null;
+let stateLabelsEnabled=true;
+let boundariesEnabled=true;
+let stateBoundaryLayer=null;
+let nationalBoundaryLayer=null;
+let stateLabelLayer=null;
+let activeTileLayer=null;
+let activeImageryKind="satellite";
+let tileFailureCount=0;
+let mapFallbackActive=false;
+
+const imageryOptions={
+ satellite:{
+  url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  attribution:"Imagery: Esri, Vantor, Earthstar Geographics and the GIS User Community",
+  label:"Satellite imagery · Esri World Imagery",
+  maxZoom:19
+ },
+ standard:{
+  url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  attribution:"© OpenStreetMap contributors",
+  label:"Map data · OpenStreetMap",
+  maxZoom:19
+ },
+ topographic:{
+  url:"https://tile.opentopomap.org/{z}/{x}/{y}.png",
+  attribution:"© OpenTopoMap contributors",
+  label:"Topographic map · OpenTopoMap",
+  maxZoom:17
+ }
+};
+
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function mapStatus(message){
+ const status=document.getElementById("mapStatus");
+ if(status)status.textContent=message;
+}
+function setMapAttribution(message){
+ const attribution=document.getElementById("mapAttribution");
+ if(attribution)attribution.textContent=message;
+}
+function applyTileLayer(kind){
+ if(!viewer)throw new Error("The map is not ready yet.");
+ const L=window.L;
+ const option=imageryOptions[kind];
+ if(!option)throw new Error("That imagery layer is not supported.");
+ if(activeTileLayer)viewer.removeLayer(activeTileLayer);
+ activeImageryKind=kind;tileFailureCount=0;mapFallbackActive=false;
+ const layer=L.tileLayer(option.url,{
+  attribution:option.attribution,
+  maxZoom:option.maxZoom,
+  crossOrigin:true,
+  updateWhenIdle:true,
+  keepBuffer:3,
+  detectRetina:false
+ });
+ activeTileLayer=layer;
+ layer.on("tileerror",()=>{
+  tileFailureCount++;
+  if(tileFailureCount>=5&&kind!=="standard"&&!mapFallbackActive){
+   mapFallbackActive=true;
+   mapStatus("SATELLITE TILES UNAVAILABLE · SWITCHING TO OPENSTREETMAP");
+   setMapAttribution("Fallback imagery · © OpenStreetMap contributors");
+   applyTileLayer("standard");
+  }
+ });
+ layer.addTo(viewer);
+ setMapAttribution(option.label);
+ viewer.invalidateSize({pan:false});
+ return mapFallbackActive?"Fallback imagery · OpenStreetMap":option.label;
+}
+function makeStateLabel(feature){
+ const icon=window.L.divIcon({
+  className:"state-label-divicon",
+  html:'<span>'+escapeHtml(feature.name)+'</span>',
+  iconSize:null,
+  iconAnchor:[0,0]
+ });
+ return window.L.marker([feature.lat,feature.lon],{
+  icon,
+  interactive:false,
+  keyboard:false,
+  zIndexOffset:900
+ });
+}
 function updateStateLabelVisibility(){
-  if(!viewer)return;
-  const height=viewer.camera.positionCartographic.height;
-  const show=stateLabelsEnabled&&height<14000000;
-  markerEntities.forEach(entity=>{
-    if(entity.featureData.type==="State")entity.label.show=show&&entity.show;
-  });
-}
-function featureProperty(entity,keys,C){
-  const props=entity.properties;
-  for(const key of keys){
-    const value=props?.[key];
-    if(value===undefined||value===null)continue;
-    const resolved=typeof value.getValue==="function"?value.getValue(C.JulianDate.now()):value;
-    if(resolved!==undefined&&resolved!==null&&String(resolved).trim())return String(resolved).trim();
-  }
-  return "";
-}
-function addBoundaryHierarchy(hierarchy,color,width,C){
-  if(!hierarchy)return;
-  if(Array.isArray(hierarchy.positions)&&hierarchy.positions.length>1){
-    const line=viewer.entities.add({
-      polyline:{
-        positions:hierarchy.positions,
-        clampToGround:true,
-        arcType:C.ArcType.GEODESIC,
-        width,
-        material:color,
-        zIndex:100
-      }
-    });
-    line.show=boundariesEnabled;
-    boundaryEntities.push(line);
-  }
-  (hierarchy.holes||[]).forEach(hole=>addBoundaryHierarchy(hole,color,width,C));
+ if(!viewer||!stateLabelLayer)return;
+ const zoom=viewer.getZoom();
+ const shouldShow=stateLabelsEnabled&&zoom>=4&&zoom<=8;
+ if(shouldShow&&!viewer.hasLayer(stateLabelLayer))stateLabelLayer.addTo(viewer);
+ if(!shouldShow&&viewer.hasLayer(stateLabelLayer))viewer.removeLayer(stateLabelLayer);
 }
 async function loadAdministrativeBoundaries(){
-  if(!viewer)return;
-  const C=window.Cesium;
-  const sources=[
-    {url:"./data/india-state-ut-boundaries.geojson",kind:"states"},
-    {url:"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",kind:"countries"}
-  ];
-  for(const source of sources){
-    try{
-      const ds=await C.GeoJsonDataSource.load(source.url,{
-        clampToGround:true,
-        stroke:C.Color.WHITE,
-        strokeWidth:1,
-        fill:C.Color.TRANSPARENT
-      });
-      const lineColor=C.Color.fromCssColorString(source.kind==="states"?"#79e6f2":"#ffd77a");
-      for(const entity of ds.entities.values){
-        if(!entity.polygon)continue;
-        if(source.kind==="countries"){
-          const country=featureProperty(entity,["ADMIN","NAME","NAME_EN","name"],C);
-          if(country.toLowerCase()!=="india")continue;
-        }
-        const hierarchy=entity.polygon.hierarchy?.getValue?.(C.JulianDate.now());
-        addBoundaryHierarchy(hierarchy,lineColor,source.kind==="states"?2:4,C);
-      }
-      if(!boundaryEntities.length&&source.kind==="states")throw new Error("No state polygon boundaries were returned.");
-      console.info("Loaded "+source.kind+" boundary lines.");
-    }catch(error){
-      console.warn("Boundary overlay unavailable:",source.kind,error);
-    }
-  }
-  viewer.scene.requestRender();
+ if(!viewer)return;
+ const L=window.L;
+ const [statesResponse,nationalResponse]=await Promise.all([
+  fetch("./data/india-state-ut-boundaries.geojson",{cache:"force-cache"}),
+  fetch("./data/india-national-boundary.geojson",{cache:"force-cache"})
+ ]);
+ if(!statesResponse.ok)throw new Error("State boundary data unavailable ("+statesResponse.status+").");
+ if(!nationalResponse.ok)throw new Error("National boundary data unavailable ("+nationalResponse.status+").");
+ const [states,national]=await Promise.all([statesResponse.json(),nationalResponse.json()]);
+ stateBoundaryLayer=L.geoJSON(states,{
+  style:()=>({color:"#71dfec",weight:1.35,opacity:.92,fill:false}),
+  interactive:false
+ });
+ nationalBoundaryLayer=L.geoJSON(national,{
+  style:()=>({color:"#ffd278",weight:2.6,opacity:.98,fill:false}),
+  interactive:false
+ });
+ if(boundariesEnabled){
+  nationalBoundaryLayer.addTo(viewer);
+  stateBoundaryLayer.addTo(viewer);
+ }
 }
-export async function setBoundaries(enabled){
-  boundariesEnabled=Boolean(enabled);
-  boundarySources.forEach(source=>source.show=boundariesEnabled);
-  boundaryEntities.forEach(entity=>entity.show=boundariesEnabled);
-  if(viewer)viewer.scene.requestRender();
-  return boundariesEnabled;
+function addFeatureMarkers(features,onSelect){
+ const L=window.L;
+ markerEntities.clear();
+ stateLabelLayer=L.layerGroup();
+ features.forEach(feature=>{
+  if(!Number.isFinite(feature.lat)||!Number.isFinite(feature.lon))return;
+  if(feature.type==="State"){
+   const marker=makeStateLabel(feature);
+   stateLabelLayer.addLayer(marker);
+   marker.featureData=feature;
+   markerEntities.set(feature.id,marker);
+   return;
+  }
+  const marker=L.circleMarker([feature.lat,feature.lon],{
+   radius:feature.state==="Assam"?5.8:4.8,
+   color:"#f7ffff",
+   weight:1.4,
+   fillColor:feature.state==="Assam"?"#75e0b3":"#f2c66f",
+   fillOpacity:.96
+  });
+  marker.featureData=feature;
+  marker.bindTooltip(escapeHtml(feature.name),{
+   direction:"top",offset:[0,-7],opacity:.96,className:"place-map-tooltip"
+  });
+  marker.on("click",()=>selectFeature(feature.id,onSelect));
+  markerEntities.set(feature.id,marker);
+  marker.addTo(viewer);
+ });
+}
+export async function createGlobe(containerId,features,onSelect){
+ if(!window.L)throw new Error("Leaflet map library did not load. Refresh the page or check the CDN connection.");
+ const L=window.L;
+ const container=document.getElementById(containerId);
+ if(!container)throw new Error("The geography map container is missing.");
+ mapFeatures=features;mapOnSelect=onSelect;
+ if(viewer){viewer.remove();viewer=null}
+ container.classList.add("leaflet-map-active");
+ viewer=L.map(container,{
+  zoomControl:false,
+  scrollWheelZoom:true,
+  touchZoom:true,
+  doubleClickZoom:true,
+  dragging:true,
+  boxZoom:true,
+  keyboard:true,
+  zoomSnap:.5,
+  zoomDelta:.5,
+  minZoom:3,
+  maxZoom:18,
+  preferCanvas:true,
+  attributionControl:true
+ });
+ viewer.setView([22.5,79],5);
+ L.control.zoom({position:"bottomright"}).addTo(viewer);
+ viewer.on("zoomend",updateStateLabelVisibility);
+ await applyTileLayer("satellite");
+ addFeatureMarkers(features,onSelect);
+ try{
+  await loadAdministrativeBoundaries();
+ }catch(error){
+  console.warn("Boundary overlays could not be loaded:",error);
+  mapStatus("MAP READY · BOUNDARY DATA UNAVAILABLE");
+ }
+ setTimeout(()=>{if(viewer)viewer.invalidateSize({pan:false})},120);
+ setTimeout(()=>{if(viewer)viewer.invalidateSize({pan:false})},700);
+ updateStateLabelVisibility();
+ return viewer;
+}
+
+export async function setImagery(kind){
+ return applyTileLayer(kind);
+}
+export function setBoundaries(enabled){
+ boundariesEnabled=Boolean(enabled);
+ if(!viewer)return boundariesEnabled;
+ [nationalBoundaryLayer,stateBoundaryLayer].forEach(layer=>{
+  if(!layer)return;
+  if(boundariesEnabled&&!viewer.hasLayer(layer))layer.addTo(viewer);
+  if(!boundariesEnabled&&viewer.hasLayer(layer))viewer.removeLayer(layer);
+ });
+ return boundariesEnabled;
 }
 export function setStateLabels(enabled){
-  stateLabelsEnabled=Boolean(enabled);updateStateLabelVisibility();
+ stateLabelsEnabled=Boolean(enabled);
+ updateStateLabelVisibility();
 }
-export async function setImagery(kind){
-  if(!viewer) throw new Error("The globe is not ready yet.");
-  const C=window.Cesium;
-  const option=imageryOptions[kind];
-  if(!option) throw new Error("That imagery layer is not supported.");
-  viewer.imageryLayers.removeAll(true);
-  let provider;
-  let activeLabel=option.label;
-  try{
-    if(kind==="satellite"&&C.ArcGisMapServerImageryProvider?.fromUrl){
-      provider=await C.ArcGisMapServerImageryProvider.fromUrl(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
-        {enablePickFeatures:false}
-      );
-    }else{
-      provider=new C.UrlTemplateImageryProvider({
-        url:option.url,credit:option.credit,
-        maximumLevel:kind==="topographic"?17:19
-      });
-    }
-  }catch(error){
-    console.warn("Primary "+kind+" imagery provider failed; falling back to OpenStreetMap.",error);
-    provider=new C.UrlTemplateImageryProvider({
-      url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      credit:"© OpenStreetMap contributors",
-      maximumLevel:19
-    });
-    activeLabel="Imagery fallback: © OpenStreetMap contributors";
-  }
-  const layer=viewer.imageryLayers.addImageryProvider(provider);
-  layer.alpha=1;layer.show=true;
-  let failedTiles=0;
-  provider.errorEvent?.addEventListener(()=>{
-    failedTiles++;
-    if(kind==="satellite"&&failedTiles>=6&&!layer._fallbackApplied){
-      layer._fallbackApplied=true;
-      console.warn("Satellite tile service is failing repeatedly; switching to OpenStreetMap.");
-      viewer.imageryLayers.remove(layer,false);
-      const fallback=new C.UrlTemplateImageryProvider({
-        url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        credit:"© OpenStreetMap contributors",
-        maximumLevel:19
-      });
-      viewer.imageryLayers.addImageryProvider(fallback);
-      activeLabel="Imagery fallback: © OpenStreetMap contributors";
-      const status=document.getElementById("mapStatus");
-      if(status)status.textContent="SATELLITE TILES UNAVAILABLE · USING OPENSTREETMAP";
-      viewer.scene.requestRender();
-    }
-  });
-  viewer.scene.globe.show=true;
-  viewer.scene.requestRender();
-  return activeLabel;
+export function flyTo(lat,lon,zoom=9){
+ if(!viewer)return;
+ viewer.flyTo([lat,lon],zoom,{animate:true,duration:.85});
 }
-
-const LOCKED_GLOBE_HEIGHT=4000000;
-export function flyTo(lat,lon){
-  if(!viewer) return;
-  const C=window.Cesium;
-  viewer.camera.flyTo({
-    destination:C.Cartesian3.fromDegrees(lon,lat,LOCKED_GLOBE_HEIGHT),
-    orientation:{heading:0,pitch:C.Math.toRadians(-90),roll:0},
-    duration:1.25
-  });
+export function selectFeature(id,onSelect=mapOnSelect){
+ const marker=markerEntities.get(id);
+ if(!marker||!viewer)return;
+ const feature=marker.featureData;
+ selectedId=id;
+ if(feature.type==="State"){
+  flyTo(feature.lat,feature.lon,7);
+ }else{
+  flyTo(feature.lat,feature.lon,10);
+ }
+ if(typeof onSelect==="function")onSelect(feature);
 }
-
-export function selectFeature(id,onSelect){
-  const entity=markerEntities.get(id);
-  if(!entity||!viewer) return;
-  if(selectedId&&markerEntities.has(selectedId)){
-    markerEntities.get(selectedId).label.show=markerEntities.get(selectedId).featureData.type==="State"&&stateLabelsEnabled&&viewer.camera.positionCartographic.height<9000000;
-  }
-  selectedId=id;
-  entity.label.show=entity.featureData.type!=="State"||stateLabelsEnabled;
-  viewer.selectedEntity=entity;
-  onSelect(entity.featureData);
-  const p=entity.featureData;
-  flyTo(p.lat,p.lon);
-}
-
 export function setVisibleFeatures(ids){
-  if(!viewer) return;
-  const visible=new Set(ids);
-  markerEntities.forEach((entity,id)=>{
-    entity.show=visible.has(id);
-    if(!entity.show && selectedId===id){
-      selectedId=null;
-      viewer.selectedEntity=undefined;
-    }
-  });
+ if(!viewer)return;
+ const visible=new Set(ids);
+ markerEntities.forEach((marker,id)=>{
+  const feature=marker.featureData;
+  if(feature.type==="State"){
+   if(!visible.has(id)&&stateLabelLayer&&stateLabelLayer.hasLayer(marker))stateLabelLayer.removeLayer(marker);
+   if(visible.has(id)&&stateLabelsEnabled&&stateLabelLayer&&!stateLabelLayer.hasLayer(marker))stateLabelLayer.addLayer(marker);
+   return;
+  }
+  if(visible.has(id)&&!viewer.hasLayer(marker))marker.addTo(viewer);
+  if(!visible.has(id)&&viewer.hasLayer(marker))viewer.removeLayer(marker);
+  if(!visible.has(id)&&selectedId===id)selectedId=null;
+ });
+ updateStateLabelVisibility();
 }
 export function resetGlobe(){
-  if(!viewer) return;
-  selectedId=null;
-  viewer.selectedEntity=undefined;
-  flyTo(22.5,79);
+ if(!viewer)return;
+ selectedId=null;
+ viewer.flyTo([22.5,79],5,{animate:true,duration:.9});
 }
-
-export function zoomIn(){
-  if(!viewer)return;
-  const height=viewer.camera.positionCartographic.height;
-  viewer.camera.zoomIn(Math.max(20000,height*0.32));
-}
-export function zoomOut(){
-  if(!viewer)return;
-  const height=viewer.camera.positionCartographic.height;
-  viewer.camera.zoomOut(Math.max(20000,height*0.32));
-}
-
-export function flyToIndia(){flyTo(22.5,79)}
-export function flyToAssam(){flyTo(26.2,92.8)}
-export function flyToNortheast(){flyTo(26.4,93.2)}
+export function zoomIn(){if(viewer)viewer.zoomIn(.75,{animate:true})}
+export function zoomOut(){if(viewer)viewer.zoomOut(.75,{animate:true})}
+export function flyToIndia(){if(viewer)viewer.flyTo([22.5,79],5,{animate:true,duration:.9})}
+export function flyToAssam(){if(viewer)viewer.flyTo([26.2,92.8],7.5,{animate:true,duration:.9})}
+export function flyToNortheast(){if(viewer)viewer.flyTo([26.4,93.2],6.5,{animate:true,duration:.9})}
 export function getViewer(){return viewer}
