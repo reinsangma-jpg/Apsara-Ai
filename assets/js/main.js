@@ -1,9 +1,10 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-wildlife-expansion-02";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-wildlife-sanctuary-toggle-01";
 
 const $=id=>document.getElementById(id);
 let features=[];
 let activeFeature=null;
 let regionMode="all";
+let wildlifeSanctuariesEnabled=true;
 let slideIndex=0;
 let slideTimer=null;
 let lastFocusedElement=null;
@@ -46,6 +47,9 @@ function filteredFeatures(){
  const state=$("stateFilter").value;
  const type=$("typeFilter").value;
  return regionFeatures().filter(x=>(state==="all"||x.state===state)&&(type==="all"||x.type===type));
+}
+function mapVisibleFeatures(){
+ return filteredFeatures().filter(feature=>wildlifeSanctuariesEnabled||feature.type!=="Wildlife Sanctuary");
 }
 function closePanel(){
  $("placePanel").classList.remove("open");
@@ -380,7 +384,7 @@ function renderStates(){
   button.addEventListener("click",()=>{
    setRegionMode("northeast");
    $("stateFilter").value=state.name;$("typeFilter").value="all";
-   renderLocationList();setVisibleFeatures(filteredFeatures().map(x=>x.id));selectFeature(state.id,updatePanel);
+   renderLocationList();setVisibleFeatures(mapVisibleFeatures().map(x=>x.id));selectFeature(state.id,updatePanel);
    grid.querySelectorAll("button").forEach(el=>el.classList.toggle("active",el===button));
    $("explorer").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});
   });
@@ -399,7 +403,7 @@ function setRegionMode(mode){
  regionMode=mode;
  $("stateFilter").value="all";$("typeFilter").value="all";
  filterStateOptions();renderLocationList();closePanel();
- setVisibleFeatures(regionFeatures().map(x=>x.id));
+ setVisibleFeatures(mapVisibleFeatures().map(x=>x.id));
  updateRegionButtonState();
  if(mode==="assam")flyToAssam();
  if(mode==="northeast")flyToNortheast();
@@ -603,8 +607,8 @@ function setupSound(){
 }
 function setupControls(){
  document.querySelectorAll("[data-region-mode]").forEach(button=>button.addEventListener("click",()=>setRegionMode(button.dataset.regionMode)));
- $("stateFilter").addEventListener("change",()=>{renderLocationList();closePanel();setVisibleFeatures(filteredFeatures().map(x=>x.id))});
- $("typeFilter").addEventListener("change",()=>{renderLocationList();closePanel();setVisibleFeatures(filteredFeatures().map(x=>x.id))});
+ $("stateFilter").addEventListener("change",()=>{renderLocationList();closePanel();setVisibleFeatures(mapVisibleFeatures().map(x=>x.id))});
+ $("typeFilter").addEventListener("change",()=>{renderLocationList();closePanel();setVisibleFeatures(mapVisibleFeatures().map(x=>x.id))});
  $("locationSearch").addEventListener("input",renderSearch);
  $("locationSearch").addEventListener("keydown",event=>{
   if(event.key==="Enter"){const first=$("searchResults").querySelector("button");if(first)first.click()}
@@ -628,6 +632,15 @@ function setupControls(){
  $("riversToggle").addEventListener("click",()=>{
   const enabled=$("riversToggle").getAttribute("aria-pressed")!=="true";
   $("riversToggle").setAttribute("aria-pressed",String(enabled));$("riversToggle").textContent="Rivers: "+(enabled?"ON":"OFF");setRivers(enabled);
+ });
+ $("wildlifeToggle").addEventListener("click",()=>{
+  wildlifeSanctuariesEnabled=!wildlifeSanctuariesEnabled;
+  const button=$("wildlifeToggle");
+  button.setAttribute("aria-pressed",String(wildlifeSanctuariesEnabled));
+  button.textContent="Wildlife sanctuaries: "+(wildlifeSanctuariesEnabled?"ON":"OFF");
+  closePanel();
+  setVisibleFeatures(mapVisibleFeatures().map(feature=>feature.id));
+  setStatus(wildlifeSanctuariesEnabled?"WILDLIFE SANCTUARY MARKERS ON":"WILDLIFE SANCTUARY MARKERS HIDDEN");
  });
  $("riverNamesToggle").addEventListener("click",()=>{
   const enabled=$("riverNamesToggle").getAttribute("aria-pressed")!=="true";
@@ -658,7 +671,7 @@ async function startExplorerMap(){
  try{
   setStatus("LOADING THE GEOGRAPHY EXPLORER…");
   await createGlobe("cesiumContainer",features,updatePanel);
-  setVisibleFeatures(regionFeatures().map(x=>x.id));
+  setVisibleFeatures(mapVisibleFeatures().map(x=>x.id));
   $("globeLoading").classList.add("hidden");
   setStatus("MAP READY · WHEEL / PINCH TO ZOOM");
  }catch(error){
