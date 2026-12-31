@@ -449,3 +449,8 @@ body{top:0!important}
 .index-country-boundary{background:#ffd278}
 .map-index>p{margin:11px 0 0;color:#8fa9b8;font-size:8px;line-height:1.6}
 @media(max-width:600px){.map-index{padding:13px}.map-index-items{gap:9px 13px}.map-index-items>span{font-size:8px}.map-index-heading small{font-size:7px;text-align:right}}
+
+.location-dot-national-park{background:#20b65a!important;box-shadow:0 0 9px #20b65a66!important}
+.location-dot-wildlife-sanctuary{background:#101820!important;border:1px solid #d8e2e8;box-shadow:0 0 7px #0008!important}
+.location-dot-biosphere{background:#d6a62b!important;box-shadow:0 0 9px #d6a62b66!important}
+.location-dot-hotspot{background:#8d72d6!important;box-shadow:0 0 9px #8d72d666!important}
