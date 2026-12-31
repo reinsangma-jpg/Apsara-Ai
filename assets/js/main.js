@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-wildlife-sanctuary-toggle-01";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-wildlife-sanctuaries-574-01";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -51,6 +51,83 @@ function filteredFeatures(){
 function mapVisibleFeatures(){
  return filteredFeatures().filter(feature=>wildlifeSanctuariesEnabled||feature.type!=="Wildlife Sanctuary");
 }
+
+function sanctuaryKey(value){
+ return String(value||"").toLocaleLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\b(wildlife|bird|marine)\\s+sanctuary\\b/g,"").replace(/\\b(sanctuary|wls)\\b/g,"").replace(/[^a-z0-9]/g,"");
+}
+function geometryReferencePoint(geometry){
+ if(!geometry)return null;
+ if(geometry.type==="Point"&&Array.isArray(geometry.coordinates))return {lon:Number(geometry.coordinates[0]),lat:Number(geometry.coordinates[1])};
+ const pairs=[];
+ const collect=value=>{
+  if(!Array.isArray(value))return;
+  if(value.length>=2&&typeof value[0]==="number"&&typeof value[1]==="number"){pairs.push([value[0],value[1]]);return}
+  value.forEach(collect);
+ };
+ collect(geometry.coordinates);
+ if(!pairs.length)return null;
+ const lon=pairs.reduce((sum,p)=>sum+p[0],0)/pairs.length;
+ const lat=pairs.reduce((sum,p)=>sum+p[1],0)/pairs.length;
+ return {lon,lat};
+}
+async function loadNationalWildlifeSanctuaries(existing){
+ const endpoint="https://bharatmapsparivesh.parivesh.nic.in/parivesh_bharatmaps/rest/services/WaterBody/WaterBody/MapServer/5/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson";
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const response=await fetch(endpoint,{signal:controller.signal});
+  if(!response.ok)throw new Error("BharatMaps returned HTTP "+response.status);
+  const payload=await response.json();
+  const rows=Array.isArray(payload.features)?payload.features:[];
+  if(!rows.length)throw new Error("BharatMaps returned no sanctuary features.");
+  const known=new Set(existing.filter(item=>item.type==="Wildlife Sanctuary").map(item=>sanctuaryKey(item.name)));
+  const additions=[];
+  const stateAliases={
+   "jammu & kashmir":"Jammu and Kashmir",
+   "jammu and kashmir":"Jammu and Kashmir",
+   "andaman & nicobar islands":"Andaman and Nicobar Islands",
+   "andaman and nicobar":"Andaman and Nicobar Islands",
+   "dadra & nagar haveli":"Dadra and Nagar Haveli and Daman and Diu",
+   "daman & diu":"Dadra and Nagar Haveli and Daman and Diu",
+   "pondicherry":"Puducherry"
+  };
+  rows.forEach((row,index)=>{
+   const p=row.properties||{};
+   const rawName=p.tplname||p.name||p.name_of_protected_area||p.pa_name||p.wls_name||p.protected_area;
+   if(!rawName)return;
+   const key=sanctuaryKey(rawName);
+   if(!key||known.has(key))return;
+   const point=geometryReferencePoint(row.geometry);
+   if(!point||!Number.isFinite(point.lat)||!Number.isFinite(point.lon)||Math.abs(point.lat)>90||Math.abs(point.lon)>180)return;
+   let state=String(p.state||p.state_name||p.statename||p.stname||p.st_nm||p.state_ut||"India").trim();
+   state=stateAliases[state.toLocaleLowerCase()]||state;
+   const name=String(rawName).trim();
+   const id="bharatmaps-wls-"+key+"-"+String(index+1);
+   const mapName=/sanctuary/i.test(name)?name:name+" Wildlife Sanctuary";
+   additions.push({
+    id,name:mapName,state,type:"Wildlife Sanctuary",
+    region:["Assam","Arunachal Pradesh","Meghalaya","Manipur","Mizoram","Nagaland","Tripura","Sikkim"].includes(state)?"Northeast India":"India",
+    district:String(p.district||p.district_name||p.dist_name||""),
+    lat:point.lat,lon:point.lon,
+    summary:"Wildlife sanctuary reference point from the Government of India's BharatMaps Parivesh map layer.",
+    description:"This wildlife sanctuary is included in the BharatMaps Parivesh protected-area map layer. The marker uses the source geometry's reference point; it does not represent the full legal boundary of the sanctuary. For notification details and current management information, consult the relevant State or Union Territory Forest Department.",
+    officialUrl:"https://bharatmapsparivesh.parivesh.nic.in/",
+    googleMapsQuery:mapName+", "+state+", India",
+    images:[],
+    coordinatePrecision:"source-geometry-reference-point",
+    dataSource:"BharatMaps Parivesh · Wildlife Sanctuaries layer"
+   });
+   known.add(key);
+  });
+  return {features:existing.concat(additions),added:additions.length,sourceCount:rows.length};
+ }catch(error){
+  console.warn("National wildlife sanctuary layer could not be loaded; keeping the locally stored records.",error);
+  return {features:existing,added:0,sourceCount:0,error:error.message};
+ }finally{
+  clearTimeout(timeout);
+ }
+}
+
 function closePanel(){
  $("placePanel").classList.remove("open");
  $("placePanel").setAttribute("aria-hidden","true");
@@ -673,7 +750,8 @@ async function startExplorerMap(){
   await createGlobe("cesiumContainer",features,updatePanel);
   setVisibleFeatures(mapVisibleFeatures().map(x=>x.id));
   $("globeLoading").classList.add("hidden");
-  setStatus("MAP READY · WHEEL / PINCH TO ZOOM");
+  const sanctuaryCount=features.filter(item=>item.type==="Wildlife Sanctuary").length;
+  setStatus("MAP READY · "+sanctuaryCount+" WILDLIFE SANCTUARIES");
  }catch(error){
   console.error("Explorer map failed:",error);
   $("globeLoading").classList.add("hidden");
@@ -692,6 +770,10 @@ async function load(){
    const payload=await response.json();
    if(!Array.isArray(payload.features)||!payload.features.length)throw new Error("The location directory is empty.");
    features=payload.features;
+   setLoaderProgress(12,"Loading the national wildlife sanctuary inventory…");
+   const nationalSanctuaries=await loadNationalWildlifeSanctuaries(features);
+   features=nationalSanctuaries.features;
+   window.__wildlifeSanctuaryImport={added:nationalSanctuaries.added,sourceCount:nationalSanctuaries.sourceCount,error:nationalSanctuaries.error||null};
    setLoaderProgress(18,"Preparing the geographical directory…");
    renderStates();renderCards();filterStateOptions();renderLocationList();updateRegionButtonState();
    setLoaderProgress(26,"Building the interactive Earth…");
