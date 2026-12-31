@@ -1,7 +1,12 @@
 {
   "meta": {
     "title": "Major river educational guides",
-    "version": 1
+    "version": 2,
+    "compiledOn": "2026-12-31",
+    "riverGuideCount": 28,
+    "source": "Central Water Commission — River Basin data, Government of India",
+    "sourceUrl": "https://cwc.gov.in/en/file/29383/download",
+    "scopeNote": "This educational guide contains 28 named rivers and tributaries. The CWC source describes major river basins; the website's simplified route lines are illustrative and are not official hydrological GIS data."
   },
   "rivers": {
     "Indus": {
