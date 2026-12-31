@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261231-wildlife-01";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels} from "./globe.js?v=20261231-states-02";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -39,7 +39,7 @@ function reducedMotion(){return window.matchMedia("(prefers-reduced-motion: redu
 function regionFeatures(){
  if(regionMode==="assam")return features.filter(x=>x.state==="Assam");
  if(regionMode==="northeast")return features.filter(x=>x.region==="Northeast India");
- if(regionMode==="india")return features.filter(x=>x.region==="India"||x.type==="Country");
+ if(regionMode==="india")return features.filter(x=>x.region==="India"||x.region==="Northeast India"||x.type==="Country");
  return [...features];
 }
 function filteredFeatures(){
