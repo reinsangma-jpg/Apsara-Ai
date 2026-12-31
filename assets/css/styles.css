@@ -440,9 +440,9 @@ body{top:0!important}
 .map-index-items>span{display:inline-flex;align-items:center;gap:7px;font-size:9px;color:#c2d3dc}
 .index-dot{width:10px;height:10px;display:inline-block;border:1px solid #fff;border-radius:50%;box-shadow:0 0 7px #0006}
 .index-national-park{background:#20b65a}
-.index-wildlife-sanctuary{background:#101820}
-.index-biosphere{background:#d6a62b}
-.index-hotspot{background:#8d72d6}
+.index-wildlife-sanctuary{background:#000000}
+.index-biosphere{background:#8d72d6}
+.index-hotspot{background:#d6a62b}
 .index-line{width:17px;height:3px;display:inline-block;border-radius:3px}
 .index-river{background:#168dff}
 .index-state-boundary{background:#ff4658}
@@ -451,9 +451,9 @@ body{top:0!important}
 @media(max-width:600px){.map-index{padding:13px}.map-index-items{gap:9px 13px}.map-index-items>span{font-size:8px}.map-index-heading small{font-size:7px;text-align:right}}
 
 .location-dot-national-park{background:#20b65a!important;box-shadow:0 0 9px #20b65a66!important}
-.location-dot-wildlife-sanctuary{background:#101820!important;border:1px solid #d8e2e8;box-shadow:0 0 7px #0008!important}
-.location-dot-biosphere{background:#d6a62b!important;box-shadow:0 0 9px #d6a62b66!important}
-.location-dot-hotspot{background:#8d72d6!important;box-shadow:0 0 9px #8d72d666!important}
+.location-dot-wildlife-sanctuary{background:#000000!important;border:1px solid #d8e2e8;box-shadow:0 0 7px #0008!important}
+.location-dot-biosphere{background:#8d72d6!important;box-shadow:0 0 9px #8d72d666!important}
+.location-dot-hotspot{background:#d6a62b!important;box-shadow:0 0 9px #d6a62b66!important}
 
-.index-tiger-reserve{background:#f28c28}
-.location-dot-tiger-reserve{background:#f28c28!important;box-shadow:0 0 9px #f28c2866!important}
+.index-tiger-reserve{background:#ec4899}
+.location-dot-tiger-reserve{background:#ec4899!important;box-shadow:0 0 9px #ec489966!important}
