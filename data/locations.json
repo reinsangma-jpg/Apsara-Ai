@@ -3722,9 +3722,9 @@
       "lat": 26.716967,
       "lon": 90.295892,
       "district": "Kokrajhar and Chirang",
-      "summary": "Sikhna Jwhwlao is a notified national park in Assam, included here as an approximate geographic reference point.",
+      "summary": "Assam issued a preliminary notification on 5 March 2025 proposing to constitute Sikhna Jwhwlao National Park across 316.29 sq km in Kokrajhar and Chirang.",
       "description": "Sikhna Jwhwlao National Park is a protected area in Assam, in or around Kokrajhar and Chirang. It is mapped here using a published geographic reference coordinate so visitors can locate the general area and explore its ecological setting. The marker is a point reference, not the legal boundary or surveyed centroid of the protected area. The protected landscape may include multiple habitat types and ecological zones, and its precise extent should be checked against the relevant State Forest Department notification or official protected-area boundary dataset. Conservation management focuses on habitat integrity, native biodiversity, wildlife movement and reducing pressures such as fragmentation, disturbance, pollution and invasive species. This entry is intended for educational exploration; it should not be used for navigation, legal boundary interpretation or field operations.\n\nA national park is managed to conserve an ecological landscape and the natural processes that sustain it. Its habitats may include forests, grasslands, wetlands, river corridors, mountains or coastal ecosystems, depending on the local setting. These connected habitats provide food, shelter and breeding areas for mammals, birds, reptiles, amphibians, fish, insects and plant communities. Seasonal rainfall, fire, flooding, grazing and vegetation succession can all influence how the landscape changes through the year.\n\nFor Sikhna Jwhwlao National Park, the local setting matters. This record places the feature in Kokrajhar and Chirang, Assam. Its position in this part of India links it to surrounding landforms, drainage and vegetation patterns. The short site note is: Sikhna Jwhwlao is a notified national park in Assam, included here as an approximate geographic reference point. This context helps readers connect the mapped place with the wider region, while recognising that habitats and wildlife can differ across the site. Water availability, seasonal weather, vegetation structure and connections to nearby natural areas influence which species can use the site and when they are present. The location record is a geographic guide, not a substitute for a current management plan, field survey or official notification.",
-      "officialUrl": "https://v1.wii.gov.in/node/590",
+      "officialUrl": "https://environmentandforest.assam.gov.in/sites/default/files/swf_utility_folder/departments/envforest_lipl_in_oid_3/menu/document/document-131_1.pdf",
       "googleMapsQuery": "Sikhna Jwhwlao National Park, Assam, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
       "coordinatePrecision": "approximate-reference-point",
@@ -3734,7 +3734,11 @@
         "Sikhna Jwhwlao National Park Assam India birds mammals",
         "Sikhna Jwhwlao National Park Assam India landscape forest"
       ],
-      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file.",
+      "areaSqKm": 316.29,
+      "notificationDate": "2025-03-05",
+      "notificationType": "Preliminary notification under section 35(1)-(2) of the Wild Life (Protection) Act, 1972",
+      "legalStatusNote": "The source document declares the State's intention to constitute the park and appoints a Collector to inquire into rights. Do not treat this preliminary notification as a final boundary notification."
     },
     {
       "id": "dachigamnationalpark",
@@ -4779,10 +4783,10 @@
       "region": "India",
       "lat": 14.726944,
       "lon": 78.560833,
-      "district": "Kadapa",
+      "district": "YSR Kadapa (Proddatur)",
       "summary": "Rajiv Gandhi National Park, Rameswaram is a notified national park in Andhra Pradesh, included here as an approximate geographic reference point.",
       "description": "Rajiv Gandhi National Park, Rameswaram is a protected area in Andhra Pradesh, in or around Kadapa. It is mapped here using a published geographic reference coordinate so visitors can locate the general area and explore its ecological setting. The marker is a point reference, not the legal boundary or surveyed centroid of the protected area. The protected landscape may include multiple habitat types and ecological zones, and its precise extent should be checked against the relevant State Forest Department notification or official protected-area boundary dataset. Conservation management focuses on habitat integrity, native biodiversity, wildlife movement and reducing pressures such as fragmentation, disturbance, pollution and invasive species. This entry is intended for educational exploration; it should not be used for navigation, legal boundary interpretation or field operations.\n\nA national park is managed to conserve an ecological landscape and the natural processes that sustain it. Its habitats may include forests, grasslands, wetlands, river corridors, mountains or coastal ecosystems, depending on the local setting. These connected habitats provide food, shelter and breeding areas for mammals, birds, reptiles, amphibians, fish, insects and plant communities. Seasonal rainfall, fire, flooding, grazing and vegetation succession can all influence how the landscape changes through the year.\n\nFor Rajiv Gandhi National Park, Rameswaram, the local setting matters. This record places the feature in Kadapa, Andhra Pradesh. Its position in this part of India links it to surrounding landforms, drainage and vegetation patterns. The short site note is: Rajiv Gandhi National Park, Rameswaram is a notified national park in Andhra Pradesh, included here as an approximate geographic reference point. This context helps readers connect the mapped place with the wider region, while recognising that habitats and wildlife can differ across the site. Water availability, seasonal weather, vegetation structure and connections to nearby natural areas influence which species can use the site and when they are present. The location record is a geographic guide, not a substitute for a current management plan, field survey or official notification.",
-      "officialUrl": "https://v1.wii.gov.in/node/590",
+      "officialUrl": "https://v1.wii.gov.in/images/images/documents/mee/Mee_Team-5.pdf",
       "googleMapsQuery": "Rajiv Gandhi National Park, Rameswaram, Andhra Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
       "coordinatePrecision": "approximate-reference-point",
@@ -12335,11 +12339,11 @@
       "dataSource": "India ESZ Dashboard protected-area GeoJSON; Wikidata-linked location"
     }
   ],
-  "imageNote": "Photographs credited to their Wikimedia Commons authors with linked licence pages. Locations without a verified photograph display an explicitly labelled habitat illustration.",
-  "imagePolicy": "Wikimedia Commons photos are displayed with per-file author, source and licence. Other locations are looked up dynamically through the Commons API. If only regional habitat photographs are available, the UI marks them as context photographs rather than claiming they depict the exact protected area.",
-  "photoPolicy": "All protected-area, sanctuary, wetland, biosphere-reserve and biodiversity-hotspot cards have two preselected photographs stored in this local JSON dataset. No Google Maps API key or live image-search API is required for the default galleries. Every image includes its original Wikimedia Commons file page, author and reuse licence. Photographs without a confirmed exact capture location are marked regional-context and described as such.",
-  "photoProvider": "Static, directly hosted Wikimedia Commons media URLs; no client-side image search API or key is required. Each preloaded photo retains its source page, author and licence. Do not imply that a regional wildlife image was taken at a protected area unless the source page says so.",
-  "protectedAreaDataNote": "Expanded with additional national parks and wildlife sanctuaries using published reference coordinates. Markers are approximate point locations, not legal boundaries. The list is not claimed to be a complete official inventory. Tiger Reserve records were added from the National Tiger Conservation Authority's official list of 58 notified reserves; their point coordinates are approximate map references and are not legal boundaries.",
+  "imageNote": "47 of 582 location records currently have one or more preselected image references (133 image references in total). Other galleries may attempt a live Wikimedia Commons lookup; successful results and licences depend on the source file.",
+  "imagePolicy": "Stored photographs retain their Commons source page, author and licence metadata. Where a stored exact-location photograph is not available, the gallery may search Wikimedia Commons at runtime. A regional or habitat image must not be represented as a photograph taken inside the named protected area unless its source supports that claim.",
+  "photoPolicy": "Static photo coverage is partial: 47 location records have stored image arrays, while 535 do not. The gallery can attempt runtime Wikimedia Commons lookup for records without stored photos. Do not claim that every place has two confirmed photographs.",
+  "photoProvider": "Wikimedia Commons file URLs and metadata; runtime Commons API search uses the public Wikimedia endpoint and does not require a private API key.",
+  "protectedAreaDataNote": "The local map index contains 108 National Park-tagged records and 58 Tiger Reserve records. The Wildlife Institute of India national parks page reports 106 existing national parks (last updated 5 August 2025); some local entries reflect later or state-specific records and should not be used as a substitute for the dated official inventory. Tiger reserve records are cross-referenced against the NTCA's 58-reserve list. All markers are approximate points, not legal boundaries.",
   "sources": [
     {
       "name": "Wildlife Institute of India — Current list of Protected Areas",
@@ -12405,7 +12409,59 @@
       "name": "District Banaskantha, Government of Gujarat — Jessore Sloth Bear Sanctuary",
       "url": "https://banaskantha.nic.in/tourist-place/jessore-sloth-bear-sanctuary/",
       "note": "Official district government reference confirming sanctuary identity and location."
+    },
+    {
+      "name": "Wildlife Institute of India — National Parks",
+      "url": "https://v1.wii.gov.in/nwdc_national_parks",
+      "note": "Official WII inventory page reporting 106 existing national parks; page last updated 5 August 2025. Its published cutoff is retained rather than presented as a live 2026 count."
+    },
+    {
+      "name": "Wildlife Institute of India — Management Effectiveness Evaluation Reports",
+      "url": "https://www.wii.gov.in/mee-reports",
+      "note": "WII summary reporting 1,134 protected areas, including 106 national parks, 574 wildlife sanctuaries and 58 tiger reserves."
+    },
+    {
+      "name": "National Tiger Conservation Authority — FAQs",
+      "url": "https://ntca.gov.in/faqs/",
+      "note": "Official NTCA reference for 58 tiger reserves across 18 states; includes Madhav Tiger Reserve notified in 2025."
+    },
+    {
+      "name": "Press Information Bureau — India’s Biosphere Reserves",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331747&lang=1&reg=3",
+      "note": "MoEFCC backgrounder dated 2 November 2026: 18 notified biosphere reserves, 13 included in UNESCO's World Network."
+    },
+    {
+      "name": "Government of Assam — Preliminary notification for Sikhna Jwhwlao National Park",
+      "url": "https://environmentandforest.assam.gov.in/sites/default/files/swf_utility_folder/departments/envforest_lipl_in_oid_3/menu/document/document-131_1.pdf",
+      "note": "State preliminary notification under Wildlife (Protection) Act section 35(1)-(2), describing 316.29 sq km in Kokrajhar and Chirang; this is an intention-to-constitute notice, not represented here as a final boundary notification."
     }
   ],
-  "wildlifeSanctuaryDataNote": "Added deduplicated sanctuary reference points from the India ESZ Dashboard protected-area GeoJSON. This source contributes 348 features classified as Wildlife Sanctuary; local records already present were retained. Points are representative locations, not legal boundaries."
+  "wildlifeSanctuaryDataNote": "The local map currently contains 356 deduplicated Wildlife Sanctuary point records. This is a partial subset, not the full national inventory: WII's current MEE page reports 574 wildlife sanctuaries. Additional records must be added only after verifying the protected-area name, notified status, state and location against official or authoritative sources. Points are representative locations, not legal boundaries.",
+  "officialInventorySnapshot": {
+    "checkedOn": "2026-12-31",
+    "nationalParks": {
+      "officialCount": 106,
+      "source": "Wildlife Institute of India, National Parks page (last updated 5 August 2025)",
+      "url": "https://v1.wii.gov.in/nwdc_national_parks"
+    },
+    "wildlifeSanctuaries": {
+      "officialCount": 574,
+      "source": "Wildlife Institute of India, Management Effectiveness Evaluation reports",
+      "url": "https://www.wii.gov.in/mee-reports"
+    },
+    "tigerReserves": {
+      "officialCount": 58,
+      "source": "National Tiger Conservation Authority FAQ",
+      "url": "https://ntca.gov.in/faqs/"
+    },
+    "biosphereReserves": {
+      "officialCount": 18,
+      "unescoWorldNetworkCount": 13,
+      "source": "Ministry of Environment, Forest and Climate Change / Press Information Bureau, 2 November 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331747&lang=1&reg=3"
+    },
+    "states": 28,
+    "unionTerritories": 8,
+    "note": "Official inventory totals are source snapshots, not the number of records currently represented in this educational map. Categories overlap and local point records are not legal boundary datasets."
+  }
 }
