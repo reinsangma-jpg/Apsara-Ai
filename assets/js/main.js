@@ -111,7 +111,7 @@ function filterStateOptions(){
 function makeLocationButton(feature){
  const button=document.createElement("button");
  button.className="location-item";button.type="button";button.dataset.id=feature.id;
- const dot=document.createElement("span");dot.className="location-dot "+(feature.type==="National Park"?"location-dot-national-park":feature.type==="Wildlife Sanctuary"?"location-dot-wildlife-sanctuary":feature.type==="Biosphere Reserve"?"location-dot-biosphere":feature.type==="Biodiversity Hotspot"?"location-dot-hotspot":"");
+ const dot=document.createElement("span");dot.className="location-dot "+(feature.type==="National Park"?"location-dot-national-park":feature.type==="Wildlife Sanctuary"?"location-dot-wildlife-sanctuary":feature.type==="Biosphere Reserve"?"location-dot-biosphere":feature.type==="Biodiversity Hotspot"?"location-dot-hotspot":feature.type==="Tiger Reserve"?"location-dot-tiger-reserve":"");
  const content=document.createElement("span");
  const name=document.createElement("strong");name.textContent=feature.name;
  const meta=document.createElement("small");meta.textContent=feature.type+" · "+feature.state;
