@@ -517,18 +517,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .brand-mark{background:#92c800;color:#30251d}
 .desktop-nav a:hover,.desktop-nav a.active{color:#c4d783}
 .icon-button,.language-wrap{border-color:#c4d78355;background:#493526;color:#fdeecb}
-.hero{background-color:#30251d}
-.hero:after{background:linear-gradient(90deg,#30251df5 0%,#463426df 42%,#46342660 80%),linear-gradient(0deg,#30251d 0%,transparent 25%,transparent 82%,#30251d88)}
+.hero{background-color:#92c800}
+.hero:after{background:linear-gradient(90deg,#92c800f5 0%,#a8d33bdf 42%,#c4d78360 80%),linear-gradient(0deg,#92c800 0%,transparent 25%,transparent 82%,#92c80088)}
 .hero-grid{background-image:linear-gradient(#c4d7831a 1px,transparent 1px),linear-gradient(90deg,#c4d7831a 1px,transparent 1px)}
-.eyebrow,.hero-coordinate,.scroll-cue{color:#fdeecb}
+.eyebrow,.hero-coordinate,.scroll-cue{color:#493526}
 .eyebrow-dot,.live-dot{background:#92c800;box-shadow:0 0 13px #92c80088}
 .headline-accent{background:linear-gradient(100deg,#fdeecb,#c4d783 48%,#92c800);background-clip:text}
-.hero-copy{color:#e8d8b8}
+.hero-copy{color:#493526}
 .button-primary{background:#92c800;border-color:#92c800;color:#30251d}
 .button-primary:hover{background:#c4d783;border-color:#c4d783}
 .button-secondary{background:#7f5b4166;border-color:#c4d78399;color:#fdeecb}
 .hero-globe-wrap:before{border-color:#c4d78388;box-shadow:inset 0 0 45px #92c80024,0 0 50px #92c80022}
-.hero-globe-caption{border-color:#c4d78377;background:#30251ddd;color:#fdeecb}
+.hero-globe-caption{border-color:#7f5b4166;background:#7f5b41dd;color:#fdeecb}
 .map-control-deck{background:linear-gradient(125deg,#fdeecb,#c4d783 65%,#e7edc8);color:#493526}
 .map-control-deck .map-control-intro .section-kicker{color:#536b26}
 .map-control-deck .map-control-intro h2,.map-control-deck .map-control-intro p{color:#493526}
@@ -638,3 +638,10 @@ footer a:hover,.site-footer a:hover{color:#92c800}
  #explorer:before{transform:none;will-change:auto}
  .hero-globe-wrap,.hero-content,.hero-grid{will-change:auto}
 }
+
+/* Homepage palette correction: lime-green hero, walnut typography and accents */
+.hero h1{color:#493526}
+.hero .headline-accent{background:linear-gradient(100deg,#493526,#7f5b41 55%,#fdeecb);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero .button-primary{background:#7f5b41;border-color:#7f5b41;color:#fdeecb}
+.hero .button-secondary{background:#493526;border-color:#7f5b41;color:#fdeecb}
+.hero .hero-coordinate,.hero .eyebrow,.hero .scroll-cue{color:#493526}
