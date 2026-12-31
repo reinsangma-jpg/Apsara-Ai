@@ -492,3 +492,104 @@ body{top:0!important}
 .explorer-section>.map-index .map-index-items>span{color:#294d37}
 .explorer-section>.map-index>p{color:#557360}
 @media(max-width:600px){.explorer-section>.map-index{margin-top:18px;padding:16px}}
+
+/* KIWI PALETTE — lime, pistachio, champagne and walnut */
+:root{
+ --kiwi-lime:#92c800;
+ --kiwi-pistachio:#c4d783;
+ --kiwi-champagne:#fdeecb;
+ --kiwi-walnut:#7f5b41;
+ --night:#30251d;
+ --navy:#463426;
+ --panel:#594331;
+ --cyan:#92c800;
+ --mint:#c4d783;
+ --text:#fdeecb;
+ --muted:#d9c8a7;
+ --line:#7f5b414d;
+ --paper:#fdeecb;
+ --ink:#493526;
+ --green:#536b26;
+}
+::selection{background:#92c800;color:#30251d}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #92c800;outline-offset:3px}
+.site-header{border-color:#c4d78366;background:linear-gradient(135deg,#30251deF,#493526eF);box-shadow:0 12px 35px #21170f55}
+.brand-mark{background:#92c800;color:#30251d}
+.desktop-nav a:hover,.desktop-nav a.active{color:#c4d783}
+.icon-button,.language-wrap{border-color:#c4d78355;background:#493526;color:#fdeecb}
+.hero{background-color:#30251d}
+.hero:after{background:linear-gradient(90deg,#30251df5 0%,#463426df 42%,#46342660 80%),linear-gradient(0deg,#30251d 0%,transparent 25%,transparent 82%,#30251d88)}
+.hero-grid{background-image:linear-gradient(#c4d7831a 1px,transparent 1px),linear-gradient(90deg,#c4d7831a 1px,transparent 1px)}
+.eyebrow,.hero-coordinate,.scroll-cue{color:#fdeecb}
+.eyebrow-dot,.live-dot{background:#92c800;box-shadow:0 0 13px #92c80088}
+.headline-accent{background:linear-gradient(100deg,#fdeecb,#c4d783 48%,#92c800);background-clip:text}
+.hero-copy{color:#e8d8b8}
+.button-primary{background:#92c800;border-color:#92c800;color:#30251d}
+.button-primary:hover{background:#c4d783;border-color:#c4d783}
+.button-secondary{background:#7f5b4166;border-color:#c4d78399;color:#fdeecb}
+.hero-globe-wrap:before{border-color:#c4d78388;box-shadow:inset 0 0 45px #92c80024,0 0 50px #92c80022}
+.hero-globe-caption{border-color:#c4d78377;background:#30251ddd;color:#fdeecb}
+.map-control-deck{background:linear-gradient(125deg,#fdeecb,#c4d783 65%,#e7edc8);color:#493526}
+.map-control-deck .map-control-intro .section-kicker{color:#536b26}
+.map-control-deck .map-control-intro h2,.map-control-deck .map-control-intro p{color:#493526}
+.control-group{background:#fff8e8a8;border-color:#7f5b4140;box-shadow:8px 8px 22px #7f5b4120,-5px -5px 14px #ffffff9c}
+.control-group>span{color:#6a543e}
+.map-control-deck .clay-control{color:#493526!important;border:1px solid #7f5b4155!important;box-shadow:4px 5px 0 #7f5b4125,0 5px 12px #7f5b4118!important}
+.map-control-deck .control-reset,.map-control-deck .control-hotspots{background:linear-gradient(145deg,#fff4d5,#e8cf91)!important}
+.map-control-deck .control-fullscreen,.map-control-deck .control-rivers{background:linear-gradient(145deg,#dceaa9,#b7d06a)!important}
+.map-control-deck .control-state,.map-control-deck .control-parks{background:linear-gradient(145deg,#d7e9a0,#92c800)!important}
+.map-control-deck .control-national,.map-control-deck .control-biosphere{background:linear-gradient(145deg,#e5edc9,#c4d783)!important}
+.map-control-deck .control-labels,.map-control-deck .control-wildlife{background:linear-gradient(145deg,#fdf3dc,#e6d7b8)!important}
+.map-control-deck .control-river-names,.map-control-deck .control-tiger{background:linear-gradient(145deg,#d5dfb0,#a9bd69)!important}
+.explorer-section{background:linear-gradient(135deg,#493526,#30251d 62%,#5a432f)}
+.explorer-shell{background:#30251d;border-color:#c4d78355;box-shadow:0 25px 90px #21170f66}
+.map-topbar,.map-sidebar{background:#493526}
+.map-status,.map-topbar-hint{color:#fdeecb}
+.map-utility{background:#7f5b4166;border-color:#c4d78366;color:#fdeecb}
+.map-utility:hover{border-color:#92c800;color:#92c800}
+.search-box,.filter-block select{background:#30251d;border-color:#c4d78366;color:#fdeecb}
+.search-wrap label,.filter-block label,.quick-heading{color:#c4d783}
+.location-item{color:#fdeecb}
+.location-item:hover,.location-item.active{border-color:#92c800;background:#92c80018}
+.location-dot{box-shadow:0 0 9px #92c80044}
+.sidebar-note{background:#7f5b4126;border-color:#c4d78344;color:#e7d9bd}
+.map-index{background:linear-gradient(135deg,#fdeecb,#c4d783)!important;border-color:#7f5b4155!important;color:#493526!important}
+.map-index-heading span,.map-index-items>span,.map-index>p{color:#493526!important}
+.region-section,.india-section{background:linear-gradient(135deg,#fdeecb,#f7e4b9);color:#493526}
+.section-kicker-green,.feature-arrow{color:#617d22}
+.section-heading-light>p,.india-section .section-heading>p{color:#725b43}
+.feature-card{background:#fff7e6;border-color:#c4b58e;color:#493526}
+.feature-card:hover{border-color:#92c800;box-shadow:0 15px 35px #7f5b4120}
+.feature-tag{background:#e4edc6;color:#465b1c}
+.feature-arrow{color:#63851a}
+.feature-card p,.feature-meta{color:#735e48}
+.northeast-section{background:linear-gradient(135deg,#c4d783,#a9c65e 58%,#92c800);color:#493526}
+.northeast-section .section-heading>p{color:#55452f}
+.state-chip{background:#fdeecb;border-color:#7f5b4166;color:#493526}
+.state-chip b{color:#628500}
+.state-chip:hover,.state-chip.active{border-color:#536b26;background:#e9f2c8}
+.feature-grid-northeast .feature-card{background:#493526;border-color:#7f5b41;color:#fdeecb}
+.feature-grid-northeast .feature-card p,.feature-grid-northeast .feature-meta{color:#e2d2b3}
+.feature-grid-northeast .feature-tag{background:#c4d783;color:#493526}
+.feature-grid-northeast .feature-card:hover{border-color:#92c800}
+.intelligence-section{background:linear-gradient(135deg,#fdeecb,#f5e2b6);color:#493526}
+.intelligence-card,.intelligence-card-image{background:#fff8e9;border-color:#c4b58e}
+.intelligence-card span{color:#587322}
+.intelligence-card p{color:#725b43}
+.intelligence-icon{background:#c4d783;color:#493526}
+.source-strip{background:#eee1c1;border-color:#c4b58e}
+.source-strip>div span{color:#587322}
+.source-strip>a{border-color:#b8a37f;color:#493526}
+.source-strip>a:hover{background:#fdeecb}
+.discovery-strip{background:#493526;color:#fdeecb}
+.strip-panel{border-color:#c4d78355}
+.strip-kicker{color:#c4d783}
+footer,.site-footer{background:#30251d;color:#fdeecb}
+footer a:hover,.site-footer a:hover{color:#92c800}
+.mobile-nav{background:#30251df7}
+.mobile-nav>a span{color:#92c800}
+.place-panel{background:#493526;color:#fdeecb;border-color:#c4d78366}
+.panel-guide-text{color:#e9d9b8}
+.panel-guide-heading{color:#c4d783}
+.map-control-deck .clay-control[aria-pressed="false"]{background:linear-gradient(145deg,#f4ead2,#d9d0b7)!important;color:#6b5a45!important;opacity:1}
+@media(max-width:760px){.northeast-section{background:linear-gradient(155deg,#c4d783,#92c800)}}

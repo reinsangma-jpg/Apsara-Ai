@@ -394,6 +394,44 @@ function enableBackgroundPhotoLoading(){
   }else if(photoObserver)photoObserver.observe(pair);
  });
 }
+
+function setupKiwiMotion(){
+ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const revealTargets=[...document.querySelectorAll("#assam,#northeast,#india,#biodiversity,.discovery-strip,footer")];
+ const revealItems=[];
+ revealTargets.forEach(section=>{
+  const items=[section.querySelector(".section-heading"),...section.querySelectorAll(".feature-card,.state-chip,.intelligence-card,.source-strip,.strip-panel,footer .footer-grid>div,footer .footer-note,footer .footer-bottom")].filter(Boolean);
+  items.forEach((item,index)=>{item.classList.add("kiwi-reveal");item.style.setProperty("--kiwi-delay",Math.min(index%9,8)*75+"ms");revealItems.push(item)});
+ });
+ if(reduceMotion){revealItems.forEach(item=>item.classList.add("kiwi-visible"));return}
+ if("IntersectionObserver"in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("kiwi-visible");observer.unobserve(entry.target)}});
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  revealItems.forEach(item=>observer.observe(item));
+ }else revealItems.forEach(item=>item.classList.add("kiwi-visible"));
+ const hero=document.querySelector(".hero"),globe=document.querySelector(".hero-globe-wrap"),copy=document.querySelector(".hero-content");
+ if(!hero||!globe)return;
+ let frame=0,latestY=window.scrollY,px=0,py=0;
+ const paint=()=>{
+  frame=0;
+  const rect=hero.getBoundingClientRect();
+  const progress=Math.max(-1,Math.min(1,-rect.top/Math.max(1,rect.height)));
+  const x=px*10,y=py*8;
+  globe.style.transform="translate3d("+x+"px,calc(-49% + "+(progress*-34+y)+"px),0) rotate("+(-px*1.2)+"deg)";
+  if(copy)copy.style.transform="translate3d("+(-x*.22)+"px,"+(progress*-12)+"px,0)";
+ };
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(paint)};
+ window.addEventListener("scroll",schedule,{passive:true});
+ if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  hero.addEventListener("pointermove",event=>{
+   const r=hero.getBoundingClientRect();px=(event.clientX-r.left)/r.width-.5;py=(event.clientY-r.top)/r.height-.5;schedule();
+  });
+  hero.addEventListener("pointerleave",()=>{px=0;py=0;schedule()});
+ }
+ schedule();
+}
+
 function setupPhotoObserver(){
  if(!("IntersectionObserver" in window))return;
  photoObserver=new IntersectionObserver(entries=>{
@@ -790,7 +828,7 @@ async function load(){
 }
 setLoaderProgress(3,"Starting the Raha College Geography Department wall magazine…");
 try{
- setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();startCarousel();
+ setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();setupKiwiMotion();startCarousel();
  load();
 }catch(error){
  console.error("Website boot failed:",error);
