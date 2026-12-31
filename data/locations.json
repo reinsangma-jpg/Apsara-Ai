@@ -3681,7 +3681,14 @@
       "googleMapsQuery": "Balpakram National Park, South Garo Hills, Meghalaya, India",
       "commonsSearch": "Balpakram National Park Meghalaya canyon forest",
       "images": [],
-      "description": "Balpakram National Park lies in the South Garo Hills of Meghalaya, in the southern part of the Garo Hills near the Bangladesh border. Its name is often associated with the idea of a land of perpetual winds or spirits in Garo tradition, and the park is widely known for its dramatic plateau, steep escarpments, deep gorges and unusual rock formations. The mapped point is an approximate visitor reference; it does not represent the park's surveyed boundary. The protected landscape forms part of the wider Garo Hills, where heavy monsoon rainfall, dissected hills and short, fast-flowing streams shape the terrain.\n\nThe park contains a mosaic of tropical and subtropical vegetation. Forest patches occupy slopes and sheltered valleys, while grassland, scrub and rocky openings occur on exposed plateaus and ridges. Moisture, elevation and aspect create local differences in vegetation. These habitats support a range of mammals, birds, reptiles, amphibians and invertebrates. The wider Garo Hills are important for Asian elephants and other forest mammals, and the region is known for rich birdlife and diverse plant communities. Species records should be interpreted at the appropriate scale: not every animal reported from the Garo Hills is necessarily present throughout the national park.\n\nBalpakram is ecologically important because its forests and headwater catchments help retain soil, regulate runoff and maintain stream flow during the monsoon and drier months. Forest corridors connect habitat patches across a wider landscape, allowing wildlife to move between feeding, breeding and shelter areas. The park also protects a distinctive geological setting, where cliffs, caves, ravines and weathered rock surfaces create specialised microhabitats. Its cultural significance is equally notable, as local Garo traditions and place-based knowledge are closely associated with the landscape.\n\nConservation requires protection of forest cover, stream systems and wildlife movement routes, together with careful management of tourism and surrounding land use. Potential pressures include habitat fragmentation, fire, extraction of forest resources, road development and disturbance near sensitive sites. Their local extent should be assessed through monitoring rather than assumed uniformly. Effective stewardship depends on Meghalaya's forest authorities, scientific surveys and the participation of communities living around the protected area. Balpakram is therefore valuable not only as a scenic destination but as an important component of the biodiversity and cultural landscape of the Garo Hills."
+      "description": "Balpakram National Park lies in the South Garo Hills of Meghalaya, in the southern part of the Garo Hills near the Bangladesh border. Its name is often associated with the idea of a land of perpetual winds or spirits in Garo tradition, and the park is widely known for its dramatic plateau, steep escarpments, deep gorges and unusual rock formations. The mapped point is an approximate visitor reference; it does not represent the park's surveyed boundary. The protected landscape forms part of the wider Garo Hills, where heavy monsoon rainfall, dissected hills and short, fast-flowing streams shape the terrain.\n\nThe park contains a mosaic of tropical and subtropical vegetation. Forest patches occupy slopes and sheltered valleys, while grassland, scrub and rocky openings occur on exposed plateaus and ridges. Moisture, elevation and aspect create local differences in vegetation. These habitats support a range of mammals, birds, reptiles, amphibians and invertebrates. The wider Garo Hills are important for Asian elephants and other forest mammals, and the region is known for rich birdlife and diverse plant communities. Species records should be interpreted at the appropriate scale: not every animal reported from the Garo Hills is necessarily present throughout the national park.\n\nBalpakram is ecologically important because its forests and headwater catchments help retain soil, regulate runoff and maintain stream flow during the monsoon and drier months. Forest corridors connect habitat patches across a wider landscape, allowing wildlife to move between feeding, breeding and shelter areas. The park also protects a distinctive geological setting, where cliffs, caves, ravines and weathered rock surfaces create specialised microhabitats. Its cultural significance is equally notable, as local Garo traditions and place-based knowledge are closely associated with the landscape.\n\nConservation requires protection of forest cover, stream systems and wildlife movement routes, together with careful management of tourism and surrounding land use. Potential pressures include habitat fragmentation, fire, extraction of forest resources, road development and disturbance near sensitive sites. Their local extent should be assessed through monitoring rather than assumed uniformly. Effective stewardship depends on Meghalaya's forest authorities, scientific surveys and the participation of communities living around the protected area. Balpakram is therefore valuable not only as a scenic destination but as an important component of the biodiversity and cultural landscape of the Garo Hills.",
+      "wildlifePhotoSearchTerms": [
+        "Balpakram National Park Meghalaya India Wikimedia Commons",
+        "Balpakram National Park Meghalaya India wildlife animals",
+        "Balpakram National Park Meghalaya India birds mammals",
+        "Balpakram National Park Meghalaya India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "shiroi",
@@ -3697,7 +3704,14 @@
       "googleMapsQuery": "Shirui National Park, Ukhrul, Manipur, India",
       "commonsSearch": "Shirui National Park Ukhrul Manipur",
       "images": [],
-      "description": "Shirui National Park is located in Ukhrul district of Manipur, in the eastern hill country close to the Myanmar border. It is associated with the Shirui (also written Shirui) range, a landscape of steep slopes, ridgelines, valleys and montane forest. The mapped coordinate is an indicative location for the park area, not a cadastral boundary or a substitute for an official protected-area map. The surrounding hills form part of the larger Indo-Burma biogeographic region, where elevation, monsoon rainfall and varied terrain create a rich pattern of habitats.\n\nThe park's natural character is shaped by hill forests and high-elevation vegetation. Lower and middle slopes support broadleaf forest, while exposed ridges and higher ground can have more open vegetation, grasses and shrubs. The famous Shirui Lily, Lilium mackliniae, is associated with the Shirui hills and is a notable endemic plant of this landscape; its restricted distribution makes habitat protection especially important. The wider region also supports diverse orchids, other flowering plants, forest birds, small mammals, reptiles and invertebrates. Wildlife distribution varies with altitude and forest condition, so local survey records are more reliable than broad assumptions about species presence.\n\nShirui's ecological importance lies in its contribution to the conservation of montane forest biodiversity and the headwater environments of the Ukhrul hills. Forest cover helps stabilise steep slopes, reduce erosion, regulate runoff and maintain the small streams that feed downstream communities. The range also provides habitat continuity within a region where forest patches can be separated by cultivation, settlements and transport routes. Protecting native vegetation is essential for species with specialised habitat requirements, particularly plants with narrow ranges.\n\nConservation priorities include preventing forest degradation, controlling fires, managing invasive plants, limiting damaging extraction and ensuring that tourism does not trample fragile high-altitude vegetation. The Shirui Lily is vulnerable to habitat disturbance and changes in the condition of its restricted growing sites. Conservation is strongest when park management is supported by local communities, scientific monitoring and respect for customary knowledge and land-use practices. Shirui National Park is therefore significant as a protected hill ecosystem and as the landscape associated with one of Manipur's best-known endemic flowering plants."
+      "description": "Shirui National Park is located in Ukhrul district of Manipur, in the eastern hill country close to the Myanmar border. It is associated with the Shirui (also written Shirui) range, a landscape of steep slopes, ridgelines, valleys and montane forest. The mapped coordinate is an indicative location for the park area, not a cadastral boundary or a substitute for an official protected-area map. The surrounding hills form part of the larger Indo-Burma biogeographic region, where elevation, monsoon rainfall and varied terrain create a rich pattern of habitats.\n\nThe park's natural character is shaped by hill forests and high-elevation vegetation. Lower and middle slopes support broadleaf forest, while exposed ridges and higher ground can have more open vegetation, grasses and shrubs. The famous Shirui Lily, Lilium mackliniae, is associated with the Shirui hills and is a notable endemic plant of this landscape; its restricted distribution makes habitat protection especially important. The wider region also supports diverse orchids, other flowering plants, forest birds, small mammals, reptiles and invertebrates. Wildlife distribution varies with altitude and forest condition, so local survey records are more reliable than broad assumptions about species presence.\n\nShirui's ecological importance lies in its contribution to the conservation of montane forest biodiversity and the headwater environments of the Ukhrul hills. Forest cover helps stabilise steep slopes, reduce erosion, regulate runoff and maintain the small streams that feed downstream communities. The range also provides habitat continuity within a region where forest patches can be separated by cultivation, settlements and transport routes. Protecting native vegetation is essential for species with specialised habitat requirements, particularly plants with narrow ranges.\n\nConservation priorities include preventing forest degradation, controlling fires, managing invasive plants, limiting damaging extraction and ensuring that tourism does not trample fragile high-altitude vegetation. The Shirui Lily is vulnerable to habitat disturbance and changes in the condition of its restricted growing sites. Conservation is strongest when park management is supported by local communities, scientific monitoring and respect for customary knowledge and land-use practices. Shirui National Park is therefore significant as a protected hill ecosystem and as the landscape associated with one of Manipur's best-known endemic flowering plants.",
+      "wildlifePhotoSearchTerms": [
+        "Shirui National Park Manipur India Wikimedia Commons",
+        "Shirui National Park Manipur India wildlife animals",
+        "Shirui National Park Manipur India birds mammals",
+        "Shirui National Park Manipur India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "sikhnajwhwlaonationalpark",
@@ -3713,7 +3727,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Sikhna Jwhwlao National Park, Assam, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Sikhna Jwhwlao National Park Assam India Wikimedia Commons",
+        "Sikhna Jwhwlao National Park Assam India wildlife animals",
+        "Sikhna Jwhwlao National Park Assam India birds mammals",
+        "Sikhna Jwhwlao National Park Assam India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "dachigamnationalpark",
@@ -3729,7 +3750,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Dachigam National Park, Jammu and Kashmir, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Dachigam National Park Jammu and Kashmir India Wikimedia Commons",
+        "Dachigam National Park Jammu and Kashmir India wildlife animals",
+        "Dachigam National Park Jammu and Kashmir India birds mammals",
+        "Dachigam National Park Jammu and Kashmir India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "kishtwarhighaltitudenationalpark",
@@ -3745,7 +3773,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Kishtwar High Altitude National Park, Jammu and Kashmir, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Kishtwar High Altitude National Park Jammu and Kashmir India Wikimedia Commons",
+        "Kishtwar High Altitude National Park Jammu and Kashmir India wildlife animals",
+        "Kishtwar High Altitude National Park Jammu and Kashmir India birds mammals",
+        "Kishtwar High Altitude National Park Jammu and Kashmir India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "pinvalleynationalpark",
@@ -3761,7 +3796,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Pin Valley National Park, Himachal Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Pin Valley National Park Himachal Pradesh India Wikimedia Commons",
+        "Pin Valley National Park Himachal Pradesh India wildlife animals",
+        "Pin Valley National Park Himachal Pradesh India birds mammals",
+        "Pin Valley National Park Himachal Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "greathimalayannationalpark",
@@ -3777,7 +3819,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Great Himalayan National Park, Himachal Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Great Himalayan National Park Himachal Pradesh India Wikimedia Commons",
+        "Great Himalayan National Park Himachal Pradesh India wildlife animals",
+        "Great Himalayan National Park Himachal Pradesh India birds mammals",
+        "Great Himalayan National Park Himachal Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "simbalbaranationalpark",
@@ -3793,7 +3842,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Simbalbara National Park, Himachal Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Simbalbara National Park Himachal Pradesh India Wikimedia Commons",
+        "Simbalbara National Park Himachal Pradesh India wildlife animals",
+        "Simbalbara National Park Himachal Pradesh India birds mammals",
+        "Simbalbara National Park Himachal Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "inderkillanationalpark",
@@ -3809,7 +3865,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Inderkilla National Park, Himachal Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Inderkilla National Park Himachal Pradesh India Wikimedia Commons",
+        "Inderkilla National Park Himachal Pradesh India wildlife animals",
+        "Inderkilla National Park Himachal Pradesh India birds mammals",
+        "Inderkilla National Park Himachal Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "khirganganationalpark",
@@ -3825,7 +3888,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Khirganga National Park, Himachal Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Khirganga National Park Himachal Pradesh India Wikimedia Commons",
+        "Khirganga National Park Himachal Pradesh India wildlife animals",
+        "Khirganga National Park Himachal Pradesh India birds mammals",
+        "Khirganga National Park Himachal Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "valleyofflowersnationalpark",
@@ -3841,7 +3911,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Valley of Flowers National Park, Uttarakhand, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Valley of Flowers National Park Uttarakhand India Wikimedia Commons",
+        "Valley of Flowers National Park Uttarakhand India wildlife animals",
+        "Valley of Flowers National Park Uttarakhand India birds mammals",
+        "Valley of Flowers National Park Uttarakhand India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "nandadevinationalpark",
@@ -3857,7 +3934,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Nanda Devi National Park, Uttarakhand, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Nanda Devi National Park Uttarakhand India Wikimedia Commons",
+        "Nanda Devi National Park Uttarakhand India wildlife animals",
+        "Nanda Devi National Park Uttarakhand India birds mammals",
+        "Nanda Devi National Park Uttarakhand India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "rajajinationalpark",
@@ -3873,7 +3957,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Rajaji National Park, Uttarakhand, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Rajaji National Park Uttarakhand India Wikimedia Commons",
+        "Rajaji National Park Uttarakhand India wildlife animals",
+        "Rajaji National Park Uttarakhand India birds mammals",
+        "Rajaji National Park Uttarakhand India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "dudhwanationalpark",
@@ -3889,7 +3980,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Dudhwa National Park, Uttar Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Dudhwa National Park Uttar Pradesh India Wikimedia Commons",
+        "Dudhwa National Park Uttar Pradesh India wildlife animals",
+        "Dudhwa National Park Uttar Pradesh India birds mammals",
+        "Dudhwa National Park Uttar Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "valmikinationalpark",
@@ -3905,7 +4003,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Valmiki National Park, Bihar, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Valmiki National Park Bihar India Wikimedia Commons",
+        "Valmiki National Park Bihar India wildlife animals",
+        "Valmiki National Park Bihar India birds mammals",
+        "Valmiki National Park Bihar India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "betlanationalpark",
@@ -3921,7 +4026,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Betla National Park, Jharkhand, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Betla National Park Jharkhand India Wikimedia Commons",
+        "Betla National Park Jharkhand India wildlife animals",
+        "Betla National Park Jharkhand India birds mammals",
+        "Betla National Park Jharkhand India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "kangervalleynationalpark",
@@ -3937,7 +4049,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Kanger Valley National Park, Chhattisgarh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Kanger Valley National Park Chhattisgarh India Wikimedia Commons",
+        "Kanger Valley National Park Chhattisgarh India wildlife animals",
+        "Kanger Valley National Park Chhattisgarh India birds mammals",
+        "Kanger Valley National Park Chhattisgarh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "bhitarkanikanationalpark",
@@ -3953,7 +4072,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Bhitarkanika National Park, Odisha, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Bhitarkanika National Park Odisha India Wikimedia Commons",
+        "Bhitarkanika National Park Odisha India wildlife animals",
+        "Bhitarkanika National Park Odisha India birds mammals",
+        "Bhitarkanika National Park Odisha India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "similipalnationalpark",
@@ -3969,7 +4095,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Similipal National Park, Odisha, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Similipal National Park Odisha India Wikimedia Commons",
+        "Similipal National Park Odisha India wildlife animals",
+        "Similipal National Park Odisha India birds mammals",
+        "Similipal National Park Odisha India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mollemnationalpark",
@@ -3985,7 +4118,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mollem National Park, Goa, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mollem National Park Goa India Wikimedia Commons",
+        "Mollem National Park Goa India wildlife animals",
+        "Mollem National Park Goa India birds mammals",
+        "Mollem National Park Goa India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "blackbucknationalparkvelavadar",
@@ -4001,7 +4141,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Blackbuck National Park, Velavadar, Gujarat, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Blackbuck National Park, Velavadar Gujarat India Wikimedia Commons",
+        "Blackbuck National Park, Velavadar Gujarat India wildlife animals",
+        "Blackbuck National Park, Velavadar Gujarat India birds mammals",
+        "Blackbuck National Park, Velavadar Gujarat India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "marinenationalparkgulfofkutch",
@@ -4017,7 +4164,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Marine National Park, Gulf of Kutch, Gujarat, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Marine National Park, Gulf of Kutch Gujarat India Wikimedia Commons",
+        "Marine National Park, Gulf of Kutch Gujarat India wildlife animals",
+        "Marine National Park, Gulf of Kutch Gujarat India birds mammals",
+        "Marine National Park, Gulf of Kutch Gujarat India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "vansdanationalpark",
@@ -4033,7 +4187,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Vansda National Park, Gujarat, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Vansda National Park Gujarat India Wikimedia Commons",
+        "Vansda National Park Gujarat India wildlife animals",
+        "Vansda National Park Gujarat India birds mammals",
+        "Vansda National Park Gujarat India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "desertnationalpark",
@@ -4049,7 +4210,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Desert National Park, Rajasthan, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Desert National Park Rajasthan India Wikimedia Commons",
+        "Desert National Park Rajasthan India wildlife animals",
+        "Desert National Park Rajasthan India birds mammals",
+        "Desert National Park Rajasthan India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "keoladeonationalpark",
@@ -4065,7 +4233,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Keoladeo National Park, Rajasthan, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Keoladeo National Park Rajasthan India Wikimedia Commons",
+        "Keoladeo National Park Rajasthan India wildlife animals",
+        "Keoladeo National Park Rajasthan India birds mammals",
+        "Keoladeo National Park Rajasthan India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "sariskanationalpark",
@@ -4081,7 +4256,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Sariska National Park, Rajasthan, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Sariska National Park Rajasthan India Wikimedia Commons",
+        "Sariska National Park Rajasthan India wildlife animals",
+        "Sariska National Park Rajasthan India birds mammals",
+        "Sariska National Park Rajasthan India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "bandhavgarhnationalpark",
@@ -4097,7 +4279,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Bandhavgarh National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Bandhavgarh National Park Madhya Pradesh India Wikimedia Commons",
+        "Bandhavgarh National Park Madhya Pradesh India wildlife animals",
+        "Bandhavgarh National Park Madhya Pradesh India birds mammals",
+        "Bandhavgarh National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "pannanationalpark",
@@ -4113,7 +4302,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Panna National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Panna National Park Madhya Pradesh India Wikimedia Commons",
+        "Panna National Park Madhya Pradesh India wildlife animals",
+        "Panna National Park Madhya Pradesh India birds mammals",
+        "Panna National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "penchnationalpark",
@@ -4129,7 +4325,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Pench National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Pench National Park Madhya Pradesh India Wikimedia Commons",
+        "Pench National Park Madhya Pradesh India wildlife animals",
+        "Pench National Park Madhya Pradesh India birds mammals",
+        "Pench National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "satpuranationalpark",
@@ -4145,7 +4348,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Satpura National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Satpura National Park Madhya Pradesh India Wikimedia Commons",
+        "Satpura National Park Madhya Pradesh India wildlife animals",
+        "Satpura National Park Madhya Pradesh India birds mammals",
+        "Satpura National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "madhavnationalpark",
@@ -4161,7 +4371,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Madhav National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Madhav National Park Madhya Pradesh India Wikimedia Commons",
+        "Madhav National Park Madhya Pradesh India wildlife animals",
+        "Madhav National Park Madhya Pradesh India birds mammals",
+        "Madhav National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "vanviharnationalpark",
@@ -4177,7 +4394,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Van Vihar National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Van Vihar National Park Madhya Pradesh India Wikimedia Commons",
+        "Van Vihar National Park Madhya Pradesh India wildlife animals",
+        "Van Vihar National Park Madhya Pradesh India birds mammals",
+        "Van Vihar National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "sanjaynationalpark",
@@ -4193,7 +4417,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Sanjay National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Sanjay National Park Madhya Pradesh India Wikimedia Commons",
+        "Sanjay National Park Madhya Pradesh India wildlife animals",
+        "Sanjay National Park Madhya Pradesh India birds mammals",
+        "Sanjay National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mandlaplantfossilsnationalpark",
@@ -4209,7 +4440,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mandla Plant Fossils National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mandla Plant Fossils National Park Madhya Pradesh India Wikimedia Commons",
+        "Mandla Plant Fossils National Park Madhya Pradesh India wildlife animals",
+        "Mandla Plant Fossils National Park Madhya Pradesh India birds mammals",
+        "Mandla Plant Fossils National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "anshinationalpark",
@@ -4225,7 +4463,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Anshi National Park, Karnataka, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Anshi National Park Karnataka India Wikimedia Commons",
+        "Anshi National Park Karnataka India wildlife animals",
+        "Anshi National Park Karnataka India birds mammals",
+        "Anshi National Park Karnataka India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "nagaraholenationalpark",
@@ -4241,7 +4486,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Nagarahole National Park, Karnataka, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Nagarahole National Park Karnataka India Wikimedia Commons",
+        "Nagarahole National Park Karnataka India wildlife animals",
+        "Nagarahole National Park Karnataka India birds mammals",
+        "Nagarahole National Park Karnataka India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "bannerghattanationalpark",
@@ -4257,7 +4509,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Bannerghatta National Park, Karnataka, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Bannerghatta National Park Karnataka India Wikimedia Commons",
+        "Bannerghatta National Park Karnataka India wildlife animals",
+        "Bannerghatta National Park Karnataka India birds mammals",
+        "Bannerghatta National Park Karnataka India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "kudremukhnationalpark",
@@ -4273,7 +4532,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Kudremukh National Park, Karnataka, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Kudremukh National Park Karnataka India Wikimedia Commons",
+        "Kudremukh National Park Karnataka India wildlife animals",
+        "Kudremukh National Park Karnataka India birds mammals",
+        "Kudremukh National Park Karnataka India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "silentvalleynationalpark",
@@ -4289,7 +4555,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Silent Valley National Park, Kerala, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Silent Valley National Park Kerala India Wikimedia Commons",
+        "Silent Valley National Park Kerala India wildlife animals",
+        "Silent Valley National Park Kerala India birds mammals",
+        "Silent Valley National Park Kerala India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mudumalainationalpark",
@@ -4305,7 +4578,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mudumalai National Park, Tamil Nadu, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mudumalai National Park Tamil Nadu India Wikimedia Commons",
+        "Mudumalai National Park Tamil Nadu India wildlife animals",
+        "Mudumalai National Park Tamil Nadu India birds mammals",
+        "Mudumalai National Park Tamil Nadu India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mukurthinationalpark",
@@ -4321,7 +4601,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mukurthi National Park, Tamil Nadu, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mukurthi National Park Tamil Nadu India Wikimedia Commons",
+        "Mukurthi National Park Tamil Nadu India wildlife animals",
+        "Mukurthi National Park Tamil Nadu India birds mammals",
+        "Mukurthi National Park Tamil Nadu India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "guindynationalpark",
@@ -4337,7 +4624,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Guindy National Park, Tamil Nadu, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Guindy National Park Tamil Nadu India Wikimedia Commons",
+        "Guindy National Park Tamil Nadu India wildlife animals",
+        "Guindy National Park Tamil Nadu India birds mammals",
+        "Guindy National Park Tamil Nadu India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "gulfofmannarmarinenationalpark",
@@ -4353,7 +4647,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Gulf of Mannar Marine National Park, Tamil Nadu, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Gulf of Mannar Marine National Park Tamil Nadu India Wikimedia Commons",
+        "Gulf of Mannar Marine National Park Tamil Nadu India wildlife animals",
+        "Gulf of Mannar Marine National Park Tamil Nadu India birds mammals",
+        "Gulf of Mannar Marine National Park Tamil Nadu India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "anamudisholanationalpark",
@@ -4369,7 +4670,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Anamudi Shola National Park, Kerala, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Anamudi Shola National Park Kerala India Wikimedia Commons",
+        "Anamudi Shola National Park Kerala India wildlife animals",
+        "Anamudi Shola National Park Kerala India birds mammals",
+        "Anamudi Shola National Park Kerala India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mathikettansholanationalpark",
@@ -4385,7 +4693,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mathikettan Shola National Park, Kerala, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mathikettan Shola National Park Kerala India Wikimedia Commons",
+        "Mathikettan Shola National Park Kerala India wildlife animals",
+        "Mathikettan Shola National Park Kerala India birds mammals",
+        "Mathikettan Shola National Park Kerala India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "pambadumsholanationalpark",
@@ -4401,7 +4716,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Pambadum Shola National Park, Kerala, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Pambadum Shola National Park Kerala India Wikimedia Commons",
+        "Pambadum Shola National Park Kerala India wildlife animals",
+        "Pambadum Shola National Park Kerala India birds mammals",
+        "Pambadum Shola National Park Kerala India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "papikondanationalpark",
@@ -4417,7 +4739,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Papikonda National Park, Andhra Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Papikonda National Park Andhra Pradesh India Wikimedia Commons",
+        "Papikonda National Park Andhra Pradesh India wildlife animals",
+        "Papikonda National Park Andhra Pradesh India birds mammals",
+        "Papikonda National Park Andhra Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "srivenkateswaranationalpark",
@@ -4433,7 +4762,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Sri Venkateswara National Park, Andhra Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Sri Venkateswara National Park Andhra Pradesh India Wikimedia Commons",
+        "Sri Venkateswara National Park Andhra Pradesh India wildlife animals",
+        "Sri Venkateswara National Park Andhra Pradesh India birds mammals",
+        "Sri Venkateswara National Park Andhra Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "rajivgandhinationalparkrameswaram",
@@ -4449,7 +4785,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Rajiv Gandhi National Park, Rameswaram, Andhra Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Rajiv Gandhi National Park, Rameswaram Andhra Pradesh India Wikimedia Commons",
+        "Rajiv Gandhi National Park, Rameswaram Andhra Pradesh India wildlife animals",
+        "Rajiv Gandhi National Park, Rameswaram Andhra Pradesh India birds mammals",
+        "Rajiv Gandhi National Park, Rameswaram Andhra Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "kasubrahmanandareddynationalpark",
@@ -4465,7 +4808,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Kasu Brahmananda Reddy National Park, Telangana, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Kasu Brahmananda Reddy National Park Telangana India Wikimedia Commons",
+        "Kasu Brahmananda Reddy National Park Telangana India wildlife animals",
+        "Kasu Brahmananda Reddy National Park Telangana India birds mammals",
+        "Kasu Brahmananda Reddy National Park Telangana India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mahavirharinavanasthalinationalpark",
@@ -4481,7 +4831,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mahavir Harina Vanasthali National Park, Telangana, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mahavir Harina Vanasthali National Park Telangana India Wikimedia Commons",
+        "Mahavir Harina Vanasthali National Park Telangana India wildlife animals",
+        "Mahavir Harina Vanasthali National Park Telangana India birds mammals",
+        "Mahavir Harina Vanasthali National Park Telangana India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mrugavaninationalpark",
@@ -4497,7 +4854,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mrugavani National Park, Telangana, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mrugavani National Park Telangana India Wikimedia Commons",
+        "Mrugavani National Park Telangana India wildlife animals",
+        "Mrugavani National Park Telangana India birds mammals",
+        "Mrugavani National Park Telangana India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "gorumaranationalpark",
@@ -4513,7 +4877,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Gorumara National Park, West Bengal, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Gorumara National Park West Bengal India Wikimedia Commons",
+        "Gorumara National Park West Bengal India wildlife animals",
+        "Gorumara National Park West Bengal India birds mammals",
+        "Gorumara National Park West Bengal India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "jaldaparanationalpark",
@@ -4529,7 +4900,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Jaldapara National Park, West Bengal, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Jaldapara National Park West Bengal India Wikimedia Commons",
+        "Jaldapara National Park West Bengal India wildlife animals",
+        "Jaldapara National Park West Bengal India birds mammals",
+        "Jaldapara National Park West Bengal India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "neoravalleynationalpark",
@@ -4545,7 +4923,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Neora Valley National Park, West Bengal, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Neora Valley National Park West Bengal India Wikimedia Commons",
+        "Neora Valley National Park West Bengal India wildlife animals",
+        "Neora Valley National Park West Bengal India birds mammals",
+        "Neora Valley National Park West Bengal India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "singalilanationalpark",
@@ -4561,7 +4946,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Singalila National Park, West Bengal, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Singalila National Park West Bengal India Wikimedia Commons",
+        "Singalila National Park West Bengal India wildlife animals",
+        "Singalila National Park West Bengal India birds mammals",
+        "Singalila National Park West Bengal India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "campbellbaynationalpark",
@@ -4577,7 +4969,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Campbell Bay National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Campbell Bay National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "Campbell Bay National Park Andaman and Nicobar Islands India wildlife animals",
+        "Campbell Bay National Park Andaman and Nicobar Islands India birds mammals",
+        "Campbell Bay National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "galatheanationalpark",
@@ -4593,7 +4992,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Galathea National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Galathea National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "Galathea National Park Andaman and Nicobar Islands India wildlife animals",
+        "Galathea National Park Andaman and Nicobar Islands India birds mammals",
+        "Galathea National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mahatmagandhimarinenationalpark",
@@ -4609,7 +5015,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mahatma Gandhi Marine National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mahatma Gandhi Marine National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "Mahatma Gandhi Marine National Park Andaman and Nicobar Islands India wildlife animals",
+        "Mahatma Gandhi Marine National Park Andaman and Nicobar Islands India birds mammals",
+        "Mahatma Gandhi Marine National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "ranijhansimarinenationalpark",
@@ -4625,7 +5038,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Rani Jhansi Marine National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Rani Jhansi Marine National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "Rani Jhansi Marine National Park Andaman and Nicobar Islands India wildlife animals",
+        "Rani Jhansi Marine National Park Andaman and Nicobar Islands India birds mammals",
+        "Rani Jhansi Marine National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mountmanipurnationalpark",
@@ -4641,7 +5061,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Mount Manipur National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mount Manipur National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "Mount Manipur National Park Andaman and Nicobar Islands India wildlife animals",
+        "Mount Manipur National Park Andaman and Nicobar Islands India birds mammals",
+        "Mount Manipur National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "saddlepeaknationalpark",
@@ -4657,7 +5084,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Saddle Peak National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Saddle Peak National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "Saddle Peak National Park Andaman and Nicobar Islands India wildlife animals",
+        "Saddle Peak National Park Andaman and Nicobar Islands India birds mammals",
+        "Saddle Peak National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "southbuttonislandnationalpark",
@@ -4673,7 +5107,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "South Button Island National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "South Button Island National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "South Button Island National Park Andaman and Nicobar Islands India wildlife animals",
+        "South Button Island National Park Andaman and Nicobar Islands India birds mammals",
+        "South Button Island National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "middlebuttonislandnationalpark",
@@ -4689,7 +5130,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Middle Button Island National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Middle Button Island National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "Middle Button Island National Park Andaman and Nicobar Islands India wildlife animals",
+        "Middle Button Island National Park Andaman and Nicobar Islands India birds mammals",
+        "Middle Button Island National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "northbuttonislandnationalpark",
@@ -4705,7 +5153,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "North Button Island National Park, Andaman and Nicobar Islands, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "North Button Island National Park Andaman and Nicobar Islands India Wikimedia Commons",
+        "North Button Island National Park Andaman and Nicobar Islands India wildlife animals",
+        "North Button Island National Park Andaman and Nicobar Islands India birds mammals",
+        "North Button Island National Park Andaman and Nicobar Islands India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "qazinagnationalpark",
@@ -4721,7 +5176,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Qazinag National Park, Jammu and Kashmir, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Qazinag National Park Jammu and Kashmir India Wikimedia Commons",
+        "Qazinag National Park Jammu and Kashmir India wildlife animals",
+        "Qazinag National Park Jammu and Kashmir India birds mammals",
+        "Qazinag National Park Jammu and Kashmir India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "cityforestsalimalinationalpark",
@@ -4737,7 +5199,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "City Forest (Salim Ali) National Park, Jammu and Kashmir, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "City Forest National Park Jammu and Kashmir India Wikimedia Commons",
+        "City Forest National Park Jammu and Kashmir India wildlife animals",
+        "City Forest National Park Jammu and Kashmir India birds mammals",
+        "City Forest National Park Jammu and Kashmir India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "sultanpurnationalpark",
@@ -4753,7 +5222,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Sultanpur National Park, Haryana, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Sultanpur National Park Haryana India Wikimedia Commons",
+        "Sultanpur National Park Haryana India wildlife animals",
+        "Sultanpur National Park Haryana India birds mammals",
+        "Sultanpur National Park Haryana India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "kalesarnationalpark",
@@ -4769,7 +5245,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Kalesar National Park, Haryana, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Kalesar National Park Haryana India Wikimedia Commons",
+        "Kalesar National Park Haryana India wildlife animals",
+        "Kalesar National Park Haryana India birds mammals",
+        "Kalesar National Park Haryana India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "chandolinationalpark",
@@ -4785,7 +5268,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Chandoli National Park, Maharashtra, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Chandoli National Park Maharashtra India Wikimedia Commons",
+        "Chandoli National Park Maharashtra India wildlife animals",
+        "Chandoli National Park Maharashtra India birds mammals",
+        "Chandoli National Park Maharashtra India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "gugamalnationalpark",
@@ -4801,7 +5291,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Gugamal National Park, Maharashtra, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Gugamal National Park Maharashtra India Wikimedia Commons",
+        "Gugamal National Park Maharashtra India wildlife animals",
+        "Gugamal National Park Maharashtra India birds mammals",
+        "Gugamal National Park Maharashtra India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "nawegaonnationalpark",
@@ -4817,7 +5314,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Nawegaon National Park, Maharashtra, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Nawegaon National Park Maharashtra India Wikimedia Commons",
+        "Nawegaon National Park Maharashtra India wildlife animals",
+        "Nawegaon National Park Maharashtra India birds mammals",
+        "Nawegaon National Park Maharashtra India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "tadobanationalpark",
@@ -4833,7 +5337,14 @@
       "officialUrl": "https://v1.wii.gov.in/node/590",
       "googleMapsQuery": "Tadoba National Park, Maharashtra, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Tadoba National Park Maharashtra India Wikimedia Commons",
+        "Tadoba National Park Maharashtra India wildlife animals",
+        "Tadoba National Park Maharashtra India birds mammals",
+        "Tadoba National Park Maharashtra India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "overaaruwildlifesanctuary",
@@ -6081,7 +6592,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Eravikulam National Park, Kerala, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Eravikulam National Park Kerala India Wikimedia Commons",
+        "Eravikulam National Park Kerala India wildlife animals",
+        "Eravikulam National Park Kerala India birds mammals",
+        "Eravikulam National Park Kerala India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "dinosaurfossilsnationalpark",
@@ -6097,7 +6615,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Dinosaur Fossils National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Dinosaur Fossils National Park Madhya Pradesh India Wikimedia Commons",
+        "Dinosaur Fossils National Park Madhya Pradesh India wildlife animals",
+        "Dinosaur Fossils National Park Madhya Pradesh India birds mammals",
+        "Dinosaur Fossils National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "kunonationalpark",
@@ -6113,7 +6638,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Kuno National Park, Madhya Pradesh, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Kuno National Park Madhya Pradesh India Wikimedia Commons",
+        "Kuno National Park Madhya Pradesh India wildlife animals",
+        "Kuno National Park Madhya Pradesh India birds mammals",
+        "Kuno National Park Madhya Pradesh India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "penchnationalparkmaharashtra",
@@ -6129,7 +6661,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Pench National Park (Maharashtra), Maharashtra, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Pench National Park Maharashtra India Wikimedia Commons",
+        "Pench National Park Maharashtra India wildlife animals",
+        "Pench National Park Maharashtra India birds mammals",
+        "Pench National Park Maharashtra India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "sanjaygandhinationalpark",
@@ -6145,7 +6684,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Sanjay Gandhi National Park, Maharashtra, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Sanjay Gandhi National Park Maharashtra India Wikimedia Commons",
+        "Sanjay Gandhi National Park Maharashtra India wildlife animals",
+        "Sanjay Gandhi National Park Maharashtra India birds mammals",
+        "Sanjay Gandhi National Park Maharashtra India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "mukundrahillsnationalpark",
@@ -6161,7 +6707,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Mukundra Hills National Park, Rajasthan, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Mukundra Hills National Park Rajasthan India Wikimedia Commons",
+        "Mukundra Hills National Park Rajasthan India wildlife animals",
+        "Mukundra Hills National Park Rajasthan India birds mammals",
+        "Mukundra Hills National Park Rajasthan India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "indiragandhianamalainationalpark",
@@ -6177,7 +6730,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Indira Gandhi (Anamalai) National Park, Tamil Nadu, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Indira Gandhi National Park Tamil Nadu India Wikimedia Commons",
+        "Indira Gandhi National Park Tamil Nadu India wildlife animals",
+        "Indira Gandhi National Park Tamil Nadu India birds mammals",
+        "Indira Gandhi National Park Tamil Nadu India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "gangotrinationalpark",
@@ -6193,7 +6753,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Gangotri National Park, Uttarakhand, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Gangotri National Park Uttarakhand India Wikimedia Commons",
+        "Gangotri National Park Uttarakhand India wildlife animals",
+        "Gangotri National Park Uttarakhand India birds mammals",
+        "Gangotri National Park Uttarakhand India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "govindpashuviharnationalpark",
@@ -6209,7 +6776,14 @@
       "officialUrl": "https://v1.wii.gov.in/nwdc_national_parks",
       "googleMapsQuery": "Govind Pashu Vihar National Park, Uttarakhand, India",
       "coordinateSource": "Wikimedia Commons Wiki Loves Earth India protected-area list / Wikidata geographic coordinate; approximate point reference",
-      "coordinatePrecision": "approximate-reference-point"
+      "coordinatePrecision": "approximate-reference-point",
+      "wildlifePhotoSearchTerms": [
+        "Govind Pashu Vihar National Park Uttarakhand India Wikimedia Commons",
+        "Govind Pashu Vihar National Park Uttarakhand India wildlife animals",
+        "Govind Pashu Vihar National Park Uttarakhand India birds mammals",
+        "Govind Pashu Vihar National Park Uttarakhand India landscape forest"
+      ],
+      "wildlifePhotoNote": "Photo search targets this specific national park and its documented habitat/fauna. Wikimedia Commons results are loaded when the gallery opens; individual image availability and licensing are shown from each source file."
     },
     {
       "id": "tiger-nagarjunsagar-srisailam",
