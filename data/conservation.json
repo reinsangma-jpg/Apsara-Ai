@@ -1,11 +1,17 @@
 {
   "meta": {
     "title": "India Biosphere Reserves and Biodiversity Hotspots",
-    "compiledOn": "2026-12-30",
-    "biosphereReserveSource": "Ministry of Environment, Forest and Climate Change / Press Information Bureau, India’s Biosphere Reserves (2026)",
-    "hotspotSource": "National Biodiversity Authority, India National Biodiversity Action Plan 2019; Botanical Survey of India ENVIS",
+    "compiledOn": "2026-12-31",
+    "biosphereReserveSource": "MoEFCC / Press Information Bureau, India’s Biosphere Reserves, 2 November 2026: 18 notified reserves, 13 in UNESCO's World Network.",
+    "hotspotSource": "National Biodiversity Authority, India National Biodiversity Action Plan 2019; Botanical Survey of India ENVIS. Hotspot extents are biogeographic regions, not protected-area boundaries.",
     "coordinateNote": "Map coordinates are approximate representative points for exploration only. They are not reserve boundaries or official survey coordinates.",
-    "boundaryNote": "The biosphere reserve and hotspot records here are point references. No official reserve or hotspot polygon boundaries are supplied in this file."
+    "boundaryNote": "The biosphere reserve and hotspot records here are point references. No official reserve or hotspot polygon boundaries are supplied in this file.",
+    "officialSnapshot": {
+      "biosphereReserves": 18,
+      "unescoWorldNetwork": 13,
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331747&lang=1&reg=3",
+      "checkedOn": "2026-12-31"
+    }
   },
   "features": [
     {
