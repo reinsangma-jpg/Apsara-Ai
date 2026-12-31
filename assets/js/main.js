@@ -53,7 +53,7 @@ function mapVisibleFeatures(){
 }
 
 function sanctuaryKey(value){
- return String(value||"").toLocaleLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\b(wildlife|bird|marine)\\s+sanctuary\\b/g,"").replace(/\\b(sanctuary|wls)\\b/g,"").replace(/[^a-z0-9]/g,"");
+ return String(value||"").toLocaleLowerCase().replaceAll("wildlife sanctuary","").replaceAll("bird sanctuary","").replaceAll("marine sanctuary","").replaceAll("sanctuary","").replaceAll("wls","").replace(/[^a-z0-9]/g,"");
 }
 function geometryReferencePoint(geometry){
  if(!geometry)return null;
