@@ -163,9 +163,15 @@ function updatePanel(feature){
   }).catch(()=>{});
  }
  $("panelName").textContent=feature.name;
+ if(isWildlifeFeature(feature)&&featurePhotos(feature).length<4){
+  ensureFeaturePhotos(feature).then(photos=>{
+   if(activeFeature!==feature)return;
+   if(photos[0]){panelImage.src=photos[0].url;panelImage.alt=photos[0].description||"Wildlife photograph at "+feature.name;panelImage.classList.remove("no-photo");$("panelImageLabel").textContent="OPEN PHOTO GALLERY ↗"}
+  }).catch(()=>{});
+ }
 
  $("panelSummary").textContent=feature.summary||"Explore the geography and ecological setting of this location.";
- const guideText=$("panelGuideText");if(guideText){guideText.textContent=feature.description||feature.summary||"A detailed guide for this location is being prepared.";guideText.setAttribute("aria-label","Full geographical and ecological guide for "+feature.name);}
+ const guideText=$("panelGuideText");if(guideText){guideText.textContent=feature.description||feature.summary||"A detailed guide for this location is being prepared.";guideText.setAttribute("aria-label","300 to 400 word location summary for "+feature.name);}
  let cultureSection=$("panelCulture");
  if(feature.type==="State"&&feature.culture){
   if(!cultureSection){cultureSection=document.createElement("section");cultureSection.id="panelCulture";cultureSection.className="panel-culture";$("panelFacts").insertAdjacentElement("beforebegin",cultureSection)}
@@ -237,81 +243,59 @@ function normaliseStoredPhoto(photo){
   scope:photo.scope||"exact-location"
  };
 }
+function isHumanDepictionPhoto(photo){
+ const text=[photo.title,photo.displayName,photo.description,photo.caption,photo.alt,photo.url].join(" ").toLowerCase();
+ return /\\b(people|person|man|woman|men|women|tourist|tourists|visitor|visitors|guide|guides|officer|officers|ranger|rangers|children|child|crowd|portrait|villager|villagers|dancer|dancers|farmer|farmers|worker|workers|selfie|safari jeep|safari vehicle|tour group)\\b/.test(text);
+}
+function isWildlifeFeature(feature){return feature.type!=="State"&&feature.type!=="Country"}
 function featurePhotos(feature){
- if(Array.isArray(feature._photos)&&feature._photos.length)return feature._photos;
- if(Array.isArray(feature.images)&&feature.images.length)return feature.images.map(normaliseStoredPhoto);
- if(feature.image)return [normaliseStoredPhoto({url:feature.image,source:feature.imageSource,author:feature.imageAuthor,license:feature.imageLicense,licenseUrl:feature.imageLicenseUrl,description:feature.imageCaption})];
- return [];
+ const saved=Array.isArray(feature._photos)&&feature._photos.length?feature._photos:(Array.isArray(feature.images)?feature.images.map(normaliseStoredPhoto):(feature.image?[normaliseStoredPhoto({url:feature.image,source:feature.imageSource,author:feature.imageAuthor,license:feature.imageLicense,licenseUrl:feature.imageLicenseUrl,description:feature.imageCaption})]:[]));
+ return isWildlifeFeature(feature)?saved.filter(photo=>!isHumanDepictionPhoto(photo)):saved;
 }
 function commonsSearchUrl(feature){
  return "https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(feature.name+" "+feature.state+" India")+"&title=Special:MediaSearch&type=image";
 }
 async function ensureFeaturePhotos(feature){
  const saved=featurePhotos(feature);
- if(saved.length>=2){feature._photos=saved;return saved}
+ if(saved.length>=4){feature._photos=saved.slice(0,4);return feature._photos}
  if(feature._photosPromise)return feature._photosPromise;
  feature._photosPromise=(async()=>{
+  const wildlife=isWildlifeFeature(feature);
   const terms=feature.type==="State"
-   ?[...(feature.culture?.photoSearchTerms||[]),
-     feature.name+" traditional dress India",
-     feature.name+" traditional clothing",
-     feature.name+" festival",
-     feature.name+" people culture",
-     feature.name]
-   :[feature.name+" "+feature.state+" India",feature.name+" India",feature.name];
-  const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").trim();
+   ?[...(feature.culture?.photoSearchTerms||[]),feature.name+" traditional dress India",feature.name+" traditional clothing",feature.name+" festival",feature.name+" people culture",feature.name]
+   :[feature.name+" "+feature.state+" India wildlife",feature.name+" "+feature.state+" birds animals",feature.name+" India mammals birds",feature.name+" wildlife fauna India",feature.name+" "+feature.state+" forest wildlife"];
+  const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").replace(/\\s+/g," ").trim();
   const collected=[...saved],seen=new Set(collected.map(photo=>photo.title||photo.url));
   let lastError=null;
   for(const term of [...new Set(terms)]){
+   if(collected.length>=4)break;
    try{
-    const searchParams=new URLSearchParams({
-     action:"query",list:"search",srsearch:term,srnamespace:"6",srlimit:"40",
-     format:"json",origin:"*",utf8:"1"
-    });
-    const searchResponse=await fetch("https://commons.wikimedia.org/w/api.php?"+searchParams.toString(),{
-     headers:{"Accept":"application/json"}
-    });
+    const searchParams=new URLSearchParams({action:"query",list:"search",srsearch:term+" -tourist -people -portrait -visitor -guide",srnamespace:"6",srlimit:"50",format:"json",origin:"*",utf8:"1"});
+    const searchResponse=await fetch("https://commons.wikimedia.org/w/api.php?"+searchParams.toString(),{headers:{"Accept":"application/json"}});
     if(!searchResponse.ok)throw new Error("Commons search HTTP "+searchResponse.status);
     const searchResult=await searchResponse.json();
     const titles=(searchResult.query?.search||[]).map(item=>item.title).filter(Boolean);
     if(!titles.length)continue;
-    const imageParams=new URLSearchParams({
-     action:"query",titles:titles.join("|"),prop:"imageinfo",
-     iiprop:"url|extmetadata",iiurlwidth:"1200",format:"json",origin:"*"
-    });
-    const imageResponse=await fetch("https://commons.wikimedia.org/w/api.php?"+imageParams.toString(),{
-     headers:{"Accept":"application/json"}
-    });
+    const imageParams=new URLSearchParams({action:"query",titles:titles.join("|"),prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1200",format:"json",origin:"*"});
+    const imageResponse=await fetch("https://commons.wikimedia.org/w/api.php?"+imageParams.toString(),{headers:{"Accept":"application/json"}});
     if(!imageResponse.ok)throw new Error("Commons image details HTTP "+imageResponse.status);
     const imageResult=await imageResponse.json();
     for(const page of Object.values(imageResult.query?.pages||{})){
      const info=page.imageinfo?.[0];if(!info)continue;
-     const title=page.title||feature.name;
-     if(seen.has(title))continue;
-     const mime=String(info.mime||"");
-     if(mime&&!/^image\/(jpeg|png|webp|gif)$/i.test(mime))continue;
+     const title=page.title||feature.name;if(seen.has(title))continue;
+     const mime=String(info.mime||"");if(mime&&!/^image\\/(jpeg|png|webp|gif)$/i.test(mime))continue;
+     const meta=info.extmetadata||{};
+     const description=clean(meta.ImageDescription?.value||title||feature.name);
+     const candidate={title,displayName:title,description,caption:description,alt:description,url:info.thumburl||info.url};
+     if(wildlife&&isHumanDepictionPhoto(candidate))continue;
      const fileName=title.replace(/^File:/i,"");
      const directUrl="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(fileName)+"?width=1200";
-     const url=directUrl||info.thumburl||info.url;
-     if(!url)continue;
-     const meta=info.extmetadata||{};
-     const license=clean(meta.LicenseShortName?.value||"License details on source page");
-     const photo={
-      url,thumb:info.thumburl||url,fallbackUrl:info.url||info.thumburl||url,
-      title,displayName:title,
-      sourceUrl:info.descriptionurl||info.url||"https://commons.wikimedia.org/",
-      author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),
-      license,licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
-      credit:clean(meta.Credit?.value||"Wikimedia Commons contributor"),
-      description:clean(meta.ImageDescription?.value||title||feature.name),
-      scope:"location-search"
-     };
-     seen.add(title);collected.push(photo);
+     const photo={...candidate,url:directUrl,thumb:info.thumburl||directUrl,fallbackUrl:info.url||info.thumburl||directUrl,sourceUrl:info.descriptionurl||info.url||"https://commons.wikimedia.org/",author:clean(meta.Artist?.value||meta.Credit?.value||"Photographer not stated"),license:clean(meta.LicenseShortName?.value||"License details on source page"),licenseUrl:meta.LicenseUrl?.value||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",credit:clean(meta.Credit?.value||"Wikimedia Commons contributor"),scope:"location-search"};
+     seen.add(title);collected.push(photo);if(collected.length>=4)break;
     }
-    if(collected.length>=2)break;
    }catch(error){lastError=error}
   }
-  feature._photos=collected.slice(0,8);
+  feature._photos=collected.slice(0,4);
   if(!feature._photos.length&&lastError)throw lastError;
   return feature._photos;
  })().finally(()=>{delete feature._photosPromise});
@@ -592,7 +576,7 @@ function openImageViewer(feature,index=0){
  }
  $("imageViewer").classList.add("open");$("imageViewer").setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";$("closeImageViewer").focus();
- if(currentGalleryImages.length<2)fetchGoogleMapsGallery(feature,requestId);
+ if(currentGalleryImages.length<4)fetchGoogleMapsGallery(feature,requestId);
 }
 function closeImageViewer(){
  $("imageViewer").classList.remove("open");$("imageViewer").setAttribute("aria-hidden","true");
