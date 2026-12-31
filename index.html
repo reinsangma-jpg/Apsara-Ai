@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261230-12">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261231-guides-04">
   <script>window.CESIUM_BASE_URL = "https://cesium.com/downloads/cesiumjs/releases/1.133/Build/Cesium/";</script>
 </head>
 <body>
@@ -131,7 +131,7 @@
             <div class="globe-controls"><button id="goIndia" aria-label="Return the globe to India">IN</button><button id="mapZoomIn" aria-label="Zoom in on the map">＋</button><button id="mapZoomOut" aria-label="Zoom out on the map">−</button></div>
             <div class="imagery-switcher" role="group" aria-label="Map imagery"><button data-imagery="satellite" class="active">Satellite</button><button data-imagery="standard">Standard</button><button data-imagery="topographic">Topo</button></div>
             <div class="map-attribution" id="mapAttribution">Imagery: Esri World Imagery</div><div class="map-legend" aria-label="Map boundary legend"><span><i class="national"></i> National boundary</span><span><i class="state"></i> State boundaries</span><span>● State labels</span></div>
-            <aside class="place-panel" id="placePanel" aria-live="polite" aria-hidden="true"><button class="panel-close" id="closePanel" aria-label="Close location details">×</button><div class="panel-kicker" id="panelType">PROTECTED AREA</div><button class="panel-image" id="panelImageButton" type="button" aria-label="Open place image"><img id="panelImage" alt="Google Maps place photograph"><span id="panelImageLabel">VIEW IMAGE ↗</span></button><h3 id="panelName">Select a location</h3><p id="panelSummary">Choose a marker or a location from the directory.</p><div class="panel-facts" id="panelFacts"></div><div class="panel-accuracy">LOCATION POINT · APPROXIMATE COORDINATES</div><a class="panel-source" id="panelSource" href="https://forest.assam.gov.in/" target="_blank" rel="noopener">Open official reference ↗</a></aside>
+            <aside class="place-panel" id="placePanel" aria-live="polite" aria-hidden="true"><button class="panel-close" id="closePanel" aria-label="Close location details">×</button><div class="panel-kicker" id="panelType">PROTECTED AREA</div><button class="panel-image" id="panelImageButton" type="button" aria-label="Open place image"><img id="panelImage" alt="Google Maps place photograph"><span id="panelImageLabel">VIEW IMAGE ↗</span></button><h3 id="panelName">Select a location</h3><p id="panelSummary">Choose a marker or a location from the directory.</p><h4 class="panel-guide-heading">ABOUT THIS PLACE</h4><div id="panelGuideText" class="panel-guide-text">Select a map location to read its geographical and ecological guide.</div><div class="panel-facts" id="panelFacts"></div><div class="panel-accuracy">LOCATION POINT · APPROXIMATE COORDINATES</div><a class="panel-source" id="panelSource" href="https://forest.assam.gov.in/" target="_blank" rel="noopener">Open official reference ↗</a></aside>
             <div class="map-compass" aria-hidden="true"><span>N</span><b>↑</b></div>
           </div>
         </div>
@@ -181,7 +181,7 @@
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>\n  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <script type="module" src="./assets/js/main.js?v=20261231-rivers-03" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
+  <script type="module" src="./assets/js/main.js?v=20261231-guides-04" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
   <script>
     function googleTranslateElementInit() {
       if (!window.google || !google.translate) return;

@@ -203,7 +203,7 @@ function updateStateLabelVisibility(){
  if(shouldShow&&!viewer.hasLayer(stateLabelLayer))stateLabelLayer.addTo(viewer);
  if(!shouldShow&&viewer.hasLayer(stateLabelLayer))viewer.removeLayer(stateLabelLayer);
 }
-async function loadRiverNetwork(){
+async function loadRiverNetwork(onSelect=mapOnSelect){
  if(!viewer)return;
  const response=await fetch("./data/india-major-rivers.geojson",{cache:"force-cache"});
  if(!response.ok)throw new Error("River network data unavailable ("+response.status+").");
@@ -213,7 +213,17 @@ async function loadRiverNetwork(){
   style:()=>({color:"#061b32",weight:6,opacity:.78,lineCap:"round",lineJoin:"round"}),
   onEachFeature:(feature,layer)=>{
    layer.setStyle({color:"#168dff",weight:3.25,opacity:.98,lineCap:"round",lineJoin:"round"});
-   layer.bindTooltip(escapeHtml(feature.properties?.name||"River"),{sticky:true,opacity:.98,className:"river-map-tooltip"});
+   const riverName=feature.properties?.name||"River";
+   layer.bindTooltip(escapeHtml(riverName),{sticky:true,opacity:.98,className:"river-map-tooltip"});
+   layer.on("click",async()=>{
+    try{
+     const response=await fetch("./data/river-guides.json",{cache:"force-cache"});
+     const guides=response.ok?await response.json():{rivers:{}};
+     const guide=guides.rivers?.[riverName]||{summary:riverName+" river corridor.",description:riverName+" is part of India's connected river network. Its basin links catchments, floodplains, wetlands and communities."};
+     const center=layer.getBounds().getCenter();
+     onSelect?.({id:"river-"+riverName.toLowerCase().replace(/[^a-z0-9]+/g,"-"),name:riverName+" River",type:"River",state:"India",region:"India",district:"River basin",lat:center.lat,lon:center.lng,summary:guide.summary,description:guide.description,images:[]});
+    }catch(error){console.warn("River guide could not be opened:",error)}
+   });
   },
   interactive:true
  });

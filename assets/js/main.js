@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-rivers-03";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-guides-04";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -69,7 +69,8 @@ function updatePanel(feature){
  }
  $("panelName").textContent=feature.name;
 
- $("panelSummary").textContent=feature.summary||feature.description;
+ $("panelSummary").textContent=feature.summary||"Explore the geography and ecological setting of this location.";
+ const guideText=$("panelGuideText");if(guideText){guideText.textContent=feature.description||feature.summary||"A detailed guide for this location is being prepared.";guideText.setAttribute("aria-label","Full geographical and ecological guide for "+feature.name);}
  let cultureSection=$("panelCulture");
  if(feature.type==="State"&&feature.culture){
   if(!cultureSection){cultureSection=document.createElement("section");cultureSection.id="panelCulture";cultureSection.className="panel-culture";$("panelFacts").insertAdjacentElement("beforebegin",cultureSection)}
