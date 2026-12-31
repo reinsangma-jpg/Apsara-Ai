@@ -817,8 +817,9 @@ function setupControls(){
  };
  bindLayerToggle("stateBoundaryToggle","State boundaries",setStateBoundaries);
  bindLayerToggle("nationalBoundaryToggle","National boundaries",setNationalBoundaries);
- bindLayerToggle("riversToggle","Rivers",setRivers);
- bindLayerToggle("riverNamesToggle","River names",setRiverNames);
+ ["riversToggle","riverNamesToggle"].forEach(id=>{const control=$(id);if(control)control.dataset.userEnabled="true"});
+ bindLayerToggle("riversToggle","Rivers",enabled=>{const control=$("riversToggle");if(control)control.dataset.userEnabled=String(Boolean(enabled));setRivers(enabled)});
+ bindLayerToggle("riverNamesToggle","River names",enabled=>{const control=$("riverNamesToggle");if(control)control.dataset.userEnabled=String(Boolean(enabled));setRiverNames(enabled)});
  bindLayerToggle("labelsToggle","State names",setStateLabels);
  const refreshProtectedLayers=()=>{closePanel();setVisibleFeatures(mapVisibleFeatures().map(feature=>feature.id));renderLocationList()};
  $("wildlifeToggle").addEventListener("click",()=>{
@@ -832,7 +833,19 @@ function setupControls(){
  $("headerFullscreenBtn").addEventListener("click",()=>{$("explorer").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});setTimeout(toggleFullscreen,350)});
  document.querySelectorAll("[data-imagery]").forEach(button=>button.addEventListener("click",async()=>{
   document.querySelectorAll("[data-imagery]").forEach(x=>x.classList.remove("active"));button.classList.add("active");button.disabled=true;
-  try{$("mapAttribution").textContent=await setImagery(button.dataset.imagery);setStatus("MAP READY · "+button.dataset.imagery.toUpperCase())}
+  try{
+   $("mapAttribution").textContent=await setImagery(button.dataset.imagery);
+   const standard=button.dataset.imagery==="standard";
+   [["riversToggle","Rivers"],["riverNamesToggle","River names"]].forEach(([id,label])=>{
+    const control=$(id);if(!control)return;
+    const pref=control.dataset.userEnabled!=="false";
+    const shown=!standard&&pref;
+    control.disabled=standard;
+    control.setAttribute("aria-pressed",String(shown));
+    control.textContent=label+": "+(shown?"ON":"OFF")+(standard?" · satellite/topo only":"");
+   });
+   setStatus("MAP READY · "+button.dataset.imagery.toUpperCase());
+  }
   catch(error){setStatus("IMAGERY ERROR");$("mapAttribution").textContent=error.message}
   finally{button.disabled=false}
  }));
