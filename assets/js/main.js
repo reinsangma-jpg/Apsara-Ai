@@ -17,6 +17,9 @@ let googlePlacesPromise=null;
 let loaderProgress=0;
 let photoObserver=null;
 let photosAllowed=false;
+const photoLoadQueue=[];
+let activePhotoLoads=0;
+const MAX_BACKGROUND_PHOTO_LOADS=3;
 let enteredSite=false;
 let startupPromise=null;
 let nationalSanctuaryImportPromise=null;
@@ -356,42 +359,53 @@ function observePhotoPair(pair,feature){
  mapsLink.href=commonsSearchUrl(feature);
  mapsLink.textContent="SEARCH MORE PHOTOGRAPHS ↗";
  const loadPhotos=()=>{
-  if(!photosAllowed||pair.dataset.photoRequest==="running"||pair.dataset.photoRequest==="done")return;
-  pair.dataset.photoRequest="running";
-  pair.classList.remove("no-google-key","photos-error");
+  if(!photosAllowed||["queued","running","done"].includes(pair.dataset.photoRequest))return;
+  pair.dataset.photoRequest="queued";
   pair.classList.add("is-loading");
-  status.textContent="Finding reusable photographs…";
-  const buttons=[...pair.querySelectorAll(".feature-photo-choice")];
-  buttons.forEach(beginPhotoSlotLoading);
-  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Wikimedia Commons search timed out.")),25000));
-  Promise.race([ensureFeaturePhotos(feature),timeout])
-   .then(photos=>{
-    pair.dataset.photoRequest="done";
-    if(!photos.length)throw new Error("No openly licensed photographs found.");
-    paintPhotoPair(pair,feature,photos);
-   })
-   .catch(error=>{
-    pair.dataset.photoRequest="failed";
-    pair.classList.remove("is-loading");
-    buttons.forEach(button=>{button.replaceChildren();button.hidden=true});
-    status.textContent="Photographs could not be loaded. Check your connection or search Commons directly.";
-    status.title=error.message;
-    mapsLink.textContent="SEARCH PHOTOGRAPHS ↗";
-    pair.classList.add("photos-error");
-    console.warn("Commons photos not loaded for "+feature.name,error.message);
-   });
+  status.textContent="Queued for background loading…";
+  photoLoadQueue.push(()=>{
+   if(pair.dataset.photoRequest!=="queued")return;
+   pair.dataset.photoRequest="running";
+   pair.classList.remove("no-google-key","photos-error");
+   status.textContent="Finding reusable photographs…";
+   const buttons=[...pair.querySelectorAll(".feature-photo-choice")];
+   buttons.forEach(beginPhotoSlotLoading);
+   const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Wikimedia Commons search timed out.")),25000));
+   Promise.race([ensureFeaturePhotos(feature),timeout])
+    .then(photos=>{
+     pair.dataset.photoRequest="done";
+     if(!photos.length)throw new Error("No openly licensed photographs found.");
+     paintPhotoPair(pair,feature,photos);
+    })
+    .catch(error=>{
+     pair.dataset.photoRequest="failed";
+     pair.classList.remove("is-loading");
+     buttons.forEach(button=>{button.replaceChildren();button.hidden=true});
+     status.textContent="Photographs could not be loaded. Check your connection or search Commons directly.";
+     status.title=error.message;
+     mapsLink.textContent="SEARCH PHOTOGRAPHS ↗";
+     pair.classList.add("photos-error");
+     console.warn("Commons photos not loaded for "+feature.name,error.message);
+    })
+    .finally(()=>{activePhotoLoads=Math.max(0,activePhotoLoads-1);pumpPhotoQueue()});
+  });
+  pumpPhotoQueue();
  };
  pair._loadPhotos=loadPhotos;
  if(photoObserver)photoObserver.observe(pair);
 }
+function pumpPhotoQueue(){
+ while(activePhotoLoads<MAX_BACKGROUND_PHOTO_LOADS&&photoLoadQueue.length){
+  const task=photoLoadQueue.shift();
+  activePhotoLoads++;
+  try{task()}catch(error){activePhotoLoads=Math.max(0,activePhotoLoads-1);console.warn("Background photo task failed",error);pumpPhotoQueue()}
+ }
+}
 function enableBackgroundPhotoLoading(){
  photosAllowed=true;
  document.querySelectorAll(".feature-photo-pair").forEach(pair=>{
-  const rect=pair.getBoundingClientRect();
-  if(rect.top<window.innerHeight+300&&rect.bottom>-300){
-   if(photoObserver)photoObserver.unobserve(pair);
-   pair._loadPhotos?.();
-  }else if(photoObserver)photoObserver.observe(pair);
+  if(photoObserver)photoObserver.unobserve(pair);
+  pair._loadPhotos?.();
  });
 }
 
