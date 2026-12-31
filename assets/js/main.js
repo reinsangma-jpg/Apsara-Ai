@@ -57,14 +57,14 @@ function updatePanel(feature){
  $("panelType").textContent=feature.type+" · "+feature.state;
  const panelImage=$("panelImage");
  const firstPhoto=featurePhotos(feature)[0];
- if(firstPhoto){panelImage.src=firstPhoto.url;panelImage.alt="Wikimedia Commons photograph of "+feature.name;panelImage.classList.remove("no-photo")}
- else{panelImage.removeAttribute("src");panelImage.alt="Wikimedia Commons photograph preview";panelImage.classList.add("no-photo")}
+ if(firstPhoto){panelImage.src=firstPhoto.url;panelImage.alt="Photograph of "+feature.name;panelImage.classList.remove("no-photo")}
+ else{panelImage.removeAttribute("src");panelImage.alt="Photograph preview";panelImage.classList.add("no-photo")}
  panelImage.onerror=()=>{panelImage.onerror=null;panelImage.removeAttribute("src");panelImage.classList.add("no-photo")};
  $("panelImageLabel").textContent=firstPhoto?"OPEN PHOTO GALLERY ↗":"SEARCH MORE PHOTOGRAPHS ↗";
  if(!firstPhoto){
   ensureFeaturePhotos(feature).then(photos=>{
    if(activeFeature!==feature)return;
-   if(photos[0]){panelImage.src=photos[0].url;panelImage.alt="Wikimedia Commons photograph of "+feature.name;panelImage.classList.remove("no-photo");$("panelImageLabel").textContent="OPEN PHOTO GALLERY ↗"}
+   if(photos[0]){panelImage.src=photos[0].url;panelImage.alt="Photograph of "+feature.name;panelImage.classList.remove("no-photo");$("panelImageLabel").textContent="OPEN PHOTO GALLERY ↗"}
   }).catch(()=>{});
  }
  $("panelName").textContent=feature.name;
@@ -423,26 +423,24 @@ function renderSearch(){
 }
 function setGalleryPhoto(photo,index){
  if(!photo)return;
- const image=$("imageViewerImage");image.src=photo.url;image.alt="Wikimedia Commons photograph of "+(photo.displayName||currentGalleryFeature.name);
+ const image=$("imageViewerImage");image.src=photo.url;image.alt="Photograph of "+(photo.displayName||currentGalleryFeature.name);
  image.onerror=()=>{image.onerror=null;image.alt="Photograph could not be loaded"};
  const credit=$("imageViewerCredit");credit.replaceChildren();
- const note=document.createElement("span");note.textContent="Wikimedia Commons · "+(photo.credit||photo.title||currentGalleryFeature.name)+" · "+(photo.license||"Licence details on source page")+". ";
+ const note=document.createElement("span");note.textContent=photo.scope==="exact-location"?"User-uploaded photograph · "+(photo.displayName||currentGalleryFeature.name)+". ":"Wikimedia Commons · "+(photo.credit||photo.title||currentGalleryFeature.name)+" · "+(photo.license||"Licence details on source page")+". ";
  credit.append(note);
  if(photo.author){const author=document.createElement("span");author.textContent="Author: "+photo.author+". ";credit.append(author)}
  $("imageViewerSource").href=photo.sourceUrl||photo.url;
- $("imageViewerSource").textContent="Open original Commons file ↗";
+ $("imageViewerSource").textContent=photo.scope==="exact-location"?"Open uploaded image ↗":"Open original Commons file ↗";
  $("imageViewerSource").style.display="inline-flex";
- $("imageViewerLicense").href=photo.licenseUrl||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia";
- $("imageViewerLicense").textContent=photo.license||"View licence ↗";
- $("imageViewerLicense").style.display="inline-flex";
+ if(photo.scope==="exact-location"){$("imageViewerLicense").style.display="none"}else{$("imageViewerLicense").href=photo.licenseUrl||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia";$("imageViewerLicense").textContent=photo.license||"View licence ↗";$("imageViewerLicense").style.display="inline-flex"}
  $("galleryThumbnails").querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===index));
 }
 function renderGalleryThumbnails(){
  const tray=$("galleryThumbnails");tray.replaceChildren();
  currentGalleryImages.forEach((photo,index)=>{
   const button=document.createElement("button");button.type="button";button.className=index===0?"active":"";
-  button.setAttribute("aria-label","View Wikimedia Commons photographgraph "+(index+1));
-  const img=document.createElement("img");img.loading="lazy";img.src=photo.url;img.alt="Wikimedia Commons photograph "+(index+1);
+  button.setAttribute("aria-label","View photograph "+(index+1));
+  const img=document.createElement("img");img.loading="lazy";img.src=photo.url;img.alt="Photograph "+(index+1)+" of "+currentGalleryFeature.name;
   img.onerror=()=>button.remove();
   button.append(img);button.addEventListener("click",()=>setGalleryPhoto(photo,index));tray.append(button);
  });
@@ -477,7 +475,7 @@ function openImageViewer(feature,index=0){
  $("imageViewerTitle").textContent=feature.name;
  $("imageViewerDescription").textContent=feature.summary;
  $("galleryThumbnails").replaceChildren();
- $("galleryStatus").textContent="Searching Wikimedia Commons…";
+ $("galleryStatus").textContent="Loading photographs…";
  $("imageViewerSource").href=commonsSearchUrl(feature);
  $("imageViewerSource").textContent="Search photographs on Wikimedia Commons ↗";
  $("imageViewerSource").style.display="inline-flex";
