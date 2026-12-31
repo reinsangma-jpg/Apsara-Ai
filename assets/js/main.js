@@ -1,10 +1,11 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-20261231-wls-static-356";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setNationalBoundaries,setStateBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-clay-map-controls-01";
 
 const $=id=>document.getElementById(id);
 let features=[];
 let activeFeature=null;
 let regionMode="all";
 let wildlifeSanctuariesEnabled=true;
+const mapFeatureVisibility={"National Park":true,"Biosphere Reserve":true,"Biodiversity Hotspot":true,"Tiger Reserve":true};
 let slideIndex=0;
 let slideTimer=null;
 let lastFocusedElement=null;
@@ -50,7 +51,7 @@ function filteredFeatures(){
  return regionFeatures().filter(x=>(state==="all"||x.state===state)&&(type==="all"||x.type===type));
 }
 function mapVisibleFeatures(){
- return filteredFeatures().filter(feature=>wildlifeSanctuariesEnabled||feature.type!=="Wildlife Sanctuary");
+ return filteredFeatures().filter(feature=>feature.type==="Wildlife Sanctuary"?wildlifeSanctuariesEnabled:mapFeatureVisibility[feature.type]!==false);
 }
 
 function sanctuaryKey(value){
@@ -713,33 +714,29 @@ function setupControls(){
  $("mapZoomIn").addEventListener("click",zoomIn);
  $("mapZoomOut").addEventListener("click",zoomOut);
  $("mapFullscreen").addEventListener("click",toggleFullscreen);
- $("boundaryToggle").addEventListener("click",async()=>{
-  const enabled=$("boundaryToggle").getAttribute("aria-pressed")!=="true";
-  $("boundaryToggle").setAttribute("aria-pressed",String(enabled));$("boundaryToggle").textContent="Boundaries: "+(enabled?"ON":"OFF");
-  try{await setBoundaries(enabled);setStatus(enabled?"ADMINISTRATIVE BOUNDARIES ON":"BOUNDARIES HIDDEN")}
-  catch(error){$("boundaryToggle").setAttribute("aria-pressed","false");$("boundaryToggle").textContent="Boundaries: OFF";setStatus("BOUNDARY DATA UNAVAILABLE")}
- });
- $("riversToggle").addEventListener("click",()=>{
-  const enabled=$("riversToggle").getAttribute("aria-pressed")!=="true";
-  $("riversToggle").setAttribute("aria-pressed",String(enabled));$("riversToggle").textContent="Rivers: "+(enabled?"ON":"OFF");setRivers(enabled);
- });
+ const bindLayerToggle=(id,label,apply)=>{
+  const button=$(id);
+  button.addEventListener("click",()=>{
+   const enabled=button.getAttribute("aria-pressed")!=="true";
+   button.setAttribute("aria-pressed",String(enabled));
+   button.textContent=label+": "+(enabled?"ON":"OFF");
+   apply(enabled);
+  });
+ };
+ bindLayerToggle("stateBoundaryToggle","State boundaries",setStateBoundaries);
+ bindLayerToggle("nationalBoundaryToggle","National boundaries",setNationalBoundaries);
+ bindLayerToggle("riversToggle","Rivers",setRivers);
+ bindLayerToggle("riverNamesToggle","River names",setRiverNames);
+ bindLayerToggle("labelsToggle","State names",setStateLabels);
+ const refreshProtectedLayers=()=>{closePanel();setVisibleFeatures(mapVisibleFeatures().map(feature=>feature.id));renderLocationList()};
  $("wildlifeToggle").addEventListener("click",()=>{
   wildlifeSanctuariesEnabled=!wildlifeSanctuariesEnabled;
   const button=$("wildlifeToggle");
   button.setAttribute("aria-pressed",String(wildlifeSanctuariesEnabled));
   button.textContent="Wildlife sanctuaries: "+(wildlifeSanctuariesEnabled?"ON":"OFF");
-  closePanel();
-  setVisibleFeatures(mapVisibleFeatures().map(feature=>feature.id));
-  setStatus(wildlifeSanctuariesEnabled?"WILDLIFE SANCTUARY MARKERS ON":"WILDLIFE SANCTUARY MARKERS HIDDEN");
+  refreshProtectedLayers();
  });
- $("riverNamesToggle").addEventListener("click",()=>{
-  const enabled=$("riverNamesToggle").getAttribute("aria-pressed")!=="true";
-  $("riverNamesToggle").setAttribute("aria-pressed",String(enabled));$("riverNamesToggle").textContent="River names: "+(enabled?"ON":"OFF");setRiverNames(enabled);
- });
- $("labelsToggle").addEventListener("click",()=>{
-  const enabled=$("labelsToggle").getAttribute("aria-pressed")!=="true";
-  $("labelsToggle").setAttribute("aria-pressed",String(enabled));$("labelsToggle").textContent="State names: "+(enabled?"ON":"OFF");setStateLabels(enabled);
- });
+ [["nationalParksToggle","National Parks","National Park"],["biosphereToggle","Biosphere reserves","Biosphere Reserve"],["hotspotsToggle","Biodiversity hotspots","Biodiversity Hotspot"],["tigerToggle","Tiger reserves","Tiger Reserve"]].forEach(([id,label,type])=>bindLayerToggle(id,label,enabled=>{mapFeatureVisibility[type]=enabled;refreshProtectedLayers()}));
  $("headerFullscreenBtn").addEventListener("click",()=>{$("explorer").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});setTimeout(toggleFullscreen,350)});
  document.querySelectorAll("[data-imagery]").forEach(button=>button.addEventListener("click",async()=>{
   document.querySelectorAll("[data-imagery]").forEach(x=>x.classList.remove("active"));button.classList.add("active");button.disabled=true;

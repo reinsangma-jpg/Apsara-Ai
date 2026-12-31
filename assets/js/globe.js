@@ -336,13 +336,23 @@ export async function setImagery(kind){
 }
 export function setBoundaries(enabled){
  boundariesEnabled=Boolean(enabled);
- if(!viewer)return boundariesEnabled;
- [nationalBoundaryLayer,stateBoundaryLayer].forEach(layer=>{
-  if(!layer)return;
-  if(boundariesEnabled&&!viewer.hasLayer(layer))layer.addTo(viewer);
-  if(!boundariesEnabled&&viewer.hasLayer(layer))viewer.removeLayer(layer);
- });
+ setNationalBoundaries(enabled);
+ setStateBoundaries(enabled);
  return boundariesEnabled;
+}
+export function setNationalBoundaries(enabled){
+ const layer=nationalBoundaryLayer;
+ if(!viewer||!layer)return Boolean(enabled);
+ if(enabled&&!viewer.hasLayer(layer))layer.addTo(viewer);
+ if(!enabled&&viewer.hasLayer(layer))viewer.removeLayer(layer);
+ return Boolean(enabled);
+}
+export function setStateBoundaries(enabled){
+ const layer=stateBoundaryLayer;
+ if(!viewer||!layer)return Boolean(enabled);
+ if(enabled&&!viewer.hasLayer(layer))layer.addTo(viewer);
+ if(!enabled&&viewer.hasLayer(layer))viewer.removeLayer(layer);
+ return Boolean(enabled);
 }
 export function setRivers(enabled){
  riversEnabled=Boolean(enabled);

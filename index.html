@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261231-marker-colours-02">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261231-clay-map-controls-01">
   <script>window.CESIUM_BASE_URL = "https://cesium.com/downloads/cesiumjs/releases/1.133/Build/Cesium/";</script>
 </head>
 <body>
@@ -97,18 +97,19 @@
       <div class="hero-coordinate"><span>26° 11′ N</span><span>91° 44′ E</span><i></i><span>ASSAM, INDIA</span></div>
       <a class="scroll-cue" href="#explorer"><span></span> SCROLL TO EXPLORE</a>
     </section>
-    <section class="about-magazine" id="about-magazine">
-      <div class="about-magazine-copy">
-        <div class="section-kicker section-kicker-green">A shared learning space</div>
-        <h2>Geography beyond the classroom.</h2>
-        <p>A wall magazine is a shared platform where students present ideas, maps, photographs, articles and creative work on a chosen subject. This digital edition of the Raha College Geography Department brings that spirit online — making geography accessible through stories about places, people, environments and the changing world.</p>
+    <section class="map-control-deck" id="about-magazine" aria-label="Interactive map controls">
+      <div class="map-control-intro"><span class="control-kicker">INTERACTIVE MAP TOOLKIT</span><h2>Explore the map your way.</h2><p>Switch geographic layers and protected-area markers on or off. Each control works independently.</p></div>
+      <div class="map-control-groups">
+        <div class="control-group"><span class="control-group-label">VIEW</span><div class="control-buttons"><button type="button" id="resetView" class="clay-control control-reset">↺ Reset view</button><button type="button" id="mapFullscreen" class="clay-control control-fullscreen">⛶ Full screen</button></div></div>
+        <div class="control-group"><span class="control-group-label">BOUNDARIES & LABELS</span><div class="control-buttons"><button type="button" id="stateBoundaryToggle" class="clay-control control-state" aria-pressed="true">State boundaries: ON</button><button type="button" id="nationalBoundaryToggle" class="clay-control control-national" aria-pressed="true">National boundaries: ON</button><button type="button" id="labelsToggle" class="clay-control control-labels" aria-pressed="true">State names: ON</button></div></div>
+        <div class="control-group"><span class="control-group-label">RIVER LAYERS</span><div class="control-buttons"><button type="button" id="riversToggle" class="clay-control control-rivers" aria-pressed="true">Rivers: ON</button><button type="button" id="riverNamesToggle" class="clay-control control-river-names" aria-pressed="true">River names: ON</button></div></div>
+        <div class="control-group"><span class="control-group-label">PROTECTED AREAS</span><div class="control-buttons"><button type="button" id="wildlifeToggle" class="clay-control control-wildlife" aria-pressed="true">Wildlife sanctuaries: ON</button><button type="button" id="nationalParksToggle" class="clay-control control-parks" aria-pressed="true">National Parks: ON</button><button type="button" id="biosphereToggle" class="clay-control control-biosphere" aria-pressed="true">Biosphere reserves: ON</button><button type="button" id="hotspotsToggle" class="clay-control control-hotspots" aria-pressed="true">Biodiversity hotspots: ON</button><button type="button" id="tigerToggle" class="clay-control control-tiger" aria-pressed="true">Tiger reserves: ON</button></div></div>
       </div>
-      <div class="about-magazine-aside"><span>LOOK · LEARN · CONNECT</span><strong>From our region to the world.</strong><small>Raha College · Raha, Nagaon, Assam</small></div>
     </section>
     <section class="explorer-section" id="explorer">
       <div class="section-heading section-heading-dark"><div><div class="section-kicker">01 / Interactive geography</div><h2>Explore the world, place by place.</h2></div><p>Use satellite imagery, state and national boundaries, readable state labels and location profiles to explore India’s varied geography.</p></div>
       <div class="explorer-shell" id="explorerShell">
-        <div class="map-topbar"><div class="map-status"><span class="live-dot"></span><span id="mapStatus">INITIALISING GLOBE</span></div><div class="map-top-actions"><button id="resetView" class="map-utility">Reset view</button><button id="mapFullscreen" class="map-utility">⛶ Fullscreen</button><button id="boundaryToggle" class="map-utility" aria-pressed="true">Boundaries: ON</button><button id="labelsToggle" class="map-utility" aria-pressed="true">State names: ON</button><button id="riversToggle" class="map-utility" aria-pressed="true">Rivers: ON</button><button id="riverNamesToggle" class="map-utility" aria-pressed="true">River names: ON</button><button id="wildlifeToggle" class="map-utility" aria-pressed="true">Wildlife sanctuaries: ON</button></div></div>
+        <div class="map-topbar"><div class="map-status"><span class="live-dot"></span><span id="mapStatus">INITIALISING MAP</span></div><span class="map-topbar-hint">MAP LAYERS CONTROLLED ABOVE</span></div>
         <div class="map-layout">
           <aside class="map-sidebar">
             <div class="region-mode-switch" role="group" aria-label="Choose map region">
@@ -195,7 +196,7 @@
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>\n  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <script type="module" src="./assets/js/main.js?v=20261231-marker-colours-02" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
+  <script type="module" src="./assets/js/main.js?v=20261231-clay-map-controls-01" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
   <script>
     function googleTranslateElementInit() {
       if (!window.google || !google.translate) return;
