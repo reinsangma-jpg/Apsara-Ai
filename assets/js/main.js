@@ -18,6 +18,7 @@ let photoObserver=null;
 let photosAllowed=false;
 let enteredSite=false;
 let startupPromise=null;
+let nationalSanctuaryImportPromise=null;
 
 const slides=[
  ["GEOGRAPHICAL INTELLIGENCE · 01","Explore India's diverse mountain ecosystems.","From Himalayan ranges to the highlands of Northeast India."],
@@ -128,6 +129,18 @@ async function loadNationalWildlifeSanctuaries(existing){
  }
 }
 
+async function ensureNationalWildlifeSanctuaries(){
+ if(!nationalSanctuaryImportPromise){
+  nationalSanctuaryImportPromise=loadNationalWildlifeSanctuaries(features).then(result=>{
+   features=result.features;
+   window.__wildlifeSanctuaryImport={added:result.added,sourceCount:result.sourceCount,error:result.error||null};
+   filterStateOptions();
+   renderLocationList();
+   return result;
+  });
+ }
+ return nationalSanctuaryImportPromise;
+}
 function closePanel(){
  $("placePanel").classList.remove("open");
  $("placePanel").setAttribute("aria-hidden","true");
@@ -746,12 +759,13 @@ async function toggleFullscreen(){
 }
 async function startExplorerMap(){
  try{
-  setStatus("LOADING THE GEOGRAPHY EXPLORER…");
+  setStatus("LOADING NATIONAL WILDLIFE SANCTUARIES…");
+  const sanctuaryImport=await ensureNationalWildlifeSanctuaries();
   await createGlobe("cesiumContainer",features,updatePanel);
   setVisibleFeatures(mapVisibleFeatures().map(x=>x.id));
   $("globeLoading").classList.add("hidden");
   const sanctuaryCount=features.filter(item=>item.type==="Wildlife Sanctuary").length;
-  setStatus("MAP READY · "+sanctuaryCount+" WILDLIFE SANCTUARIES");
+  setStatus("MAP READY · "+sanctuaryCount+" WILDLIFE SANCTUARIES"+(sanctuaryImport.error?" · LOCAL DATA ONLY":""));
  }catch(error){
   console.error("Explorer map failed:",error);
   $("globeLoading").classList.add("hidden");
@@ -770,10 +784,6 @@ async function load(){
    const payload=await response.json();
    if(!Array.isArray(payload.features)||!payload.features.length)throw new Error("The location directory is empty.");
    features=payload.features;
-   setLoaderProgress(12,"Loading the national wildlife sanctuary inventory…");
-   const nationalSanctuaries=await loadNationalWildlifeSanctuaries(features);
-   features=nationalSanctuaries.features;
-   window.__wildlifeSanctuaryImport={added:nationalSanctuaries.added,sourceCount:nationalSanctuaries.sourceCount,error:nationalSanctuaries.error||null};
    setLoaderProgress(18,"Preparing the geographical directory…");
    renderStates();renderCards();filterStateOptions();renderLocationList();updateRegionButtonState();
    setLoaderProgress(26,"Building the interactive Earth…");
