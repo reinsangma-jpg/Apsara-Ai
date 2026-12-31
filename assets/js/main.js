@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-states-02";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-rivers-03";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -623,6 +623,14 @@ function setupControls(){
   $("boundaryToggle").setAttribute("aria-pressed",String(enabled));$("boundaryToggle").textContent="Boundaries: "+(enabled?"ON":"OFF");
   try{await setBoundaries(enabled);setStatus(enabled?"ADMINISTRATIVE BOUNDARIES ON":"BOUNDARIES HIDDEN")}
   catch(error){$("boundaryToggle").setAttribute("aria-pressed","false");$("boundaryToggle").textContent="Boundaries: OFF";setStatus("BOUNDARY DATA UNAVAILABLE")}
+ });
+ $("riversToggle").addEventListener("click",()=>{
+  const enabled=$("riversToggle").getAttribute("aria-pressed")!=="true";
+  $("riversToggle").setAttribute("aria-pressed",String(enabled));$("riversToggle").textContent="Rivers: "+(enabled?"ON":"OFF");setRivers(enabled);
+ });
+ $("riverNamesToggle").addEventListener("click",()=>{
+  const enabled=$("riverNamesToggle").getAttribute("aria-pressed")!=="true";
+  $("riverNamesToggle").setAttribute("aria-pressed",String(enabled));$("riverNamesToggle").textContent="River names: "+(enabled?"ON":"OFF");setRiverNames(enabled);
  });
  $("labelsToggle").addEventListener("click",()=>{
   const enabled=$("labelsToggle").getAttribute("aria-pressed")!=="true";

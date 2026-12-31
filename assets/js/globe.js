@@ -312,6 +312,7 @@ export async function createGlobe(containerId,features,onSelect){
   console.warn("Boundary overlays could not be loaded:",error);
   mapStatus("MAP READY · BOUNDARY DATA UNAVAILABLE");
  }
+ try{await loadRiverNetwork()}catch(error){console.warn("River overlays could not be loaded:",error)}
  setTimeout(()=>{if(viewer)viewer.invalidateSize({pan:false})},120);
  setTimeout(()=>{if(viewer)viewer.invalidateSize({pan:false})},700);
  updateStateLabelVisibility();
@@ -331,7 +332,21 @@ export function setBoundaries(enabled){
  });
  return boundariesEnabled;
 }
-export function setRivers(enabled){\n riversEnabled=Boolean(enabled);\n if(!viewer||!riverLineLayer)return riversEnabled;\n if(riversEnabled&&!viewer.hasLayer(riverLineLayer))riverLineLayer.addTo(viewer);\n if(!riversEnabled&&viewer.hasLayer(riverLineLayer))viewer.removeLayer(riverLineLayer);\n return riversEnabled;\n}\nexport function setRiverNames(enabled){\n riverNamesEnabled=Boolean(enabled);\n if(!viewer||!riverNameLayer)return riverNamesEnabled;\n if(riverNamesEnabled&&!viewer.hasLayer(riverNameLayer))riverNameLayer.addTo(viewer);\n if(!riverNamesEnabled&&viewer.hasLayer(riverNameLayer))viewer.removeLayer(riverNameLayer);\n return riverNamesEnabled;\n}\nexport function setStateLabels(enabled){
+export function setRivers(enabled){
+ riversEnabled=Boolean(enabled);
+ if(!viewer||!riverLineLayer)return riversEnabled;
+ if(riversEnabled&&!viewer.hasLayer(riverLineLayer))riverLineLayer.addTo(viewer);
+ if(!riversEnabled&&viewer.hasLayer(riverLineLayer))viewer.removeLayer(riverLineLayer);
+ return riversEnabled;
+}
+export function setRiverNames(enabled){
+ riverNamesEnabled=Boolean(enabled);
+ if(!viewer||!riverNameLayer)return riverNamesEnabled;
+ if(riverNamesEnabled&&!viewer.hasLayer(riverNameLayer))riverNameLayer.addTo(viewer);
+ if(!riverNamesEnabled&&viewer.hasLayer(riverNameLayer))viewer.removeLayer(riverNameLayer);
+ return riverNamesEnabled;
+}
+export function setStateLabels(enabled){
  stateLabelsEnabled=Boolean(enabled);
  updateStateLabelVisibility();
 }
