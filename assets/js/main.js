@@ -69,7 +69,7 @@ function updatePanel(feature){
  }
  $("panelName").textContent=feature.name;
 
- $("panelSummary").textContent=feature.summary;
+ $("panelSummary").textContent=feature.description||feature.summary;
  let cultureSection=$("panelCulture");
  if(feature.type==="State"&&feature.culture){
   if(!cultureSection){cultureSection=document.createElement("section");cultureSection.id="panelCulture";cultureSection.className="panel-culture";$("panelFacts").insertAdjacentElement("beforebegin",cultureSection)}
@@ -237,7 +237,7 @@ function paintPhotoPair(pair,feature,photos){
 
   image.alt="Wikimedia Commons photograph of "+(photo.displayName||feature.name);
   const ring=document.createElement("span");ring.className="photo-loading-ring";ring.setAttribute("aria-label","Loading photograph");
-  const cue=document.createElement("span");cue.className="image-cue";cue.textContent="WIKIMEDIA COMMONS PHOTO ↗";
+  const cue=document.createElement("span");cue.className="image-cue";cue.textContent=photo.scope==="exact-location"?"UPLOADED PHOTO ↗":"WIKIMEDIA COMMONS PHOTO ↗";
   button.append(image,ring,cue);
   let imageTimeout=setTimeout(()=>{
    if(!button.classList.contains("image-ready")&&!button.classList.contains("image-failed"))failed();
@@ -260,8 +260,8 @@ function paintPhotoPair(pair,feature,photos){
  const status=pair.querySelector(".photo-pair-status");
  const keyReady=true;
  status.textContent=photos.length
-  ? photos.length+" Wikimedia Commons photograph"+(photos.length===1?"":"s")
-  :"No openly licensed photographs found for this place.";
+  ? photos.length+(photos.some(photo=>photo.scope==="exact-location")?" uploaded location photograph":" Wikimedia Commons photograph")+(photos.length===1?"":"s")
+  :"No photographs found for this place.";
  pair.classList.toggle("has-photos",photos.length>0);
  pair.classList.toggle("single-photo",photos.length===1);
  pair.classList.toggle("no-google-key",false);
