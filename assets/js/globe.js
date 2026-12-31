@@ -151,6 +151,20 @@ function setMapAttribution(message){
  const attribution=document.getElementById("mapAttribution");
  if(attribution)attribution.textContent=message;
 }
+function syncRiverOverlayVisibility(){
+ if(!viewer)return;
+ const allowed=activeImageryKind!=="standard";
+ const showRivers=allowed&&riversEnabled;
+ const showNames=allowed&&riverNamesEnabled;
+ if(riverLineLayer){
+  if(showRivers&&!viewer.hasLayer(riverLineLayer))riverLineLayer.addTo(viewer);
+  if(!showRivers&&viewer.hasLayer(riverLineLayer))viewer.removeLayer(riverLineLayer);
+ }
+ if(riverNameLayer){
+  if(showNames&&!viewer.hasLayer(riverNameLayer))riverNameLayer.addTo(viewer);
+  if(!showNames&&viewer.hasLayer(riverNameLayer))viewer.removeLayer(riverNameLayer);
+ }
+}
 function applyTileLayer(kind){
  if(!viewer)throw new Error("The map is not ready yet.");
  const L=window.L;
@@ -178,6 +192,7 @@ function applyTileLayer(kind){
   }
  });
  layer.addTo(viewer);
+ syncRiverOverlayVisibility();
  setMapAttribution(option.label);
  viewer.invalidateSize({pan:false});
  return mapFallbackActive?"Fallback imagery · OpenStreetMap":option.label;
@@ -356,17 +371,13 @@ export function setStateBoundaries(enabled){
 }
 export function setRivers(enabled){
  riversEnabled=Boolean(enabled);
- if(!viewer||!riverLineLayer)return riversEnabled;
- if(riversEnabled&&!viewer.hasLayer(riverLineLayer))riverLineLayer.addTo(viewer);
- if(!riversEnabled&&viewer.hasLayer(riverLineLayer))viewer.removeLayer(riverLineLayer);
- return riversEnabled;
+ syncRiverOverlayVisibility();
+ return riversEnabled&&activeImageryKind!=="standard";
 }
 export function setRiverNames(enabled){
  riverNamesEnabled=Boolean(enabled);
- if(!viewer||!riverNameLayer)return riverNamesEnabled;
- if(riverNamesEnabled&&!viewer.hasLayer(riverNameLayer))riverNameLayer.addTo(viewer);
- if(!riverNamesEnabled&&viewer.hasLayer(riverNameLayer))viewer.removeLayer(riverNameLayer);
- return riverNamesEnabled;
+ syncRiverOverlayVisibility();
+ return riverNamesEnabled&&activeImageryKind!=="standard";
 }
 export function setStateLabels(enabled){
  stateLabelsEnabled=Boolean(enabled);
