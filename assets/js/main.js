@@ -293,9 +293,10 @@ async function ensureFeaturePhotos(feature){
  if(feature._photosPromise)return feature._photosPromise;
  feature._photosPromise=(async()=>{
   const wildlife=isWildlifeFeature(feature);
+  const wildlifeTerms=Array.isArray(feature.wildlifePhotoSearchTerms)?feature.wildlifePhotoSearchTerms:[];
   const terms=feature.type==="State"
    ?[...(feature.culture?.photoSearchTerms||[]),feature.name+" traditional dress India",feature.name+" traditional clothing",feature.name+" festival",feature.name+" people culture",feature.name]
-   :[feature.name+" "+feature.state+" India wildlife",feature.name+" "+feature.state+" birds animals",feature.name+" India mammals birds",feature.name+" wildlife fauna India",feature.name+" "+feature.state+" forest wildlife"];
+   :[...wildlifeTerms,feature.name+" "+feature.state+" India wildlife",feature.name+" "+feature.state+" birds animals",feature.name+" India mammals birds",feature.name+" wildlife fauna India",feature.name+" "+feature.state+" forest wildlife"];
   const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").replace(/\s+/g," ").trim();
   const collected=[...saved],seen=new Set(collected.map(photo=>photo.title||photo.url));
   let lastError=null;
