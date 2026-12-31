@@ -1,3 +1,32 @@
+
+function setupCursorMagnifier(){
+ const hero=document.querySelector(".hero");
+ if(!hero||!window.matchMedia("(hover:hover) and (pointer:fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let frame=0,lastX=0,lastY=0;
+ hero.addEventListener("pointermove",event=>{
+  const rect=hero.getBoundingClientRect();
+  lastX=Math.max(0,Math.min(rect.width,event.clientX-rect.left));
+  lastY=Math.max(0,Math.min(rect.height,event.clientY-rect.top));
+  if(frame)return;
+  frame=requestAnimationFrame(()=>{
+   frame=0;
+   const nx=lastX/rect.width,ny=lastY/rect.height;
+   hero.style.setProperty("--cursor-x",(nx*100).toFixed(2)+"%");
+   hero.style.setProperty("--cursor-y",(ny*100).toFixed(2)+"%");
+   hero.style.setProperty("--cursor-shift-x",((.5-nx)*13).toFixed(2)+"px");
+   hero.style.setProperty("--cursor-shift-y",((.5-ny)*13).toFixed(2)+"px");
+   hero.classList.add("cursor-active");
+  });
+ });
+ hero.addEventListener("pointerleave",()=>{
+  hero.classList.remove("cursor-active");
+  hero.style.setProperty("--cursor-x","50%");
+  hero.style.setProperty("--cursor-y","50%");
+  hero.style.setProperty("--cursor-shift-x","0px");
+  hero.style.setProperty("--cursor-shift-y","0px");
+ });
+}
+
 import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setNationalBoundaries,setStateBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-wildlife-gallery-02";
 
 const $=id=>document.getElementById(id);
@@ -867,7 +896,7 @@ async function load(){
 }
 setLoaderProgress(3,"Starting the Raha College Geography Department wall magazine…");
 try{
- setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();setupKiwiMotion();setupMicroInteractions();startCarousel();
+ setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();setupKiwiMotion();setupMicroInteractions();setupCursorMagnifier();startCarousel();
  load();
 }catch(error){
  console.error("Website boot failed:",error);
