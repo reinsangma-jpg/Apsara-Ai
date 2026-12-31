@@ -413,13 +413,21 @@ function setupKiwiMotion(){
  const hero=document.querySelector(".hero"),globe=document.querySelector(".hero-globe-wrap"),copy=document.querySelector(".hero-content");
  if(!hero||!globe)return;
  let frame=0,latestY=window.scrollY,px=0,py=0;
+ const explorer=document.querySelector("#explorer");
+ const grid=hero.querySelector(".hero-grid");
  const paint=()=>{
   frame=0;
   const rect=hero.getBoundingClientRect();
   const progress=Math.max(-1,Math.min(1,-rect.top/Math.max(1,rect.height)));
   const x=px*10,y=py*8;
-  globe.style.transform="translate3d("+x+"px,calc(-49% + "+(progress*-34+y)+"px),0) rotate("+(-px*1.2)+"deg)";
-  if(copy)copy.style.transform="translate3d("+(-x*.22)+"px,"+(progress*-12)+"px,0)";
+  globe.style.transform="translate3d("+x+"px,calc(-49% + "+(progress*-48+y)+"px),0) rotate("+(-px*1.2)+"deg)";
+  if(copy)copy.style.transform="translate3d("+(-x*.22)+"px,"+(progress*-18)+"px,0)";
+  if(grid)grid.style.transform="translate3d(0,"+(progress*-24)+"px,0)";
+  if(explorer){
+   const mapRect=explorer.getBoundingClientRect();
+   const mapProgress=Math.max(-1,Math.min(1,(window.innerHeight-mapRect.top)/(window.innerHeight+mapRect.height)));
+   explorer.style.setProperty("--kiwi-explorer-depth",(mapProgress*34-17).toFixed(1)+"px");
+  }
  };
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(paint)};
  window.addEventListener("scroll",schedule,{passive:true});
