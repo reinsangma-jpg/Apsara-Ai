@@ -617,14 +617,10 @@ function setGalleryPhoto(photo,index){
  if(!photo)return;
  const image=$("imageViewerImage");image.src=photo.url;image.alt=photo.alt||photo.caption||("Photograph of "+(photo.displayName||currentGalleryFeature.name));image.title=photo.title||photo.displayName||currentGalleryFeature.name;
  image.onerror=()=>{image.onerror=null;image.alt="Photograph could not be loaded"};
- const credit=$("imageViewerCredit");credit.replaceChildren();
- const note=document.createElement("span");note.textContent=photo.scope==="exact-location"?"User-uploaded photograph · "+(photo.displayName||currentGalleryFeature.name)+". ":"Wikimedia Commons · "+(photo.credit||photo.title||currentGalleryFeature.name)+" · "+(photo.license||"Licence details on source page")+". ";
- credit.append(note);
- if(photo.author){const author=document.createElement("span");author.textContent="Author: "+photo.author+". ";credit.append(author)}
  $("imageViewerSource").href=photo.sourceUrl||photo.url;
- $("imageViewerSource").textContent=photo.scope==="exact-location"?"Open uploaded image ↗":"Open original Commons file ↗";
+ $("imageViewerSource").textContent=photo.scope==="exact-location"?"Open uploaded image ↗":"Open source ↗";
  $("imageViewerSource").style.display="inline-flex";
- if(photo.scope==="exact-location"){$("imageViewerLicense").style.display="none"}else{$("imageViewerLicense").href=photo.licenseUrl||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia";$("imageViewerLicense").textContent=photo.license||"View licence ↗";$("imageViewerLicense").style.display="inline-flex"}
+ if(photo.scope==="exact-location"){$("imageViewerLicense").style.display="none"}else{$("imageViewerLicense").href=photo.licenseUrl||"https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia";$("imageViewerLicense").textContent="Licence ↗";$("imageViewerLicense").style.display="inline-flex"}
  $("galleryThumbnails").querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===index));
 }
 function renderGalleryThumbnails(){
@@ -656,7 +652,7 @@ async function fetchGoogleMapsGallery(feature,requestId){
   $("imageViewerSource").textContent="Search photographs on Wikimedia Commons ↗";
   $("imageViewerSource").style.display="inline-flex";
   $("imageViewerLicense").style.display="none";
-  $("imageViewerCredit").textContent="Images are sourced from Wikimedia Commons. Each file retains its author attribution and licence.";
+
   console.warn("Commons photo search failed for "+feature.name,error);
  }
 }
@@ -678,7 +674,7 @@ function openImageViewer(feature,index=0){
  }else{
   $("imageViewerImage").removeAttribute("src");
   $("imageViewerImage").alt="Wikimedia Commons photographs have not loaded";
-  $("imageViewerCredit").textContent="Wikimedia Commons photographs are requested live and are not stored by this site.";
+
  }
  $("imageViewer").classList.add("open");$("imageViewer").setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";$("closeImageViewer").focus();
