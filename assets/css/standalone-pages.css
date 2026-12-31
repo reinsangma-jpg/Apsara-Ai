@@ -61,3 +61,23 @@ body{top:0!important}
 }
 @media(max-width:420px){.info-header-actions{gap:5px}.language-wrap{height:29px;padding:0 5px}.language-wrap select{max-width:63px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.info-mobile-nav,.info-button{transition:none}}
+
+
+/* GLOBAL POINTER DEPTH LENS — stronger pointer-reactive background on every page */
+body{--pointer-x:50%;--pointer-y:50%;--pointer-dx:0px;--pointer-dy:0px;position:relative;isolation:isolate}
+body:before{
+ content:"";position:fixed;z-index:-1;inset:-5%;pointer-events:none;
+ background:radial-gradient(ellipse 330px 330px at var(--pointer-x) var(--pointer-y),#92c80042 0%,#c4d78324 38%,transparent 75%);
+ transform:translate3d(var(--pointer-dx),var(--pointer-dy),0) scale(1.035);
+ transition:opacity .2s ease;opacity:0;
+}
+body.pointer-depth-active:before{opacity:1}
+body.pointer-depth-active:after{
+ content:"";position:fixed;z-index:-2;inset:-2%;pointer-events:none;
+ background:radial-gradient(ellipse 520px 520px at var(--pointer-x) var(--pointer-y),#7f5b4114 0%,transparent 72%);
+ transform:scale(1.025);transform-origin:var(--pointer-x) var(--pointer-y);
+}
+.info-shell{transition:transform .22s ease-out}
+body.pointer-depth-active .info-shell{transform:perspective(1400px) translate3d(calc(var(--pointer-dx)*-.12),calc(var(--pointer-dy)*-.12),0)}
+@media(hover:none),(pointer:coarse){body:before,body:after{display:none}.info-shell{transform:none!important}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.info-shell{transition:none!important;transform:none!important}}

@@ -73,5 +73,9 @@
     function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,hi,as",autoDisplay:false}, "google_translate_element");}
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+<!-- GLOBAL POINTER DEPTH SCRIPT -->
+<script>
+(()=>{const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!fine||reduce)return;const root=document.body;let raf=0,x=0,y=0;document.addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const nx=x/innerWidth,ny=y/innerHeight;root.style.setProperty("--pointer-x",(nx*100).toFixed(2)+"vw");root.style.setProperty("--pointer-y",(ny*100).toFixed(2)+"vh");root.style.setProperty("--pointer-dx",((.5-nx)*34).toFixed(1)+"px");root.style.setProperty("--pointer-dy",((.5-ny)*34).toFixed(1)+"px");root.classList.add("pointer-depth-active")})});document.addEventListener("pointerleave",()=>root.classList.remove("pointer-depth-active"));})();
+</script>
 </body>
 </html>
