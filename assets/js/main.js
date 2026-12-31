@@ -362,7 +362,7 @@ function selectPlace(feature){
 }
 function renderCards(){
  const assam=features.filter(x=>x.state==="Assam"&&x.type!=="State");
- const northeast=features.filter(x=>x.region==="Northeast India"&&x.state!=="Assam"&&x.type!=="State");
+ const northeast=features.filter(x=>x.region==="Northeast India");
  const india=features.filter(x=>x.region==="India"&&x.type!=="Country");
  $("assamGrid").replaceChildren(...assam.map(makeFeatureCard));
  $("northeastGrid").replaceChildren(...northeast.map(makeFeatureCard));
