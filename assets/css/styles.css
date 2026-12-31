@@ -1,3 +1,4 @@
+/* Antara is preferred; Great Vibes is the web-safe loaded fallback until an Antara webfont is supplied. */
 
 /* Archistico display font — replaces Faster One throughout the interface */
 @font-face{
@@ -682,7 +683,7 @@ footer a:hover,.site-footer a:hover{color:#92c800}
 .section-heading h2,.feature-card h3,.intelligence-card h3{font-family:"Sofia Sans",sans-serif}
 .section-kicker,.control-kicker,.eyebrow{font-family:"Archistico",sans-serif}
 .state-chip,.feature-tag{font-family:"Caveat",cursive;font-size:16px}
-.about-magazine-aside strong,.strip-panel h3{font-family:"Nothing You Could Do",cursive}
+.about-magazine-aside strong,.strip-panel h3{font-family:"Antara","Great Vibes",cursive}
 footer .footer-brand strong{font-family:"Sofia",sans-serif}
 @media(max-width:1050px){
  .hero{padding-left:28px;padding-right:28px}
@@ -728,3 +729,25 @@ footer .footer-brand strong{font-family:"Sofia",sans-serif}
 @media(prefers-reduced-motion:reduce){
  .hero:before,.hero.cursor-active .hero-grid,.hero.cursor-active .hero-globe-wrap{transition:none;transform:none}
 }
+
+
+/* Pink navigation state and outline-only hover */
+:root{--nav-pink:#ff83c8;--nav-pink-soft:#ff83c866}
+.desktop-nav a{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:7px 9px;border:1px solid transparent;border-radius:999px;
+ transition:border-color .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease;
+}
+.desktop-nav a:hover{
+ color:inherit!important;border-color:var(--nav-pink);
+ box-shadow:0 0 7px var(--nav-pink-soft),0 0 16px var(--nav-pink-soft);
+ background:transparent;
+}
+.desktop-nav a.active{
+ color:#30251d!important;background:var(--nav-pink);
+ border-color:var(--nav-pink);box-shadow:0 0 12px #ff83c855;
+}
+.mobile-nav>a{border:1px solid transparent;border-radius:10px;padding:14px 12px;transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.mobile-nav>a:hover{border-color:var(--nav-pink);box-shadow:0 0 8px var(--nav-pink-soft),0 0 18px var(--nav-pink-soft);background:transparent}
+.mobile-nav>a.active{background:var(--nav-pink);border-color:var(--nav-pink);color:#30251d}
+.mobile-nav>a.active span{color:#30251d}

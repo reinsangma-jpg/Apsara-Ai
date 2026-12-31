@@ -81,3 +81,12 @@ body.pointer-depth-active:after{
 body.pointer-depth-active .info-shell{transform:perspective(1400px) translate3d(calc(var(--pointer-dx)*-.12),calc(var(--pointer-dy)*-.12),0)}
 @media(hover:none),(pointer:coarse){body:before,body:after{display:none}.info-shell{transform:none!important}}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.info-shell{transition:none!important;transform:none!important}}
+
+
+/* Matching active-page navigation and pink border-only hover */
+:root{--nav-pink:#ff83c8;--nav-pink-soft:#ff83c866}
+.info-nav a{display:inline-flex;align-items:center;padding:8px 10px;border:1px solid transparent;border-radius:999px;transition:border-color .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease}
+.info-nav a:hover{color:inherit!important;border-color:var(--nav-pink);background:transparent;box-shadow:0 0 7px var(--nav-pink-soft),0 0 16px var(--nav-pink-soft)}
+.info-nav a[aria-current="page"]{color:#30251d!important;background:var(--nav-pink);border-color:var(--nav-pink);box-shadow:0 0 12px #ff83c855}
+.info-mobile-nav a{border:1px solid transparent;border-radius:10px;padding:14px 12px;transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.info-mobile-nav a:hover{border-color:var(--nav-pink);background:transparent;box-shadow:0 0 8px var(--nav-pink-soft),0 0 18px var(--nav-pink-soft)}

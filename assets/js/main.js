@@ -751,6 +751,12 @@ function setupNavigation(){
  const close=()=>{menu.classList.remove("open");menu.setAttribute("aria-hidden","true");button.setAttribute("aria-expanded","false")};
  button.addEventListener("click",()=>{menu.classList.add("open");menu.setAttribute("aria-hidden","false");button.setAttribute("aria-expanded","true")});
  $("closeMenu").addEventListener("click",close);menu.querySelectorAll("a").forEach(link=>link.addEventListener("click",close));
+ const navLinks=[...document.querySelectorAll('.desktop-nav a[href^="#"],.mobile-nav a[href^="#"]')];
+ const sections=[...new Set(navLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean))];
+ const markActive=id=>navLinks.forEach(link=>{const active=link.getAttribute("href")==="#"+id;link.classList.toggle("active",active);if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current")});
+ const updateActive=()=>{let current="home";const headerOffset=window.innerWidth<760?110:100;for(const section of sections){if(section.getBoundingClientRect().top<=headerOffset)current=section.id;}markActive(current)};
+ updateActive();window.addEventListener("scroll",updateActive,{passive:true});window.addEventListener("hashchange",updateActive);
+
  $("headerSearchBtn").addEventListener("click",()=>{$("explorer").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});setTimeout(()=>$("locationSearch").focus(),350)});
 }
 function setupSound(){
