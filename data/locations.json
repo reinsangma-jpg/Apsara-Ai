@@ -792,48 +792,48 @@
       "lat": 26.16,
       "lon": 91.84,
       "district": "Kamrup Metropolitan",
-      "summary": "A forested hill landscape on the eastern edge of the Guwahati urban region.",
+      "summary": "Amchang Wildlife Sanctuary is an important protected forest landscape on the eastern edge of Guwahati in Kamrup Metropolitan district, Assam. Covering approximately 78.64 square kilometres, it brings a large stretch of hill forest and wildlife habitat close to one of Northeast India’s fastest-growing urban areas. The sanctuary was formally declared on 19 June 2004 and includes the Amchang, South Amchang and Khanapara reserve forest areas. Its undulating terrain, forested hillocks, streams and varied vegetation create habitats for many forms of wildlife. This setting also makes Amchang an ecological buffer between the city and the surrounding rural landscape.\n\nThe sanctuary is known for its rich biodiversity. Mammals recorded in the area include Asian elephants, hoolock gibbons, capped langurs, Assamese macaques, slow lorises, Chinese pangolins, flying squirrels, leopards, jungle cats, wild pigs, sambar deer, barking deer and gaur. Its birdlife includes species such as the greater and lesser adjutants, hornbills, pheasants, vultures and many other forest and wetland birds. Reptiles, amphibians, butterflies and other insects add to the ecological variety. These species depend on connected forest habitats for food, shelter, breeding and movement, so protecting the wider landscape is as important as protecting the sanctuary boundary itself.\n\nAmchang has particular significance because it lies beside a major city. Urban expansion, roads, encroachment, habitat fragmentation, pollution and increasing human activity around the forest edges can put pressure on wildlife and natural resources. Elephant movement through the wider landscape makes responsible land use and safe human–wildlife coexistence especially important. Conservation work therefore involves protecting forest cover, maintaining habitat connections, reducing disturbance and encouraging awareness among nearby communities and visitors. The sanctuary is not simply a scenic green space; it is a living ecosystem that supports biodiversity and contributes to the environmental health of the Guwahati region.\n\nFor visitors, Amchang offers an opportunity to appreciate Assam’s natural heritage without travelling far from Guwahati. The surrounding landscape is suited to nature appreciation and carefully managed outdoor experiences, but visits should always respect forest rules and wildlife safety. Visitors should avoid littering, loud noise, feeding animals or leaving designated areas. Wildlife sightings are never guaranteed, and animals should be observed only from a safe distance. The five photographs in this location gallery are the images uploaded for this sanctuary and replace the older externally sourced pictures. Together, they provide a visual introduction to Amchang’s landscape and highlight why this forest deserves care and protection for future generations.",
       "officialUrl": "https://forest.assam.gov.in/",
       "googleMapsQuery": "Amchang Wildlife Sanctuary, Assam, India",
       "images": [
         {
           "url": "assets/images/places/amchang-1.webp",
           "thumb": "assets/images/places/amchang-1.webp",
-          "sourceUrl": "https://github.com/reinsangma-jpg/Apsara-Ai/blob/main/assets/images/places/amchang-1.webp",
-          "displayName": "Amchang Wildlife Sanctuary photo 1",
-          "description": "User-uploaded photograph of Amchang Wildlife Sanctuary.",
+          "sourceUrl": "https://raw.githubusercontent.com/reinsangma-jpg/Apsara-Ai/main/assets/images/places/amchang-1.webp",
+          "displayName": "Amchang Wildlife Sanctuary — photograph 1",
+          "description": "Photograph uploaded for Amchang Wildlife Sanctuary.",
           "scope": "exact-location"
         },
         {
           "url": "assets/images/places/amchang-2.webp",
           "thumb": "assets/images/places/amchang-2.webp",
-          "sourceUrl": "https://github.com/reinsangma-jpg/Apsara-Ai/blob/main/assets/images/places/amchang-2.webp",
-          "displayName": "Amchang Wildlife Sanctuary photo 2",
-          "description": "User-uploaded photograph of Amchang Wildlife Sanctuary.",
+          "sourceUrl": "https://raw.githubusercontent.com/reinsangma-jpg/Apsara-Ai/main/assets/images/places/amchang-2.webp",
+          "displayName": "Amchang Wildlife Sanctuary — photograph 2",
+          "description": "Photograph uploaded for Amchang Wildlife Sanctuary.",
           "scope": "exact-location"
         },
         {
           "url": "assets/images/places/amchang-3.webp",
           "thumb": "assets/images/places/amchang-3.webp",
-          "sourceUrl": "https://github.com/reinsangma-jpg/Apsara-Ai/blob/main/assets/images/places/amchang-3.webp",
-          "displayName": "Amchang Wildlife Sanctuary photo 3",
-          "description": "User-uploaded photograph of Amchang Wildlife Sanctuary.",
+          "sourceUrl": "https://raw.githubusercontent.com/reinsangma-jpg/Apsara-Ai/main/assets/images/places/amchang-3.webp",
+          "displayName": "Amchang Wildlife Sanctuary — photograph 3",
+          "description": "Photograph uploaded for Amchang Wildlife Sanctuary.",
           "scope": "exact-location"
         },
         {
           "url": "assets/images/places/amchang-4.webp",
           "thumb": "assets/images/places/amchang-4.webp",
-          "sourceUrl": "https://github.com/reinsangma-jpg/Apsara-Ai/blob/main/assets/images/places/amchang-4.webp",
-          "displayName": "Amchang Wildlife Sanctuary photo 4",
-          "description": "User-uploaded photograph of Amchang Wildlife Sanctuary.",
+          "sourceUrl": "https://raw.githubusercontent.com/reinsangma-jpg/Apsara-Ai/main/assets/images/places/amchang-4.webp",
+          "displayName": "Amchang Wildlife Sanctuary — photograph 4",
+          "description": "Photograph uploaded for Amchang Wildlife Sanctuary.",
           "scope": "exact-location"
         },
         {
           "url": "assets/images/places/amchang-5.webp",
           "thumb": "assets/images/places/amchang-5.webp",
-          "sourceUrl": "https://github.com/reinsangma-jpg/Apsara-Ai/blob/main/assets/images/places/amchang-5.webp",
-          "displayName": "Amchang Wildlife Sanctuary photo 5",
-          "description": "User-uploaded photograph of Amchang Wildlife Sanctuary.",
+          "sourceUrl": "https://raw.githubusercontent.com/reinsangma-jpg/Apsara-Ai/main/assets/images/places/amchang-5.webp",
+          "displayName": "Amchang Wildlife Sanctuary — photograph 5",
+          "description": "Photograph uploaded for Amchang Wildlife Sanctuary.",
           "scope": "exact-location"
         }
       ],
