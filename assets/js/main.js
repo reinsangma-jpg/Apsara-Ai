@@ -289,7 +289,7 @@ function commonsSearchUrl(feature){
 }
 async function ensureFeaturePhotos(feature){
  const saved=featurePhotos(feature);
- if(saved.length>=4){feature._photos=saved.slice(0,4);return feature._photos}
+ if(saved.length>=5){feature._photos=saved.slice(0,5);return feature._photos}
  if(feature._photosPromise)return feature._photosPromise;
  feature._photosPromise=(async()=>{
   const wildlife=isWildlifeFeature(feature);
