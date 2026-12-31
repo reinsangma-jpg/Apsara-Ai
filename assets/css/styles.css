@@ -645,3 +645,52 @@ footer a:hover,.site-footer a:hover{color:#92c800}
 .hero .button-primary{background:#7f5b41;border-color:#7f5b41;color:#fdeecb}
 .hero .button-secondary{background:#493526;border-color:#7f5b41;color:#fdeecb}
 .hero .hero-coordinate,.hero .eyebrow,.hero .scroll-cue{color:#493526}
+
+
+/* HERO REPAIR — header clearance, visible Earth orbit and live telemetry */
+.hero{min-height:820px;height:100svh;max-height:1100px;padding:112px max(24px,calc((100vw - 1520px)/2)) 54px;background-color:#92c800;isolation:isolate}
+.hero-content{position:relative;z-index:4;width:min(54%,900px);max-width:900px;margin:32px 0 0;align-self:center}
+.hero h1{font-family:"Sofia Sans","DM Sans",sans-serif;font-size:clamp(64px,7.2vw,132px);line-height:.91;letter-spacing:-.065em;max-width:980px;margin:0 0 25px;color:#493526}
+.hero .headline-accent{font-family:"Sofia Sans","DM Sans",sans-serif}
+.hero-copy{max-width:650px;color:#493526;font-family:"Sofia Sans",sans-serif;font-size:clamp(15px,1.15vw,18px);line-height:1.8}
+.hero-globe-wrap{z-index:3;right:3.5%;top:51%;width:min(43vw,660px);height:min(43vw,660px);min-width:440px;min-height:440px;overflow:visible;filter:drop-shadow(0 25px 55px #49352635)}
+.hero-globe-wrap:before{content:"";position:absolute;z-index:4;inset:-8%;border:1.5px solid #7f5b41a8;border-radius:50%;box-shadow:0 0 0 14px #7f5b4110,inset 0 0 50px #7f5b4120,0 0 45px #7f5b4130;pointer-events:none}
+.hero-globe-wrap:after{content:"";position:absolute;z-index:0;inset:-15%;border:1px solid #7f5b414d;border-radius:50%;transform:scale(.96);pointer-events:none}
+.hero-globe{z-index:2;position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 18px 50px #49352630}
+.hero-globe-caption{display:block;right:0;bottom:2%;z-index:6;background:#7f5b41;color:#fdeecb;border:1px solid #49352655;font-family:"Faster One",sans-serif;font-size:10px;letter-spacing:1.1px;padding:9px 13px}
+.hero-coordinate{display:flex;position:absolute;z-index:5;right:4.5%;bottom:5.5%;gap:12px;align-items:center;color:#493526;font-family:"Sofia Sans",sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.hero-coordinate i{display:block;width:34px;height:2px;background:#7f5b41}
+.hero-coordinate span:last-child{font-family:"Caveat",cursive;font-size:19px;letter-spacing:.5px}
+.hero:after{z-index:1;background:linear-gradient(90deg,#92c800f2 0%,#a9d13be0 43%,#c4d78338 78%),linear-gradient(0deg,#92c800 0%,transparent 23%,transparent 82%,#92c80055)}
+.hero-grid{z-index:2;opacity:.45}
+.hero .eyebrow{font-family:"Faster One",sans-serif;font-size:12px;letter-spacing:1.4px}
+.hero .button{font-family:"Sofia Sans",sans-serif;font-weight:800;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s}
+.hero .button:hover{transform:translateY(-4px);box-shadow:0 10px 0 #49352622,0 16px 24px #49352622;filter:saturate(1.12)}
+.hero .button-primary{background:#7f5b41;border-color:#7f5b41;color:#fdeecb}
+.hero .button-secondary{background:#493526;border-color:#7f5b41;color:#fdeecb}
+.brand,.desktop-nav,.hero-copy,.section-heading p,.feature-card p{font-family:"Sofia Sans",sans-serif}
+.section-heading h2,.feature-card h3,.intelligence-card h3{font-family:"Sofia Sans",sans-serif}
+.section-kicker,.control-kicker,.eyebrow{font-family:"Faster One",sans-serif}
+.state-chip,.feature-tag{font-family:"Caveat",cursive;font-size:16px}
+.about-magazine-aside strong,.strip-panel h3{font-family:"Nothing You Could Do",cursive}
+footer .footer-brand strong{font-family:"Sofia",sans-serif}
+@media(max-width:1050px){
+ .hero{padding-left:28px;padding-right:28px}
+ .hero-content{width:58%}
+ .hero-globe-wrap{right:-2%;opacity:.9;width:47vw;height:47vw;min-width:390px;min-height:390px}
+}
+@media(max-width:760px){
+ .hero{height:auto;min-height:900px;padding:112px 22px 80px;align-items:flex-start}
+ .hero-content{width:100%;margin:32px 0 0}
+ .hero h1{font-size:clamp(52px,12vw,78px);max-width:100%;line-height:.94}
+ .hero-copy{max-width:95%;font-size:15px}
+ .hero-globe-wrap{top:auto;right:-10%;bottom:3%;width:76vw;height:76vw;min-width:280px;min-height:280px;opacity:.48}
+ .hero-coordinate{right:auto;left:22px;bottom:3%;font-size:9px}
+ .hero-globe-caption{display:block;right:8%;bottom:1%;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.hero .button{transition:none}}
+
+/* Tactile micro-interactions */
+.button,.icon-button,.clay-control,.feature-card,.intelligence-card,.strip-panel,.state-chip{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s,filter .24s}
+.is-pressed{transform:translateY(2px) scale(.985)!important;filter:saturate(1.12)}
+.feature-card,.intelligence-card,.strip-panel{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d}

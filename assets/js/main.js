@@ -440,6 +440,23 @@ function setupKiwiMotion(){
  schedule();
 }
 
+
+function setupMicroInteractions(){
+ const interactive=document.querySelectorAll(".button,.icon-button,.clay-control,.feature-card,.intelligence-card,.strip-panel,.state-chip");
+ interactive.forEach(el=>{
+  el.addEventListener("pointerdown",()=>el.classList.add("is-pressed"));
+  ["pointerup","pointercancel","pointerleave"].forEach(type=>el.addEventListener(type,()=>el.classList.remove("is-pressed")));
+  if(el.matches(".feature-card,.intelligence-card,.strip-panel")&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+   el.addEventListener("pointermove",event=>{
+    const r=el.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;
+    el.style.setProperty("--tilt-x",(-y*2.2).toFixed(2)+"deg");
+    el.style.setProperty("--tilt-y",(x*2.2).toFixed(2)+"deg");
+   });
+   el.addEventListener("pointerleave",()=>{el.style.setProperty("--tilt-x","0deg");el.style.setProperty("--tilt-y","0deg")});
+  }
+ });
+}
+
 function setupPhotoObserver(){
  if(!("IntersectionObserver" in window))return;
  photoObserver=new IntersectionObserver(entries=>{
@@ -836,7 +853,7 @@ async function load(){
 }
 setLoaderProgress(3,"Starting the Raha College Geography Department wall magazine…");
 try{
- setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();setupKiwiMotion();startCarousel();
+ setupPhotoObserver();setupNavigation();setupTranslator();setupSound();setupControls();setupKiwiMotion();setupMicroInteractions();startCarousel();
  load();
 }catch(error){
  console.error("Website boot failed:",error);
