@@ -1,4 +1,4 @@
-import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setNationalBoundaries,setStateBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-clay-map-controls-01";
+import {createGlobe,createHeroGlobe,waitForEarthReady,setImagery,selectFeature,setVisibleFeatures,resetGlobe,zoomIn,zoomOut,flyToIndia,flyToAssam,flyToNortheast,setBoundaries,setNationalBoundaries,setStateBoundaries,setStateLabels,setRivers,setRiverNames} from "./globe.js?v=20261231-wildlife-gallery-02";
 
 const $=id=>document.getElementById(id);
 let features=[];
@@ -245,7 +245,7 @@ function normaliseStoredPhoto(photo){
 }
 function isHumanDepictionPhoto(photo){
  const text=[photo.title,photo.displayName,photo.description,photo.caption,photo.alt,photo.url].join(" ").toLowerCase();
- return /\\b(people|person|man|woman|men|women|tourist|tourists|visitor|visitors|guide|guides|officer|officers|ranger|rangers|children|child|crowd|portrait|villager|villagers|dancer|dancers|farmer|farmers|worker|workers|selfie|safari jeep|safari vehicle|tour group)\\b/.test(text);
+ return /\b(people|person|man|woman|men|women|tourist|tourists|visitor|visitors|guide|guides|officer|officers|ranger|rangers|children|child|crowd|portrait|villager|villagers|dancer|dancers|farmer|farmers|worker|workers|selfie|safari jeep|safari vehicle|tour group)\b/.test(text);
 }
 function isWildlifeFeature(feature){return feature.type!=="State"&&feature.type!=="Country"}
 function featurePhotos(feature){
@@ -264,7 +264,7 @@ async function ensureFeaturePhotos(feature){
   const terms=feature.type==="State"
    ?[...(feature.culture?.photoSearchTerms||[]),feature.name+" traditional dress India",feature.name+" traditional clothing",feature.name+" festival",feature.name+" people culture",feature.name]
    :[feature.name+" "+feature.state+" India wildlife",feature.name+" "+feature.state+" birds animals",feature.name+" India mammals birds",feature.name+" wildlife fauna India",feature.name+" "+feature.state+" forest wildlife"];
-  const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").replace(/\\s+/g," ").trim();
+  const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&#039;/g,"'").replace(/\s+/g," ").trim();
   const collected=[...saved],seen=new Set(collected.map(photo=>photo.title||photo.url));
   let lastError=null;
   for(const term of [...new Set(terms)]){
@@ -283,7 +283,7 @@ async function ensureFeaturePhotos(feature){
     for(const page of Object.values(imageResult.query?.pages||{})){
      const info=page.imageinfo?.[0];if(!info)continue;
      const title=page.title||feature.name;if(seen.has(title))continue;
-     const mime=String(info.mime||"");if(mime&&!/^image\\/(jpeg|png|webp|gif)$/i.test(mime))continue;
+     const mime=String(info.mime||"");if(mime&&!/^image\/(jpeg|png|webp|gif)$/i.test(mime))continue;
      const meta=info.extmetadata||{};
      const description=clean(meta.ImageDescription?.value||title||feature.name);
      const candidate={title,displayName:title,description,caption:description,alt:description,url:info.thumburl||info.url};
