@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261231-guides-04">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261231-protected-index-01">
   <script>window.CESIUM_BASE_URL = "https://cesium.com/downloads/cesiumjs/releases/1.133/Build/Cesium/";</script>
 </head>
 <body>
@@ -136,6 +136,19 @@
           </div>
         </div>
         <div class="map-footer"><span><i></i> Drag to pan · scroll or pinch to zoom · use + / − for precise zoom</span><span>Boundaries: Natural Earth country + GADM-derived 36 state/UT layer · illustrative, not legal</span></div>
+        <section class="map-index" aria-label="Map symbol index">
+          <div class="map-index-heading"><span>MAP INDEX</span><small>LOCATION MARKERS & MAP FEATURES</small></div>
+          <div class="map-index-items">
+            <span><i class="index-dot index-national-park"></i> National Parks</span>
+            <span><i class="index-dot index-wildlife-sanctuary"></i> Wildlife Sanctuaries</span>
+            <span><i class="index-dot index-biosphere"></i> Biosphere Reserves</span>
+            <span><i class="index-dot index-hotspot"></i> Biodiversity Hotspots</span>
+            <span><i class="index-line index-river"></i> Rivers</span>
+            <span><i class="index-line index-state-boundary"></i> State boundaries</span>
+            <span><i class="index-line index-country-boundary"></i> National boundary</span>
+          </div>
+          <p>Marker points are approximate location references. They do not represent the legal extent or boundary of protected areas.</p>
+        </section>
       </div>
       <p class="map-disclaimer">The detailed map uses satellite or street-map tiles, with state and national boundaries. Drag to pan, use the mouse wheel or touch pinch to zoom, and use the on-map +/− controls. The homepage Earth is a separate 3D globe: drag to rotate it, but zoom is intentionally disabled there. Satellite imagery is not live or real-time.</p>
     </section>
@@ -181,7 +194,7 @@
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>\n  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <script type="module" src="./assets/js/main.js?v=20261231-guides-04" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
+  <script type="module" src="./assets/js/main.js?v=20261231-protected-index-01" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
   <script>
     function googleTranslateElementInit() {
       if (!window.google || !google.translate) return;
