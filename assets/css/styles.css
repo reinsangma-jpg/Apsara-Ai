@@ -419,3 +419,12 @@ body{top:0!important}
 .feature-description-details>p{margin:9px 0 0;white-space:normal;line-height:1.75}
 .feature-photo-pair .google-maps-photos-link[hidden]{display:none!important}
 @media(max-width:480px){.feature-photo-pair{grid-template-columns:repeat(5,minmax(0,1fr))}.feature-photo-choice .image-cue{font-size:5px}}
+
+/* Major river overlays and map controls */
+.river-map-tooltip{padding:4px 8px!important;border:1px solid #76c9ff!important;border-radius:5px!important;background:#06294aef!important;color:#eaf7ff!important;font:800 10px Inter,Arial,sans-serif!important;letter-spacing:.25px;box-shadow:0 3px 12px #0008!important}
+.river-map-tooltip:before{border-top-color:#06294aef!important}
+.river-name-divicon{background:transparent!important;border:0!important;white-space:nowrap;pointer-events:none}
+.river-name-divicon span{display:inline-block;padding:3px 7px;border:1px solid #b8e4ffb8;border-radius:999px;background:#052b4de8;color:#fff;font:800 9px Inter,Arial,sans-serif;letter-spacing:.15px;text-shadow:0 1px 2px #00182b;box-shadow:0 2px 8px #00182b88}
+#riversToggle[aria-pressed="true"],#riverNamesToggle[aria-pressed="true"]{border-color:#65bfff;color:#c5eaff;background:#168dff18}
+.map-top-actions{flex-wrap:wrap}
+@media(max-width:760px){.map-top-actions{gap:5px}.map-top-actions .map-utility{font-size:8px;padding:6px 8px}.river-name-divicon span{font-size:8px;padding:2px 5px}}

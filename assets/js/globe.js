@@ -106,6 +106,10 @@ let mapOnSelect=null;
 let markerEntities=new Map();
 let selectedId=null;
 let stateLabelsEnabled=true;
+let riversEnabled=true;
+let riverNamesEnabled=true;
+let riverLineLayer=null;
+let riverNameLayer=null;
 let boundariesEnabled=true;
 let stateBoundaryLayer=null;
 let nationalBoundaryLayer=null;
@@ -199,6 +203,29 @@ function updateStateLabelVisibility(){
  if(shouldShow&&!viewer.hasLayer(stateLabelLayer))stateLabelLayer.addTo(viewer);
  if(!shouldShow&&viewer.hasLayer(stateLabelLayer))viewer.removeLayer(stateLabelLayer);
 }
+async function loadRiverNetwork(){
+ if(!viewer)return;
+ const response=await fetch("./data/india-major-rivers.geojson",{cache:"force-cache"});
+ if(!response.ok)throw new Error("River network data unavailable ("+response.status+").");
+ const data=await response.json();
+ const L=window.L;
+ riverLineLayer=L.geoJSON(data,{
+  style:()=>({color:"#061b32",weight:6,opacity:.78,lineCap:"round",lineJoin:"round"}),
+  onEachFeature:(feature,layer)=>{
+   layer.setStyle({color:"#168dff",weight:3.25,opacity:.98,lineCap:"round",lineJoin:"round"});
+   layer.bindTooltip(escapeHtml(feature.properties?.name||"River"),{sticky:true,opacity:.98,className:"river-map-tooltip"});
+  },
+  interactive:true
+ });
+ const labels=(data.features||[]).filter(feature=>Array.isArray(feature.properties?.labelCoordinates));
+ riverNameLayer=L.layerGroup(labels.map(feature=>{
+  const name=escapeHtml(feature.properties.name);
+  const icon=L.divIcon({className:"river-name-divicon",html:'<span>'+name+'</span>',iconSize:null,iconAnchor:[0,0]});
+  return L.marker(feature.properties.labelCoordinates.slice().reverse(),{icon,interactive:false,keyboard:false,zIndexOffset:1200});
+ }));
+ if(riversEnabled)riverLineLayer.addTo(viewer);
+ if(riverNamesEnabled)riverNameLayer.addTo(viewer);
+}
 async function loadAdministrativeBoundaries(){
  if(!viewer)return;
  const L=window.L;
@@ -210,7 +237,7 @@ async function loadAdministrativeBoundaries(){
  if(!nationalResponse.ok)throw new Error("National boundary data unavailable ("+nationalResponse.status+").");
  const [states,national]=await Promise.all([statesResponse.json(),nationalResponse.json()]);
  stateBoundaryLayer=L.geoJSON(states,{
-  style:()=>({color:"#71dfec",weight:1.35,opacity:.92,fill:false}),
+  style:()=>({color:"#ff4658",weight:1.55,opacity:.96,fill:false}),
   interactive:false
  });
  nationalBoundaryLayer=L.geoJSON(national,{
@@ -304,7 +331,7 @@ export function setBoundaries(enabled){
  });
  return boundariesEnabled;
 }
-export function setStateLabels(enabled){
+export function setRivers(enabled){\n riversEnabled=Boolean(enabled);\n if(!viewer||!riverLineLayer)return riversEnabled;\n if(riversEnabled&&!viewer.hasLayer(riverLineLayer))riverLineLayer.addTo(viewer);\n if(!riversEnabled&&viewer.hasLayer(riverLineLayer))viewer.removeLayer(riverLineLayer);\n return riversEnabled;\n}\nexport function setRiverNames(enabled){\n riverNamesEnabled=Boolean(enabled);\n if(!viewer||!riverNameLayer)return riverNamesEnabled;\n if(riverNamesEnabled&&!viewer.hasLayer(riverNameLayer))riverNameLayer.addTo(viewer);\n if(!riverNamesEnabled&&viewer.hasLayer(riverNameLayer))viewer.removeLayer(riverNameLayer);\n return riverNamesEnabled;\n}\nexport function setStateLabels(enabled){
  stateLabelsEnabled=Boolean(enabled);
  updateStateLabelVisibility();
 }

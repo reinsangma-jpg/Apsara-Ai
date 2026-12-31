@@ -108,7 +108,7 @@
     <section class="explorer-section" id="explorer">
       <div class="section-heading section-heading-dark"><div><div class="section-kicker">01 / Interactive geography</div><h2>Explore the world, place by place.</h2></div><p>Use satellite imagery, state and national boundaries, readable state labels and location profiles to explore India’s varied geography.</p></div>
       <div class="explorer-shell" id="explorerShell">
-        <div class="map-topbar"><div class="map-status"><span class="live-dot"></span><span id="mapStatus">INITIALISING GLOBE</span></div><div class="map-top-actions"><button id="resetView" class="map-utility">Reset view</button><button id="mapFullscreen" class="map-utility">⛶ Fullscreen</button><button id="boundaryToggle" class="map-utility" aria-pressed="true">Boundaries: ON</button><button id="labelsToggle" class="map-utility" aria-pressed="true">State names: ON</button></div></div>
+        <div class="map-topbar"><div class="map-status"><span class="live-dot"></span><span id="mapStatus">INITIALISING GLOBE</span></div><div class="map-top-actions"><button id="resetView" class="map-utility">Reset view</button><button id="mapFullscreen" class="map-utility">⛶ Fullscreen</button><button id="boundaryToggle" class="map-utility" aria-pressed="true">Boundaries: ON</button><button id="labelsToggle" class="map-utility" aria-pressed="true">State names: ON</button><button id="riversToggle" class="map-utility" aria-pressed="true">Rivers: ON</button><button id="riverNamesToggle" class="map-utility" aria-pressed="true">River names: ON</button></div></div>
         <div class="map-layout">
           <aside class="map-sidebar">
             <div class="region-mode-switch" role="group" aria-label="Choose map region">
@@ -181,7 +181,7 @@
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>\n  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <script type="module" src="./assets/js/main.js?v=20261231-states-02" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
+  <script type="module" src="./assets/js/main.js?v=20261231-rivers-03" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
   <script>
     function googleTranslateElementInit() {
       if (!window.google || !google.translate) return;
