@@ -215,7 +215,7 @@ function makeLocationButton(feature){
  return button;
 }
 function renderLocationList(){
- const shown=filteredFeatures().filter(item=>item.type!=="State"||$("typeFilter").value==="State");
+ const shown=mapVisibleFeatures().filter(item=>item.type!=="State"||$("typeFilter").value==="State");
  $("featureCount").textContent=String(shown.length).padStart(2,"0");
  $("locationList").replaceChildren();
  shown.forEach(feature=>$("locationList").append(makeLocationButton(feature)));
