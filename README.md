@@ -13,7 +13,7 @@ A GitHub Pages-compatible educational geography website for Raha College, Raha, 
 - `assets/js/globe.js` — Cesium globe, imagery, markers and boundary overlays.
 - `assets/js/static-pages.js` — translation selector and navigation for the separate pages.
 - `assets/js/config.js` — retained as a legacy empty configuration file; no API key is required.
-- `data/locations.json` — 85 place/state records.
+- `data/locations.json` — 582 map records: 36 States/UTs, 108 National Park-tagged records, 356 Wildlife Sanctuary records, 58 Tiger Reserves, 18 Biosphere Reserves, 4 Biodiversity Hotspots, one wetland and one country record.
 - `data/india-state-ut-boundaries.geojson` — 36 state/UT reference polygons.
 - `assets/images/raha-college-logo.svg` — supplied Raha College logo, used on the loading screen only.
 - `tools/validate_data.py` — local/CI checks for the location database and boundaries.
@@ -51,4 +51,12 @@ The detailed explorer uses Leaflet 1.9.4 with standard browser image tiles rathe
 
 ## Photographs
 
-The visible Assam cards contain preselected, directly hosted Wikimedia Commons photographs, not runtime Google Maps/Places results. No Google API key is required. Each image keeps its Commons source page, photographer and licence; image click opens the larger original and credits. Some locations without two confirmed Commons images may still use the Commons search link.
+The galleries use Wikimedia Commons; no Google Maps or private photo API key is required. At the current data snapshot, 47 of 582 location records have stored image arrays (133 image references). Other galleries may attempt a live Commons lookup when opened. Do not assume every location has two confirmed photographs; check each file's source and licence before reuse.
+
+## Data snapshot — 31 December 2026
+
+The local map contains 582 records: 36 State/UT records, 108 National Park-tagged records, 356 Wildlife Sanctuary records, 58 Tiger Reserve records, 18 Biosphere Reserves, 4 Biodiversity Hotspots, one wetland and one country record. The 28 river guides are stored separately in `data/river-guides.json`.
+
+These local record counts are not official national totals. WII reports 106 existing National Parks (its page was last updated 5 August 2025) and 574 Wildlife Sanctuaries; NTCA reports 58 Tiger Reserves. MoEFCC/PIB reports 18 notified Biosphere Reserves, of which 13 are in UNESCO's World Network. The local Wildlife Sanctuary list is therefore incomplete (356 of the reported 574). National Park-tagged records also include state-specific entries beyond the WII page's dated count; consult each record's source and legal-status note before treating it as a final notified inventory.
+
+Key references: [WII National Parks](https://v1.wii.gov.in/nwdc_national_parks), [WII MEE reports](https://www.wii.gov.in/mee-reports), [NTCA Tiger Reserves](https://ntca.gov.in/faqs/), [MoEFCC/PIB Biosphere Reserves](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331747&lang=1&reg=3), [CWC river basin data](https://cwc.gov.in/en/file/29383/download).
