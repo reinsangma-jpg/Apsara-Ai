@@ -425,7 +425,7 @@ body{top:0!important}
 .river-map-tooltip:before{border-top-color:#06294aef!important}
 .river-name-divicon{background:transparent!important;border:0!important;white-space:nowrap;pointer-events:none}
 .river-name-divicon span{display:inline-block;padding:3px 7px;border:1px solid #b8e4ffb8;border-radius:999px;background:#052b4de8;color:#fff;font:800 9px Inter,Arial,sans-serif;letter-spacing:.15px;text-shadow:0 1px 2px #00182b;box-shadow:0 2px 8px #00182b88}
-#riversToggle[aria-pressed="true"],#riverNamesToggle[aria-pressed="true"]{border-color:#65bfff;color:#c5eaff;background:#168dff18}
+
 .map-top-actions{flex-wrap:wrap}
 @media(max-width:760px){.map-top-actions{gap:5px}.map-top-actions .map-utility{font-size:8px;padding:6px 8px}.river-name-divicon span{font-size:8px;padding:2px 5px}}
 
@@ -467,3 +467,28 @@ body{top:0!important}
 .map-index{background:linear-gradient(135deg,#e8f7e9,#d7eedb 58%,#c9e6cf);border-top:1px solid #b8d7bf;color:#214333;box-shadow:inset 0 2px 0 #ffffffa8}.map-index-heading span{color:#286344}.map-index-heading small{color:#65816d}.map-index-items>span{color:#315b42}.map-index>p{color:#587565}.index-dot{border-color:#ffffff;box-shadow:0 2px 5px #355b3c44}
 @media(max-width:900px){.map-control-deck{grid-template-columns:1fr;gap:18px}.map-control-intro{max-width:560px}.map-control-groups{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.map-control-deck{padding:24px 16px}.map-control-groups{grid-template-columns:1fr}.control-group{padding:10px}.clay-control{font-size:8px;padding:8px 10px}.map-topbar-hint{font-size:7px}}
+
+/* High-contrast clay controls: keep every label readable */
+.map-control-deck .clay-control{color:#18354a!important;font-weight:800!important;text-shadow:none!important;opacity:1}
+.map-control-deck .clay-control[aria-pressed="true"]{border:1px solid #ffffffd9;box-shadow:5px 5px 10px #789a8b55,-4px -4px 9px #ffffffd9}
+.map-control-deck .clay-control[aria-pressed="false"]{color:#31495a!important;background:linear-gradient(145deg,#e3e9e8,#cbd5d2)!important;opacity:.82;filter:none}
+.map-control-deck .control-reset{background:linear-gradient(145deg,#ffe8a6,#f2c75c)!important}
+.map-control-deck .control-fullscreen{background:linear-gradient(145deg,#c9e9ff,#83c4ed)!important}
+.map-control-deck .control-state{background:linear-gradient(145deg,#bce9ff,#70c5ed)!important}
+.map-control-deck .control-national{background:linear-gradient(145deg,#d6d0ff,#a89ce9)!important}
+.map-control-deck .control-labels{background:linear-gradient(145deg,#e3e9e8,#c2cfcb)!important}
+.map-control-deck .control-rivers{background:linear-gradient(145deg,#a8dcff,#5aaee8)!important}
+.map-control-deck .control-river-names{background:linear-gradient(145deg,#a9eee3,#58c7b5)!important}
+.map-control-deck .control-wildlife{background:linear-gradient(145deg,#e3e9e8,#bfcac6)!important}
+.map-control-deck .control-parks{background:linear-gradient(145deg,#b9edc9,#68ca8a)!important}
+.map-control-deck .control-biosphere{background:linear-gradient(145deg,#e0d1ff,#b69ae9)!important}
+.map-control-deck .control-hotspots{background:linear-gradient(145deg,#ffe49a,#e9bd45)!important}
+.map-control-deck .control-tiger{background:linear-gradient(145deg,#ffd0e2,#eb8fb7)!important}
+/* Separate index block below the map with a deliberate breathing gap */
+.explorer-shell .map-index{display:none}
+.explorer-section>.map-index{display:block;margin:24px 0 0;padding:20px 22px;border:1px solid #b7d8c0;border-radius:16px;background:linear-gradient(135deg,#e8f7e9,#d7eedb 58%,#c9e6cf);color:#214333;box-shadow:8px 9px 20px #00000018,-5px -5px 13px #ffffff10}
+.explorer-section>.map-index .map-index-heading span{color:#245c3c}
+.explorer-section>.map-index .map-index-heading small{color:#52745d}
+.explorer-section>.map-index .map-index-items>span{color:#294d37}
+.explorer-section>.map-index>p{color:#557360}
+@media(max-width:600px){.explorer-section>.map-index{margin-top:18px;padding:16px}}
