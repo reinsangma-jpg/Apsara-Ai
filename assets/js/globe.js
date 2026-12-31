@@ -221,7 +221,7 @@ async function loadRiverNetwork(){
  riverNameLayer=L.layerGroup(labels.map(feature=>{
   const name=escapeHtml(feature.properties.name);
   const icon=L.divIcon({className:"river-name-divicon",html:'<span>'+name+'</span>',iconSize:null,iconAnchor:[0,0]});
-  return L.marker(feature.properties.labelCoordinates.slice().reverse(),{icon,interactive:false,keyboard:false,zIndexOffset:1200});
+  return L.marker(feature.properties.labelCoordinates.slice(),{icon,interactive:false,keyboard:false,zIndexOffset:1200});
  }));
  if(riversEnabled)riverLineLayer.addTo(viewer);
  if(riverNamesEnabled)riverNameLayer.addTo(viewer);
