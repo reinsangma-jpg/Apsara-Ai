@@ -44,6 +44,9 @@ let currentGalleryFeature=null;
 let currentGalleryImages=[];
 let googlePlacesPromise=null;
 let loaderProgress=0;
+let loaderProgressLastRealUpdate=0;
+let loaderProgressLastStallStep=0;
+let loaderProgressStallTimer=null;
 let photoObserver=null;
 let photosAllowed=false;
 const photoLoadQueue=[];
@@ -714,13 +717,36 @@ function setupTranslator(){
   else location.reload();
  });
 }
-function setLoaderProgress(value,message){
- loaderProgress=Math.max(loaderProgress,Math.min(100,Math.round(value)));
+function paintLoaderProgress(message){
  const ring=$("loaderProgressRing"),label=$("loaderPercent");
  if(ring)ring.style.strokeDashoffset=String(307.876*(1-loaderProgress/100));
  if(label)label.textContent=loaderProgress+"%";
- if(message&&$("loaderStage"))$("loaderStage").textContent=message;
  window.RahaBoot?.setProgress?.(loaderProgress,message);
+}
+function startLoaderStallProgress(){
+ if(loaderProgressStallTimer)return;
+ loaderProgressLastRealUpdate=Date.now();
+ loaderProgressLastStallStep=loaderProgressLastRealUpdate;
+ loaderProgressStallTimer=setInterval(()=>{
+  if(enteredSite||loaderProgress>=99){
+   clearInterval(loaderProgressStallTimer);loaderProgressStallTimer=null;return;
+  }
+  const now=Date.now();
+  if(now-loaderProgressLastRealUpdate<1000||now-loaderProgressLastStallStep<1000)return;
+  loaderProgress=Math.min(99,loaderProgress+1);
+  loaderProgressLastStallStep=now;
+  paintLoaderProgress();
+ },250);
+}
+function setLoaderProgress(value,message){
+ loaderProgress=Math.max(loaderProgress,Math.min(100,Math.round(value)));
+ loaderProgressLastRealUpdate=Date.now();
+ if(message&&$("loaderStage"))$("loaderStage").textContent=message;
+ paintLoaderProgress(message);
+ if(loaderProgress<99&&!enteredSite)startLoaderStallProgress();
+ if(loaderProgress>=99&&loaderProgressStallTimer){
+  clearInterval(loaderProgressStallTimer);loaderProgressStallTimer=null;
+ }
 }
 function showLoaderRecovery(message){
  const loader=$("siteLoader");
