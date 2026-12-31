@@ -273,12 +273,13 @@ function addFeatureMarkers(features,onSelect){
    return;
   }
   const markerColor=feature.type==="National Park"?"#20b65a":feature.type==="Wildlife Sanctuary"?"#101820":feature.type==="Biosphere Reserve"?"#d6a62b":feature.type==="Biodiversity Hotspot"?"#8d72d6":feature.type==="Tiger Reserve"?"#f28c28":feature.state==="Assam"?"#75e0b3":"#f2c66f";
+  const isTigerReserve=feature.type==="Tiger Reserve";
   const marker=L.circleMarker([feature.lat,feature.lon],{
-   radius:feature.type==="Tiger Reserve"?5.2:(feature.state==="Assam"?5.8:4.8),
-   color:"#f7ffff",
-   weight:1.4,
+   radius:isTigerReserve?8.2:(feature.state==="Assam"?5.8:4.8),
+   color:isTigerReserve?"#f28c28":"#f7ffff",
+   weight:isTigerReserve?2.2:1.4,
    fillColor:markerColor,
-   fillOpacity:.96
+   fillOpacity:isTigerReserve?.16:.96
   });
   marker.featureData=feature;
   marker.bindTooltip(escapeHtml(feature.name),{
