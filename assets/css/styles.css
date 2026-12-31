@@ -1,4 +1,5 @@
-/* Antara is preferred; Great Vibes is the web-safe loaded fallback until an Antara webfont is supplied. */
+/* Alpine display typeface for destination category tags. */
+@import url("https://fonts.cdnfonts.com/css/alpine");
 
 /* Archistico display font — replaces Faster One throughout the interface */
 @font-face{
@@ -682,7 +683,8 @@ footer a:hover,.site-footer a:hover{color:#92c800}
 .brand,.desktop-nav,.hero-copy,.section-heading p,.feature-card p{font-family:"Sofia Sans",sans-serif}
 .section-heading h2,.feature-card h3,.intelligence-card h3{font-family:"Sofia Sans",sans-serif}
 .section-kicker,.control-kicker,.eyebrow{font-family:"Archistico",sans-serif}
-.state-chip,.feature-tag{font-family:"Caveat",cursive;font-size:16px}
+.state-chip{font-family:"Caveat",cursive;font-size:16px}
+.feature-tag{font-family:"Alpine",sans-serif;font-size:16px}
 .about-magazine-aside strong,.strip-panel h3{font-family:"Antara","Great Vibes",cursive}
 footer .footer-brand strong{font-family:"Sofia",sans-serif}
 @media(max-width:1050px){
