@@ -105,6 +105,7 @@
         <div class="control-group"><span class="control-group-label">RIVER LAYERS</span><div class="control-buttons"><button type="button" id="riversToggle" class="clay-control control-rivers" aria-pressed="true">Rivers: ON</button><button type="button" id="riverNamesToggle" class="clay-control control-river-names" aria-pressed="true">River names: ON</button></div></div>
         <div class="control-group"><span class="control-group-label">PROTECTED AREAS</span><div class="control-buttons"><button type="button" id="wildlifeToggle" class="clay-control control-wildlife" aria-pressed="true">Wildlife sanctuaries: ON</button><button type="button" id="nationalParksToggle" class="clay-control control-parks" aria-pressed="true">National Parks: ON</button><button type="button" id="biosphereToggle" class="clay-control control-biosphere" aria-pressed="true">Biosphere reserves: ON</button><button type="button" id="hotspotsToggle" class="clay-control control-hotspots" aria-pressed="true">Biodiversity hotspots: ON</button><button type="button" id="tigerToggle" class="clay-control control-tiger" aria-pressed="true">Tiger reserves: ON</button></div></div>
       </div>
+        <div class="control-group music-control-group"><span class="control-group-label">BACKGROUND MUSIC · ONE TRACK AT A TIME</span><div class="control-buttons"><button type="button" id="insecuritiesToggle" class="clay-control" aria-pressed="false">▶ Insecurities: OFF</button><button type="button" id="theme96Toggle" class="clay-control" aria-pressed="false">▶ 96 Background Score: OFF</button></div><p class="music-control-hint" id="musicControlStatus" role="status" aria-live="polite">Choose one track. Turn it OFF before starting the other.</p></div>
     </section>
     <section class="explorer-section" id="explorer">
       <div class="section-heading section-heading-dark"><div><div class="section-kicker">01 / Interactive geography</div><h2>Explore the world, place by place.</h2></div><p>Use satellite imagery, state and national boundaries, readable state labels and location profiles to explore India’s varied geography.</p></div>
@@ -191,6 +192,8 @@
     <div class="footer-bottom"><span>© 2026 Raha College · Geography Department</span><a href="#top">Back to top ↑</a><span>Built for geographical learning</span></div>
   </footer>
   <audio id="ambientBirds" preload="none" loop src="https://commons.wikimedia.org/wiki/Special:FilePath/Birdsong_morning_01.ogg"></audio>
+  <audio id="insecuritiesTrack" preload="metadata" src="./assets/audio/insecurities.mp3"></audio>
+  <audio id="theme96Track" preload="metadata" src="./assets/audio/96-background-score.mp3"></audio>
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>\n  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script type="module" src="./assets/js/main.js?v=20270101-background-prefetch-03" onerror="window.RahaBoot&&window.RahaBoot.recover('The main application failed to load. Check the connection and retry.')"></script>
