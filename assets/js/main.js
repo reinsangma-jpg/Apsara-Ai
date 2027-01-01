@@ -784,7 +784,11 @@ function setupNavigation(){
 }
 function setupSound(){
  const ambient=$("ambientBirds"),ambientButton=$("ambientToggle"),effectsButton=$("effectsToggle");
+ const insecurities=$("insecuritiesTrack"),theme96=$("theme96Track");
+ const insecuritiesButton=$("insecuritiesToggle"),theme96Button=$("theme96Toggle");
+ const musicStatus=$("musicControlStatus");
  ambient.volume=.14;
+ insecurities.volume=.55;theme96.volume=.55;
  try{soundEffectsEnabled=localStorage.getItem("bg-sound-effects")!=="off"}catch(error){soundEffectsEnabled=true}
  effectsButton.setAttribute("aria-pressed",String(soundEffectsEnabled));
  effectsButton.addEventListener("click",()=>{
@@ -800,6 +804,46 @@ function setupSound(){
    ambient.pause();ambientButton.setAttribute("aria-pressed","false");ambientButton.setAttribute("aria-label","Start morning birds ambience");ambientButton.title="Start morning birds ambience";
   }
  });
+ const syncMusicButton=(audio,button,label)=>{
+  const playing=!audio.paused;
+  button.setAttribute("aria-pressed",String(playing));
+  button.textContent=(playing?"Ⅱ ":"▶ ")+label+": "+(playing?"ON":"OFF");
+ };
+ const bindMusic=(audio,other,button,otherButton,label)=>{
+  button.addEventListener("click",async()=>{
+   if(!audio.paused){
+    audio.pause();syncMusicButton(audio,button,label);
+    musicStatus.textContent=label+" stopped.";
+    return;
+   }
+   if(!other.paused){
+    musicStatus.textContent="Turn the currently playing track OFF before starting "+label+". Only one song can play at a time.";
+    return;
+   }
+   try{
+    await audio.play();
+    syncMusicButton(audio,button,label);
+    musicStatus.textContent="Now playing: "+label+". Turn it OFF before choosing the other track.";
+   }catch(error){
+    syncMusicButton(audio,button,label);
+    musicStatus.textContent=label+" could not play. Check that its audio file is present and supported by your browser.";
+   }
+  });
+  audio.addEventListener("ended",()=>{
+   syncMusicButton(audio,button,label);
+   musicStatus.textContent=label+" finished.";
+  });
+  audio.addEventListener("error",()=>{
+   syncMusicButton(audio,button,label);
+   musicStatus.textContent=label+" audio file is missing or could not be loaded.";
+  });
+ };
+ if(insecurities&&theme96&&insecuritiesButton&&theme96Button){
+  bindMusic(insecurities,theme96,insecuritiesButton,theme96Button,"Insecurities");
+  bindMusic(theme96,insecurities,theme96Button,insecuritiesButton,"96 Background Score");
+  syncMusicButton(insecurities,insecuritiesButton,"Insecurities");
+  syncMusicButton(theme96,theme96Button,"96 Background Score");
+ }
  document.addEventListener("click",event=>{
   if(!soundEffectsEnabled||!event.target.closest("button,a"))return;
   if(!window.AudioContext&&!window.webkitAudioContext)return;
